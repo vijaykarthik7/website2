@@ -485,11 +485,13 @@ section[id],
   display: grid;
   grid-template-columns: 460px 1fr;
   gap: 40px;
-  background: var(--d2-bg-primary);
-  border: 1px solid var(--d2-border-subtle);
+  background: rgba(14, 13, 20, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 190, 75, 0.28);
   border-radius: var(--d2-radius-lg);
   padding: 36px;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 190, 75, 0.16);
 }
 
 .d2-disciplines-menu {

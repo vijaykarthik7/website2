@@ -329,7 +329,7 @@
   padding: 24px;
   transition: transform 0.28s var(--transition-smooth), box-shadow 0.28s var(--transition-smooth), border-color 0.28s ease;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(232, 196, 104, 0.16);
 }
 
 .contact-card:hover {
@@ -507,7 +507,7 @@
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-xl);
   padding: 40px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(232, 196, 104, 0.16);
 }
 
 /* Console Header & Stepper */

@@ -79,12 +79,19 @@
   color: #FFFFFF;
 }
 
-.diag-txt-gold {
-  color: var(--aw-gold-champagne);
-  background: linear-gradient(135deg, #FFFFFF 0%, #E8CE91 45%, #D4AF37 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.diag-txt-gold,
+.aw-gold-serif {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 22%, #f5ba13 55%, #e08704 85%, #b45309 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #f5ba13 !important;
   display: inline-block;
+  padding-left: 6px;
+  filter: drop-shadow(0 2px 20px rgba(245, 186, 19, 0.45));
 }
 
 .aw-diag-desc {
