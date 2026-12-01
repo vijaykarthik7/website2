@@ -205,11 +205,13 @@
           thumbImg.src = newImg;
         }
         if (thumbBox && newImg) {
-          thumbBox.classList.remove('is-tb-badge', 'is-poster', 'is-banner', 'is-designrush');
+          thumbBox.classList.remove('is-tb-badge', 'is-poster', 'is-certificate', 'is-banner', 'is-designrush');
           if (newImg.includes('_2025_badge')) {
             thumbBox.classList.add('is-tb-badge');
           } else if (newImg.includes('banner')) {
             thumbBox.classList.add('is-banner');
+          } else if (newImg.includes('certificate')) {
+            thumbBox.classList.add('is-certificate');
           } else if (newImg.includes('poster') || newImg.includes('laurel')) {
             thumbBox.classList.add('is-poster');
           } else if (newImg.includes('designrush')) {

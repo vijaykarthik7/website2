@@ -471,6 +471,16 @@
   transform: scale(1.02);
 }
 
+/* Official parchment PDF certificate framed cleanly */
+.aw-media-peek-thumb.is-certificate {
+  background: #f9f6ea;
+}
+.aw-media-peek-thumb.is-certificate img {
+  object-fit: cover;
+  object-position: center 14%;
+  transform: scale(1.02);
+}
+
 /* Wide banner tab preview inside identical frame */
 .aw-media-peek-thumb.is-banner {
   background: #100e16;
@@ -499,6 +509,10 @@
 .aw-visual-cluster:hover .aw-media-peek-thumb.is-designrush img,
 .aw-visual-cluster:hover .aw-media-peek-thumb.is-banner img {
   transform: scale(1.03);
+}
+
+.aw-visual-cluster:hover .aw-media-peek-thumb.is-certificate img {
+  transform: scale(1.07);
 }
 
 /* --- TEXT CLUSTER (METADATA & CONTENT) --- */
