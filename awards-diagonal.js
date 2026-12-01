@@ -199,9 +199,22 @@
           subcaption.textContent = newLabel;
         }
 
+        const thumbBox = itemEl.querySelector('.aw-media-peek-thumb');
         const thumbImg = itemEl.querySelector('.aw-media-peek-thumb img');
         if (thumbImg && newImg) {
           thumbImg.src = newImg;
+        }
+        if (thumbBox && newImg) {
+          thumbBox.classList.remove('is-tb-badge', 'is-poster', 'is-banner', 'is-designrush');
+          if (newImg.includes('_2025_badge')) {
+            thumbBox.classList.add('is-tb-badge');
+          } else if (newImg.includes('banner')) {
+            thumbBox.classList.add('is-banner');
+          } else if (newImg.includes('poster') || newImg.includes('laurel')) {
+            thumbBox.classList.add('is-poster');
+          } else if (newImg.includes('designrush')) {
+            thumbBox.classList.add('is-designrush');
+          }
         }
 
         const descEl = itemEl.querySelector('.aw-info-desc');

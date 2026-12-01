@@ -420,42 +420,85 @@
   z-index: 1;
 }
 
-/* Authentic Award Image Peek Frame */
+/* Authentic Award Image Peek Frame — Uniform Square Edge-to-Edge Sizing */
 .aw-media-peek-thumb {
   margin-top: 14px;
-  width: 120px;
-  height: 75px;
-  border-radius: 10px;
-  background: rgba(14, 14, 14, 0.88);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  width: 112px;
+  height: 112px;
+  border-radius: 16px;
+  background: rgba(14, 13, 19, 0.90);
+  border: 1.5px solid rgba(240, 199, 94, 0.42);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 0;
   box-sizing: border-box;
-  opacity: 0.85;
+  opacity: 0.95;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(248, 225, 154, 0.16);
   transition: all 0.28s ease;
   position: relative;
   z-index: 1;
 }
 
 .aw-media-peek-thumb img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
   transition: transform 0.3s ease;
+}
+
+/* TechBehemoths square card badges have tiny white outer corners in PNG; bleed 8% past frame */
+.aw-media-peek-thumb.is-tb-badge img {
+  transform: scale(1.08);
+}
+
+/* DesignRush transparent-bg badge inside clean white rounded frame */
+.aw-media-peek-thumb.is-designrush {
+  background: #ffffff;
+  padding: 10px;
+}
+.aw-media-peek-thumb.is-designrush img {
+  object-fit: contain;
+}
+
+/* Official winner posters & laurels framed cleanly */
+.aw-media-peek-thumb.is-poster img {
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.02);
+}
+
+/* Wide banner tab preview inside identical frame */
+.aw-media-peek-thumb.is-banner {
+  background: #100e16;
+  padding: 8px;
+}
+.aw-media-peek-thumb.is-banner img {
+  object-fit: contain;
+  transform: none;
 }
 
 .aw-visual-cluster:hover .aw-media-peek-thumb {
   opacity: 1;
   border-color: var(--aw-gold-primary);
-  transform: scale(1.08);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 16px rgba(212, 175, 55, 0.35);
+  transform: scale(1.06);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 20px rgba(245, 186, 19, 0.35);
 }
 
 .aw-visual-cluster:hover .aw-media-peek-thumb img {
   transform: scale(1.05);
+}
+
+.aw-visual-cluster:hover .aw-media-peek-thumb.is-tb-badge img {
+  transform: scale(1.13);
+}
+
+.aw-visual-cluster:hover .aw-media-peek-thumb.is-designrush img,
+.aw-visual-cluster:hover .aw-media-peek-thumb.is-banner img {
+  transform: scale(1.03);
 }
 
 /* --- TEXT CLUSTER (METADATA & CONTENT) --- */
@@ -826,13 +869,14 @@
 
 .aw-gcard-media {
   width: 100%;
-  height: 160px;
-  background: #080808;
-  border-radius: 10px;
+  height: 170px;
+  background: rgba(10, 9, 14, 0.85);
+  border: 1px solid rgba(240, 199, 94, 0.18);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 12px;
   box-sizing: border-box;
   overflow: hidden;
   margin-bottom: 14px;
@@ -843,6 +887,7 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  border-radius: 8px;
   transition: transform 0.3s ease;
 }
 
