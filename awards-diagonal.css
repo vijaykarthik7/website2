@@ -768,9 +768,9 @@
 .aw-gallery-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(7, 6, 10, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: radial-gradient(ellipse at 50% 45%, rgba(8, 7, 12, 0.42) 0%, rgba(5, 5, 8, 0.72) 100%);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   z-index: 999999;
   display: flex;
   align-items: center;
@@ -830,23 +830,38 @@
 .aw-gallery-modal-dialog {
   position: relative;
   z-index: 1;
-  max-width: 1140px;
+  max-width: 1220px;
   width: 100%;
   max-height: 92vh;
-  background: rgba(11, 10, 15, 0.66);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(ellipse 85% 65% at 50% 40%, rgba(16, 14, 22, 0.34) 0%, rgba(8, 7, 12, 0.62) 75%, rgba(5, 5, 8, 0.78) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 24px;
   display: flex;
   flex-direction: column;
   box-shadow:
     0 30px 90px rgba(0, 0, 0, 0.82),
-    0 0 48px rgba(212, 175, 55, 0.10),
+    0 0 48px rgba(212, 175, 55, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.10);
   transform: scale(0.96);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   overflow: hidden;
+}
+
+/* 54px volumetric tech grid overlay inside modal matching main Awards stage */
+.aw-gallery-modal-dialog::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .aw-gallery-modal-dialog::before {
@@ -968,6 +983,34 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 22px;
+}
+
+/* Modal Alternating Zigzag Exhibition Timeline (mirrors main timeline look) */
+.aw-gallery-zigzag-timeline {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 10px 40px;
+}
+
+.aw-gallery-zigzag-timeline .aw-zigzag-item {
+  min-height: 240px;
+  margin-bottom: 48px;
+}
+
+.aw-gallery-zigzag-timeline .aw-waypoint-container {
+  height: 68px;
+}
+
+.aw-gallery-zigzag-timeline .aw-zigzag-item.aw-gallery-hidden {
+  display: none !important;
+}
+
+.aw-gallery-zigzag-timeline .aw-waypoint-container.aw-gallery-hidden {
+  display: none !important;
+}
+
+.aw-gallery-zigzag-timeline .aw-zigzag-path-active {
+  stroke: url(#awGalleryGoldGradient);
 }
 
 .aw-gcard {

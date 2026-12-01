@@ -232,7 +232,7 @@
     });
 
     // -----------------------------------------------------------------
-    // 5. ALL AWARDS GALLERY MODAL (12 RECOGNITIONS)
+    // 5. ALL AWARDS GALLERY MODAL (DIAGONAL ZIGZAG EXHIBITION)
     // -----------------------------------------------------------------
     const galleryModal = document.getElementById('awAllAwardsModal');
     const modal = document.getElementById('awDiagonalModal');
@@ -247,6 +247,280 @@
     if (modal && modal.parentElement !== document.body) {
       document.body.appendChild(modal);
     }
+
+    function classifyAwardThumb(src) {
+      if (!src) return '';
+      if (src.includes('_2025_badge')) return 'is-tb-badge';
+      if (src.includes('designrush')) return 'is-designrush';
+      if (src.includes('banner')) return 'is-banner';
+      if (src.includes('certificate')) return 'is-certificate';
+      if (src.includes('poster') || src.includes('laurel')) return 'is-poster';
+      return '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    // Build alternating zigzag timeline inside All Recognitions modal
+    let galleryTimeline = null;
+    let gallerySvg = null;
+    let galleryPathBg = null;
+    let galleryPathActive = null;
+    let galleryTracerGroup = null;
+    let galleryTotalLength = 0;
+
+    function buildGalleryZigzagTimeline() {
+      if (!galleryScrollBody) return;
+      const oldGrid = galleryScrollBody.querySelector('.aw-gallery-grid');
+      if (!oldGrid) return;
+      const sourceCards = Array.from(oldGrid.querySelectorAll('.aw-gcard'));
+      if (!sourceCards.length) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'aw-zigzag-timeline aw-gallery-zigzag-timeline';
+      wrap.innerHTML = `
+        <svg class="aw-zigzag-svg-canvas" aria-hidden="true">
+          <defs>
+            <linearGradient id="awGalleryGoldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+              <stop offset="15%" stop-color="#E8CE91" />
+              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="85%" stop-color="#E8CE91" />
+              <stop offset="100%" stop-color="#D4AF37" />
+            </linearGradient>
+            <filter id="awGalleryTracerGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path id="awGalleryPathBg" class="aw-zigzag-path-bg" d="" />
+          <path id="awGalleryPathActive" class="aw-zigzag-path-active" d="" />
+          <g id="awGalleryTracerGroup" class="aw-tracer-group" style="opacity: 0;">
+            <circle cx="0" cy="0" r="10" fill="rgba(212, 175, 55, 0.25)" />
+            <circle cx="0" cy="0" r="5" fill="#F8E19A" filter="url(#awGalleryTracerGlow)" />
+          </g>
+        </svg>
+      `;
+
+      sourceCards.forEach((card, idx) => {
+        const cat = card.getAttribute('data-cat') || 'all';
+        const pillRaw = (card.querySelector('.aw-gcard-pill')?.textContent || '2025 RECOGNITION').trim();
+        const yearMatch = pillRaw.match(/\b(20\d{2})\b/);
+        const year = yearMatch ? yearMatch[1] : '2025';
+        const subRaw = pillRaw.replace(year, '').trim() || 'Recognition';
+        const subcaption = subRaw.charAt(0).toUpperCase() + subRaw.slice(1).toLowerCase();
+
+        const imgEl = card.querySelector('.aw-gcard-media img');
+        const imgSrc = imgEl ? imgEl.getAttribute('src') : '';
+        const imgAlt = imgEl ? imgEl.getAttribute('alt') : '';
+        const title = card.querySelector('.aw-gcard-title')?.textContent?.trim() || '';
+        const org = card.querySelector('.aw-gcard-org')?.textContent?.trim() || '';
+        const desc = card.querySelector('.aw-gcard-desc')?.textContent?.trim() || '';
+        const linkEl = card.querySelector('.aw-gcard-link');
+        const href = linkEl ? linkEl.getAttribute('href') : '#';
+        const isExternal = linkEl && linkEl.getAttribute('target') === '_blank';
+        const linkLabel = (linkEl ? linkEl.textContent : 'View recognition').replace(/[→↗]/g, '').trim();
+        const isPdf = cat === 'pdf';
+        const isPhotoModal = cat === 'star-excellence' || isPdf;
+        const numLabel = String(idx + 1).padStart(2, '0');
+        const thumbClass = classifyAwardThumb(imgSrc);
+
+        const article = document.createElement('article');
+        article.className = 'aw-zigzag-item ' + (idx % 2 === 0 ? 'aw-item-odd' : 'aw-item-even');
+        article.setAttribute('data-cat', cat);
+        article.innerHTML = `
+          <div class="aw-visual-cluster"
+            data-modal-img="${escapeHtml(imgSrc)}"
+            ${isPdf ? `data-is-pdf="true" data-pdf-url="${escapeHtml(href)}"` : ''}
+            title="Click to preview award">
+            <div class="aw-anchor-point"></div>
+            <div class="aw-halo-glow"></div>
+            <div class="aw-symbol-icon-wrap">
+              <svg class="aw-symbol-icon aw-star-sparkle" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" />
+              </svg>
+            </div>
+            <div class="aw-big-year">${escapeHtml(year)}</div>
+            <div class="aw-year-subcaption">${escapeHtml(subcaption)}</div>
+            <div class="aw-media-peek-thumb ${thumbClass}">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" loading="lazy" />
+            </div>
+          </div>
+          <div class="aw-text-cluster">
+            <span class="aw-info-tag">${numLabel} &mdash; ${escapeHtml(subRaw.toUpperCase())}</span>
+            <h3 class="aw-info-title">${escapeHtml(title)}</h3>
+            <div class="aw-info-org">${escapeHtml(org)}</div>
+            <p class="aw-info-desc">${escapeHtml(desc)}</p>
+            <div>
+              <a href="${escapeHtml(href)}"
+                ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                ${isPhotoModal ? 'data-modal="true"' : ''}
+                class="aw-link-primary">
+                <span>${escapeHtml(linkLabel)}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(article);
+
+        if (idx < sourceCards.length - 1) {
+          const wp = document.createElement('div');
+          wp.className = 'aw-waypoint-container';
+          wp.innerHTML = `<div class="aw-waypoint-badge">&darr;</div><div class="aw-waypoint-anchor"></div>`;
+          wrap.appendChild(wp);
+        }
+      });
+
+      oldGrid.replaceWith(wrap);
+      galleryTimeline = wrap;
+      gallerySvg = wrap.querySelector('.aw-zigzag-svg-canvas');
+      galleryPathBg = wrap.querySelector('#awGalleryPathBg');
+      galleryPathActive = wrap.querySelector('#awGalleryPathActive');
+      galleryTracerGroup = wrap.querySelector('#awGalleryTracerGroup');
+      applyGalleryFilter('all');
+    }
+
+    function updateGalleryPathOnScroll() {
+      if (!galleryTimeline || !galleryPathActive || !galleryScrollBody || galleryTotalLength <= 0) return;
+
+      const sbRect = galleryScrollBody.getBoundingClientRect();
+      const tlRect = galleryTimeline.getBoundingClientRect();
+      const sbH = galleryScrollBody.clientHeight || sbRect.height;
+
+      const startTrigger = sbRect.top + sbH * 0.72;
+      const endTrigger = sbRect.top + sbH * 0.30;
+      const totalDist = Math.max(1, tlRect.height + (startTrigger - endTrigger));
+      const currentScroll = startTrigger - tlRect.top;
+
+      const progress = Math.max(0.08, Math.min(1, currentScroll / totalDist));
+      const drawnLength = galleryTotalLength * progress;
+
+      galleryPathActive.style.strokeDashoffset = `${galleryTotalLength - drawnLength}`;
+
+      if (galleryTracerGroup) {
+        if (drawnLength > 8 && drawnLength < galleryTotalLength - 4) {
+          const pt = galleryPathActive.getPointAtLength(drawnLength);
+          galleryTracerGroup.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+          galleryTracerGroup.style.opacity = '1';
+        } else {
+          galleryTracerGroup.style.opacity = '0';
+        }
+      }
+    }
+
+    function calculateGalleryZigzagPath() {
+      if (!galleryTimeline || !gallerySvg || !galleryPathActive) return;
+      const rect = galleryTimeline.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (w <= 0 || h <= 0) return;
+
+      gallerySvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      gallerySvg.setAttribute('width', w);
+      gallerySvg.setAttribute('height', h);
+
+      const pts = [{ x: w / 2, y: 10 }];
+      const anchors = galleryTimeline.querySelectorAll('.aw-anchor-point, .aw-waypoint-anchor');
+      anchors.forEach(a => {
+        const parentItem = a.closest('.aw-zigzag-item, .aw-waypoint-container');
+        if (parentItem && parentItem.classList.contains('aw-gallery-hidden')) return;
+        const ar = a.getBoundingClientRect();
+        if (ar.width === 0 && ar.height === 0 && ar.top === 0) return;
+        pts.push({
+          x: (ar.left - rect.left) + ar.width / 2,
+          y: (ar.top - rect.top) + ar.height / 2
+        });
+      });
+      pts.push({ x: w / 2, y: Math.max(20, h - 10) });
+
+      if (pts.length < 3) {
+        if (galleryPathBg) galleryPathBg.setAttribute('d', '');
+        galleryPathActive.setAttribute('d', '');
+        galleryTotalLength = 0;
+        return;
+      }
+
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const dy = p2.y - p1.y;
+        d += ` C ${p1.x} ${p1.y + dy * 0.52}, ${p2.x} ${p2.y - dy * 0.52}, ${p2.x} ${p2.y}`;
+      }
+
+      if (galleryPathBg) galleryPathBg.setAttribute('d', d);
+      galleryPathActive.setAttribute('d', d);
+      galleryTotalLength = galleryPathActive.getTotalLength();
+      galleryPathActive.style.strokeDasharray = `${galleryTotalLength} ${galleryTotalLength}`;
+      updateGalleryPathOnScroll();
+    }
+
+    function applyGalleryFilter(cat) {
+      if (!galleryTimeline) return;
+      const items = Array.from(galleryTimeline.querySelectorAll('.aw-zigzag-item'));
+      const waypoints = Array.from(galleryTimeline.querySelectorAll('.aw-waypoint-container'));
+
+      let visibleCount = 0;
+      const visibleItems = [];
+      items.forEach(item => {
+        const match = (cat === 'all' || item.getAttribute('data-cat') === cat);
+        item.classList.toggle('aw-gallery-hidden', !match);
+        if (match) {
+          const isOdd = visibleCount % 2 === 0;
+          item.classList.toggle('aw-item-odd', isOdd);
+          item.classList.toggle('aw-item-even', !isOdd);
+          const vis = item.querySelector('.aw-visual-cluster');
+          const txt = item.querySelector('.aw-text-cluster');
+          if (vis && txt) {
+            if (isOdd) {
+              item.appendChild(vis);
+              item.appendChild(txt);
+            } else {
+              item.appendChild(txt);
+              item.appendChild(vis);
+            }
+          }
+          visibleItems.push(item);
+          visibleCount++;
+        }
+      });
+
+      // Only keep waypoints directly preceding a second-or-later visible item
+      waypoints.forEach(wp => wp.classList.add('aw-gallery-hidden'));
+      visibleItems.forEach((vItem, vIdx) => {
+        if (vIdx > 0 && vItem.previousElementSibling && vItem.previousElementSibling.classList.contains('aw-waypoint-container')) {
+          vItem.previousElementSibling.classList.remove('aw-gallery-hidden');
+        }
+      });
+
+      if (galleryScrollBody) galleryScrollBody.scrollTop = 0;
+      requestAnimationFrame(calculateGalleryZigzagPath);
+    }
+
+    buildGalleryZigzagTimeline();
+
+    if (galleryScrollBody) {
+      let galleryTick = false;
+      galleryScrollBody.addEventListener('scroll', function () {
+        if (!galleryTick) {
+          requestAnimationFrame(() => {
+            updateGalleryPathOnScroll();
+            galleryTick = false;
+          });
+          galleryTick = true;
+        }
+      }, { passive: true });
+    }
+    window.addEventListener('resize', debounce(calculateGalleryZigzagPath, 150));
 
     function syncModalScrollLock() {
       const anyOpen =
@@ -268,6 +542,9 @@
         galleryModal.classList.add('active');
         if (galleryScrollBody) galleryScrollBody.scrollTop = 0;
         syncModalScrollLock();
+        requestAnimationFrame(() => {
+          setTimeout(calculateGalleryZigzagPath, 60);
+        });
       });
     }
 
@@ -290,17 +567,7 @@
       pill.addEventListener('click', function () {
         galleryFilterPills.forEach(p => p.classList.remove('active'));
         this.classList.add('active');
-
-        const cat = this.getAttribute('data-filter');
-        const cards = document.querySelectorAll('.aw-gcard');
-        cards.forEach(card => {
-          if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-        if (galleryScrollBody) galleryScrollBody.scrollTop = 0;
+        applyGalleryFilter(this.getAttribute('data-filter'));
       });
     });
 
