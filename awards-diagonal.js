@@ -276,7 +276,11 @@
       if (!galleryScrollBody) return;
       const oldGrid = galleryScrollBody.querySelector('.aw-gallery-grid');
       if (!oldGrid) return;
-      const sourceCards = Array.from(oldGrid.querySelectorAll('.aw-gcard'));
+      const sourceCards = Array.from(oldGrid.querySelectorAll('.aw-gcard')).sort((a, b) => {
+        const ya = parseInt((a.querySelector('.aw-gcard-pill')?.textContent || '').match(/\b(20\d{2})\b/)?.[1] || '2025', 10);
+        const yb = parseInt((b.querySelector('.aw-gcard-pill')?.textContent || '').match(/\b(20\d{2})\b/)?.[1] || '2025', 10);
+        return ya - yb;
+      });
       if (!sourceCards.length) return;
 
       const wrap = document.createElement('div');
