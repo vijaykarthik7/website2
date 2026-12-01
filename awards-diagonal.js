@@ -235,20 +235,46 @@
     // 5. ALL AWARDS GALLERY MODAL (12 RECOGNITIONS)
     // -----------------------------------------------------------------
     const galleryModal = document.getElementById('awAllAwardsModal');
+    const modal = document.getElementById('awDiagonalModal');
     const btnViewAll = document.getElementById('btnViewAllAwards');
     const galleryCloseBtn = galleryModal ? galleryModal.querySelector('.aw-gallery-close-btn') : null;
+    const galleryScrollBody = galleryModal ? galleryModal.querySelector('.aw-gallery-scroll-body') : null;
+
+    // Portal modals to document.body so fixed z-index is above navbar stacking context
+    if (galleryModal && galleryModal.parentElement !== document.body) {
+      document.body.appendChild(galleryModal);
+    }
+    if (modal && modal.parentElement !== document.body) {
+      document.body.appendChild(modal);
+    }
+
+    function syncModalScrollLock() {
+      const anyOpen =
+        (galleryModal && galleryModal.classList.contains('active')) ||
+        (modal && modal.classList.contains('active'));
+      if (anyOpen) {
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+        if (window.lenis) window.lenis.stop();
+      } else {
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+        if (window.lenis) window.lenis.start();
+      }
+    }
 
     if (btnViewAll && galleryModal) {
       btnViewAll.addEventListener('click', function () {
         galleryModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        if (galleryScrollBody) galleryScrollBody.scrollTop = 0;
+        syncModalScrollLock();
       });
     }
 
     function closeGalleryModal() {
       if (!galleryModal) return;
       galleryModal.classList.remove('active');
-      document.body.style.overflow = '';
+      syncModalScrollLock();
     }
 
     if (galleryCloseBtn) galleryCloseBtn.addEventListener('click', closeGalleryModal);
@@ -274,13 +300,13 @@
             card.style.display = 'none';
           }
         });
+        if (galleryScrollBody) galleryScrollBody.scrollTop = 0;
       });
     });
 
     // -----------------------------------------------------------------
     // 6. SINGLE ITEM LIGHTBOX MODAL
     // -----------------------------------------------------------------
-    const modal = document.getElementById('awDiagonalModal');
     const modalClose = modal ? modal.querySelector('.aw-modal-close-btn') : null;
     const modalImg = modal ? modal.querySelector('.aw-modal-img') : null;
     const modalPdf = modal ? modal.querySelector('.aw-modal-pdf-frame') : null;
@@ -321,15 +347,13 @@
       }
 
       modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
+      syncModalScrollLock();
     }
 
     function closeModal() {
       if (!modal) return;
       modal.classList.remove('active');
-      if (!galleryModal || !galleryModal.classList.contains('active')) {
-        document.body.style.overflow = '';
-      }
+      syncModalScrollLock();
       if (modalPdf) modalPdf.src = '';
     }
 

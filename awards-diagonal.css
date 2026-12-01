@@ -839,8 +839,11 @@
 
 /* Scrollable Cards Grid (12 Recognitions) */
 .aw-gallery-scroll-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 28px 32px;
   box-sizing: border-box;
 }
