@@ -1675,6 +1675,58 @@ body.d2-body .d2-manifesto-body,
   }
 }
 
+/* ==========================================================================
+   SCROLL FADE-UP REVEAL ENGINE (ALL SERVICE LANDING, DETAIL & INSIGHT PAGES)
+   ========================================================================== */
+html.d2-scroll-ready .d2-reveal-item {
+  opacity: 0;
+  transform: translateY(42px);
+  filter: blur(5px);
+  will-change: opacity, transform, filter;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+html.d2-scroll-ready:not(.d2-scroll-transitions) .d2-reveal-item {
+  transition: none !important;
+}
+
+html.d2-scroll-ready.d2-scroll-transitions .d2-reveal-item {
+  transition:
+    opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d2-reveal-delay, 0ms);
+}
+
+html.d2-scroll-ready .d2-reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+html.d2-scroll-ready .d2-reveal-item.is-revealed.is-settled {
+  filter: none;
+  will-change: auto;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition-delay: 0ms;
+}
+
+/* Ensure card hover elevation overrides revealed translateY(0) */
+html.d2-scroll-ready .d2-reality-card.is-revealed:hover { transform: translateY(-3px); }
+html.d2-scroll-ready .d2-article-card.is-revealed:hover { transform: translateY(-4px); }
+html.d2-scroll-ready .d2-process-step.is-revealed:hover { transform: translateY(-2px); }
+html.d2-scroll-ready .d2-tech-item.is-revealed:hover { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.d2-scroll-ready .d2-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
 
 
 /* ==========================================================================

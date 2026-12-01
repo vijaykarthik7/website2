@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initReadingProgressBar();
   initSmoothScroll();
   initHeroVisuals(prefersReducedMotion);
+  initD2ScrollReveal(prefersReducedMotion);
 });
 
 /* ==========================================================================
@@ -473,4 +474,176 @@ function initSmoothScroll() {
    ========================================================================== */
 function initHeroVisuals(reducedMotion) {
   // Can be extended with per-service SVG/Canvas micro-animations
+}
+
+/* ==========================================================================
+   9. SCROLL FADE-UP REVEAL ENGINE (ALL SERVICE LANDING, DETAIL & INSIGHT PAGES)
+   ========================================================================== */
+function initD2ScrollReveal(reducedMotion) {
+  // Homepage #services has its own master scroll reveal engine in script.js
+  if (!document.body || !document.body.classList.contains('d2-body')) return;
+  if (reducedMotion) return;
+
+  document.documentElement.classList.add('d2-scroll-ready');
+
+  const registered = new Set();
+
+  function markReveal(el, delayMs = 0, immediate = false) {
+    if (!el || registered.has(el)) return;
+    registered.add(el);
+
+    el.classList.add('d2-reveal-item');
+    if (delayMs > 0) {
+      el.style.setProperty('--d2-reveal-delay', `${delayMs}ms`);
+      el.setAttribute('data-reveal-delay', String(delayMs));
+    }
+
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    if (immediate || (rect.top < vh * 0.92 && rect.bottom > 0)) {
+      requestAnimationFrame(() => {
+        el.classList.add('is-revealed');
+        setTimeout(() => {
+          if (el.classList.contains('is-revealed')) {
+            el.classList.add('is-settled');
+          }
+        }, 850 + delayMs);
+      });
+    }
+  }
+
+  // Single block targets across landing, service detail, and insight pages
+  const singleSelectors = [
+    '.d2-manifesto-grid > div',
+    '.d2-disciplines-header',
+    '.d2-disciplines-composer',
+    '.d2-svc-hero-grid > div',
+    '.d2-reality-left',
+    '.d2-capabilities-header',
+    '.d2-cap-nav',
+    '.d2-cap-stage',
+    '.d2-tech-grid > div:first-child',
+    '.d2-tech-card',
+    '.d2-trends-top',
+    '#process .d2-container > div:first-child',
+    '.d2-cta-box',
+    '.d2-article-hero .d2-container',
+    '.d2-article-body > p',
+    '.d2-article-body > h2',
+    '.d2-article-body > ul',
+    '.d2-article-body > ol',
+    '.d2-article-body > blockquote',
+    '.d2-article-callout',
+    '.d2-article-references'
+  ];
+
+  // Staggered groups
+  const groupSelectors = [
+    { container: '.d2-disciplines-mobile', items: '.d2-discipline-mobile-card', stagger: 90 },
+    { container: '.d2-reality-stagger', items: '.d2-reality-card', stagger: 100 },
+    { container: '.d2-tech-list', items: '.d2-tech-item', stagger: 80 },
+    { container: '.d2-process-timeline', items: '.d2-process-step', stagger: 90 },
+    { container: '.d2-article-sidebar', items: '.d2-sidebar-card', stagger: 110 },
+    { container: '.d2-footer-grid', items: '.d2-footer-col', stagger: 80 }
+  ];
+
+  singleSelectors.forEach(sel => {
+    document.querySelectorAll(sel).forEach((el, idx) => {
+      const isHero = sel.includes('hero-grid') || sel.includes('manifesto-grid') || sel.includes('article-hero');
+      markReveal(el, isHero ? idx * 90 : 0, false);
+    });
+  });
+
+  groupSelectors.forEach(({ container, items, stagger }) => {
+    document.querySelectorAll(container).forEach(contEl => {
+      contEl.querySelectorAll(items).forEach((item, idx) => {
+        markReveal(item, Math.min(idx, 5) * stagger, false);
+      });
+    });
+  });
+
+  // Register carousel cards separately and reveal all cards in the track when carousel enters view
+  const carouselViewport = document.getElementById('d2CarouselViewport');
+  const carouselCards = carouselViewport ? Array.from(carouselViewport.querySelectorAll('.d2-article-card')) : [];
+  carouselCards.forEach((card, idx) => {
+    if (!registered.has(card)) {
+      registered.add(card);
+      card.classList.add('d2-reveal-item');
+      const delayMs = (idx % 4) * 100;
+      if (delayMs > 0) {
+        card.style.setProperty('--d2-reveal-delay', `${delayMs}ms`);
+        card.setAttribute('data-reveal-delay', String(delayMs));
+      }
+    }
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    registered.forEach(el => el.classList.add('is-revealed', 'is-settled'));
+    return;
+  }
+
+  // Force synchronous layout so initial opacity:0 / translateY(42px) snaps without fading out on load,
+  // then enable smooth fade-up transitions on the next animation frame.
+  void document.documentElement.offsetHeight;
+  requestAnimationFrame(() => {
+    document.documentElement.classList.add('d2-scroll-transitions');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    entries.forEach(entry => {
+      const el = entry.target;
+
+      if (el === carouselViewport) {
+        if (entry.isIntersecting) {
+          carouselCards.forEach((card, idx) => {
+            const delayMs = (idx % 4) * 100;
+            card.classList.add('is-revealed');
+            setTimeout(() => {
+              if (card.classList.contains('is-revealed')) card.classList.add('is-settled');
+            }, 850 + delayMs);
+          });
+        } else if (entry.boundingClientRect.top > vh + 120) {
+          carouselCards.forEach(card => card.classList.remove('is-revealed', 'is-settled'));
+        }
+        return;
+      }
+
+      if (entry.isIntersecting) {
+        el.classList.add('is-revealed');
+        const delayMs = parseFloat(el.getAttribute('data-reveal-delay') || '0');
+        setTimeout(() => {
+          if (el.classList.contains('is-revealed')) {
+            el.classList.add('is-settled');
+          }
+        }, 850 + delayMs);
+      } else if (entry.boundingClientRect.top > vh + 120) {
+        // Reset only when scrolled well back above viewport so scrolling down replays fade-up
+        el.classList.remove('is-revealed', 'is-settled');
+      }
+    });
+  }, {
+    root: null,
+    rootMargin: '0px 0px -8% 0px',
+    threshold: 0.04
+  });
+
+  registered.forEach(el => {
+    if (!el.classList.contains('d2-article-card')) {
+      observer.observe(el);
+    }
+  });
+
+  if (carouselViewport && carouselCards.length) {
+    observer.observe(carouselViewport);
+  }
+
+  // Bottom-of-page safety check so footer and last CTA never stay hidden on short viewports
+  window.addEventListener('scroll', () => {
+    if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 80)) {
+      document.querySelectorAll('.d2-reveal-item:not(.is-revealed)').forEach(el => {
+        el.classList.add('is-revealed', 'is-settled');
+      });
+    }
+  }, { passive: true });
 }

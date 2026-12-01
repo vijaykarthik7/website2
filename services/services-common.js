@@ -190,6 +190,14 @@ function initScrollFadeUp() {
     '.svc-process-step',
     '.svc-cta-banner',
     '.svc-cta-box',
+    '.svc-article-body > p',
+    '.svc-article-body > h2',
+    '.svc-article-body > ul',
+    '.svc-article-body > ol',
+    '.svc-article-body > blockquote',
+    '.svc-article-callout',
+    '.svc-article-references',
+    '.svc-sidebar-card',
     '.svc-fade-up'
   ].join(', ');
 
