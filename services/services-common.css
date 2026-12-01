@@ -5,31 +5,31 @@
    ========================================================================== */
 
 :root {
-  /* Dark Luxury Palette */
-  --svc-bg-primary: #050505;
-  --svc-bg-secondary: #0c0c0f;
-  --svc-bg-elevated: #141418;
-  --svc-bg-card: rgba(18, 18, 22, 0.75);
-  --svc-bg-card-hover: rgba(24, 24, 30, 0.95);
+  /* Dark Luxury Palette — Matched to Hero Chiaroscuro Theme */
+  --svc-bg-primary: #09080c;
+  --svc-bg-secondary: rgba(18, 15, 24, 0.56);
+  --svc-bg-elevated: rgba(24, 20, 32, 0.78);
+  --svc-bg-card: rgba(14, 13, 19, 0.74);
+  --svc-bg-card-hover: rgba(24, 21, 30, 0.90);
 
-  /* Gold Accent Hierarchy (Refined, Minimal, High-Contrast) */
-  --svc-gold: #C9A45C;
-  --svc-gold-bright: #E5C378;
-  --svc-gold-deep: #A38038;
-  --svc-gold-glow: rgba(201, 164, 92, 0.35);
-  --svc-gold-ambient: rgba(201, 164, 92, 0.08);
-  --svc-gold-border: rgba(201, 164, 92, 0.22);
-  --svc-gold-border-subtle: rgba(201, 164, 92, 0.12);
+  /* Gold Accent Hierarchy (Hero Warm Champagne & Amber Gold) */
+  --svc-gold: #f5ba13;
+  --svc-gold-bright: #ffe066;
+  --svc-gold-deep: #d9930d;
+  --svc-gold-glow: rgba(245, 186, 19, 0.45);
+  --svc-gold-ambient: rgba(245, 186, 19, 0.14);
+  --svc-gold-border: rgba(240, 199, 94, 0.28);
+  --svc-gold-border-subtle: rgba(240, 199, 94, 0.16);
 
   /* Typography Colors */
   --svc-text-primary: #FFFFFF;
-  --svc-text-secondary: #A8A8A8;
-  --svc-text-muted: #808088;
-  --svc-text-dim: #505058;
+  --svc-text-secondary: #b5b2a8;
+  --svc-text-muted: #94a3b8;
+  --svc-text-dim: #64646e;
 
   /* Borders & Dividers */
-  --svc-border-subtle: rgba(255, 255, 255, 0.07);
-  --svc-border-medium: rgba(255, 255, 255, 0.12);
+  --svc-border-subtle: rgba(240, 199, 94, 0.14);
+  --svc-border-medium: rgba(240, 199, 94, 0.24);
 
   /* Typography Stacks */
   --svc-font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -54,7 +54,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--svc-bg-primary);
+  background-color: #09080c;
   color: var(--svc-text-primary);
   font-family: var(--svc-font-body);
   text-rendering: optimizeLegibility;
@@ -62,7 +62,13 @@ html {
 }
 
 body {
-  background-color: var(--svc-bg-primary);
+  background-color: #09080c;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 10%, rgba(245, 186, 19, 0.16) 0%, rgba(248, 225, 154, 0.08) 36%, transparent 72%),
+    radial-gradient(circle 750px at 80% 42%, rgba(212, 175, 55, 0.10) 0%, transparent 65%),
+    radial-gradient(circle 700px at 18% 72%, rgba(245, 186, 19, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #09080c 0%, #17131e 35%, #120f18 70%, #070609 100%);
+  background-attachment: fixed;
   color: var(--svc-text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -74,18 +80,18 @@ a {
   text-decoration: none;
 }
 
-/* Ambient Background Grid & Subtle Glow */
+/* Ambient Background Grid & Warm Hero Glow */
 .svc-ambient-background {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(circle at 50% 0%, var(--svc-gold-ambient) 0%, transparent 55%),
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    radial-gradient(ellipse 68% 60% at 50% 10%, rgba(248, 225, 154, 0.18) 0%, rgba(245, 186, 19, 0.10) 36%, transparent 72%),
+    linear-gradient(rgba(240, 199, 94, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 199, 94, 0.018) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 .svc-container {
@@ -162,9 +168,11 @@ a {
 
 /* Gold Gradient Text Accent */
 .svc-gold-text {
-  background: linear-gradient(135deg, #FFF6DD 0%, #E5C378 45%, #C9A45C 75%, #A38038 100%);
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 22%, #f5ba13 55%, #e08704 85%, #b45309 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(245, 186, 19, 0.38));
 }
 
 /* ==========================================================================
@@ -228,16 +236,16 @@ html.svc-scroll-ready .svc-fade-up.is-revealed.is-settled {
 }
 
 .svc-btn-primary {
-  background: var(--svc-gold);
-  color: #050505;
-  border: 1px solid var(--svc-gold);
-  box-shadow: 0 4px 20px rgba(201, 164, 92, 0.25);
+  background: linear-gradient(135deg, #ffe066 0%, #f5ba13 55%, #d9930d 100%);
+  color: #09080c;
+  border: 1px solid rgba(255, 249, 219, 0.65);
+  box-shadow: 0 4px 22px rgba(245, 186, 19, 0.30);
 }
 
 .svc-btn-primary:hover {
-  background: var(--svc-gold-bright);
+  background: linear-gradient(135deg, #fff3b0 0%, #ffe066 50%, #f5ba13 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(201, 164, 92, 0.4);
+  box-shadow: 0 8px 30px rgba(245, 186, 19, 0.48);
 }
 
 .svc-btn-secondary {
@@ -263,9 +271,10 @@ html.svc-scroll-ready .svc-fade-up.is-revealed.is-settled {
   left: 0;
   width: 100%;
   height: var(--svc-nav-height);
-  background: rgba(5, 5, 5, 0.88);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--svc-border-subtle);
+  background: rgba(9, 8, 12, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(240, 199, 94, 0.16);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -1728,11 +1737,14 @@ html.svc-scroll-ready .svc-fade-up.is-revealed.is-settled {
 }
 
 .svc-article-callout {
-  background: rgba(201, 164, 92, 0.06);
-  border: 1px solid var(--svc-gold-border);
+  background: rgba(14, 13, 19, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(240, 199, 94, 0.24);
   padding: 28px;
   border-radius: 14px;
   margin: 36px 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(248, 225, 154, 0.12);
 }
 
 .svc-article-callout-title {
@@ -1777,10 +1789,13 @@ html.svc-scroll-ready .svc-fade-up.is-revealed.is-settled {
 }
 
 .svc-sidebar-card {
-  background: var(--svc-bg-secondary);
-  border: 1px solid var(--svc-border-subtle);
+  background: rgba(14, 13, 19, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(240, 199, 94, 0.22);
   border-radius: 16px;
   padding: 28px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(248, 225, 154, 0.12);
 }
 
 .svc-sidebar-title {

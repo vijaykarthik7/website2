@@ -72,7 +72,7 @@ function initManifestoCanvas(reducedMotion) {
           ctx.lineTo(nodes[j].x, nodes[j].y);
           const alpha = (1 - dist / 120) * 0.25;
           ctx.strokeStyle = nodes[i].gold || nodes[j].gold 
-            ? `rgba(201, 164, 92, ${alpha})` 
+            ? `rgba(245, 186, 19, ${alpha})` 
             : `rgba(255, 255, 255, ${alpha * 0.5})`;
           ctx.lineWidth = 1;
           ctx.stroke();
@@ -91,9 +91,9 @@ function initManifestoCanvas(reducedMotion) {
 
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-      ctx.fillStyle = n.gold ? '#C9A45C' : '#FFFFFF';
-      ctx.shadowBlur = n.gold ? 8 : 0;
-      ctx.shadowColor = 'rgba(201, 164, 92, 0.6)';
+      ctx.fillStyle = n.gold ? '#f5ba13' : '#FFFFFF';
+      ctx.shadowBlur = n.gold ? 10 : 0;
+      ctx.shadowColor = 'rgba(245, 186, 19, 0.75)';
       ctx.fill();
       ctx.shadowBlur = 0;
     }
