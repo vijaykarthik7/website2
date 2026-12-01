@@ -721,14 +721,54 @@
 /* ==========================================================================
    5. ALL AWARDS GALLERY MODAL (12 RECOGNITIONS)
    ========================================================================== */
+@keyframes awModalAuroraShift {
+  0% {
+    transform: translate(-55%, -55%) scale(0.95) rotate(0deg);
+    opacity: 0.72;
+    filter: blur(90px) hue-rotate(-8deg);
+  }
+  50% {
+    transform: translate(-45%, -42%) scale(1.14) rotate(14deg);
+    opacity: 0.96;
+    filter: blur(95px) hue-rotate(12deg);
+  }
+  100% {
+    transform: translate(-52%, -48%) scale(1.04) rotate(-10deg);
+    opacity: 0.82;
+    filter: blur(88px) hue-rotate(-14deg);
+  }
+}
+
+@keyframes awModalOrbDrift {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-18%, -14%) scale(1.2);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(14%, -8%) scale(0.92);
+    opacity: 0.65;
+  }
+}
+
+@keyframes awDialogRimSheen {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translateX(-12%) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(12%) scale(1.08);
+  }
+}
+
 .aw-gallery-modal-backdrop {
   position: fixed;
   inset: 0;
-  background:
-    radial-gradient(circle 820px at 50% 18%, rgba(248, 225, 154, 0.24) 0%, rgba(212, 175, 55, 0.12) 36%, rgba(56, 189, 248, 0.04) 58%, transparent 78%),
-    radial-gradient(circle 640px at 85% 75%, rgba(244, 211, 107, 0.15) 0%, transparent 65%),
-    radial-gradient(circle 640px at 15% 78%, rgba(212, 175, 55, 0.13) 0%, transparent 65%),
-    rgba(9, 8, 12, 0.82);
+  background: rgba(7, 6, 10, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   z-index: 999999;
@@ -740,6 +780,46 @@
   transition: opacity 0.3s ease;
   padding: 20px;
   box-sizing: border-box;
+  overflow: hidden;
+}
+
+.aw-gallery-modal-backdrop::before,
+.aw-gallery-modal-backdrop::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+}
+
+.aw-gallery-modal-backdrop::before {
+  top: 26%;
+  left: 50%;
+  width: 78vw;
+  height: 62vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(248, 225, 154, 0.24) 0%,
+    rgba(212, 175, 55, 0.13) 34%,
+    rgba(56, 189, 248, 0.08) 58%,
+    transparent 80%
+  );
+  animation: awModalAuroraShift 13s ease-in-out infinite alternate;
+}
+
+.aw-gallery-modal-backdrop::after {
+  bottom: 8%;
+  right: 10%;
+  width: 52vw;
+  height: 52vh;
+  background: radial-gradient(
+    circle at center,
+    rgba(97, 218, 251, 0.14) 0%,
+    rgba(244, 211, 107, 0.12) 42%,
+    transparent 74%
+  );
+  filter: blur(95px);
+  animation: awModalOrbDrift 16s ease-in-out infinite alternate;
 }
 
 .aw-gallery-modal-backdrop.active {
@@ -749,25 +829,49 @@
 
 .aw-gallery-modal-dialog {
   position: relative;
+  z-index: 1;
   max-width: 1140px;
   width: 100%;
   max-height: 92vh;
-  background:
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(248, 225, 154, 0.20) 0%, rgba(212, 175, 55, 0.09) 46%, transparent 76%),
-    radial-gradient(circle 540px at 88% 82%, rgba(244, 211, 107, 0.12) 0%, transparent 65%),
-    radial-gradient(circle 540px at 12% 88%, rgba(212, 175, 55, 0.10) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(24, 20, 16, 0.94) 0%, rgba(16, 14, 20, 0.96) 55%, rgba(12, 11, 15, 0.98) 100%);
-  border: 1px solid rgba(248, 225, 154, 0.34);
+  background: rgba(11, 10, 15, 0.66);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 24px;
   display: flex;
   flex-direction: column;
   box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.85),
-    0 0 70px rgba(212, 175, 55, 0.22),
-    inset 0 1px 0 rgba(248, 225, 154, 0.22);
+    0 30px 90px rgba(0, 0, 0, 0.82),
+    0 0 48px rgba(212, 175, 55, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
   transform: scale(0.96);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   overflow: hidden;
+}
+
+.aw-gallery-modal-dialog::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 15%;
+  width: 70%;
+  height: 260px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(248, 225, 154, 0.10) 35%,
+    rgba(56, 189, 248, 0.06) 62%,
+    transparent 80%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+  animation: awDialogRimSheen 9s ease-in-out infinite alternate;
+}
+
+.aw-gallery-modal-dialog > * {
+  position: relative;
+  z-index: 1;
 }
 
 .aw-gallery-modal-backdrop.active .aw-gallery-modal-dialog {
@@ -779,8 +883,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 24px 32px 18px;
-  background: linear-gradient(180deg, rgba(248, 225, 154, 0.06) 0%, transparent 100%);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .aw-gallery-title-box h3 {
@@ -820,8 +924,8 @@
   align-items: center;
   gap: 10px;
   padding: 14px 32px;
-  background: rgba(24, 20, 15, 0.58);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  background: rgba(12, 11, 16, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   overflow-x: auto;
 }
 
@@ -867,15 +971,13 @@
 }
 
 .aw-gcard {
-  background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(248, 225, 154, 0.10) 0%, rgba(212, 175, 55, 0.04) 50%, transparent 80%),
-    rgba(24, 20, 17, 0.82);
-  border: 1px solid rgba(212, 175, 55, 0.26);
+  background: rgba(16, 15, 20, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
   padding: 18px;
   display: flex;
   flex-direction: column;
-  box-shadow: inset 0 1px 0 rgba(248, 225, 154, 0.12), 0 8px 24px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.42);
   transition: all 0.25s ease;
   position: relative;
 }
@@ -883,7 +985,7 @@
 .aw-gcard:hover {
   border-color: var(--aw-gold-primary);
   transform: translateY(-4px);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75), 0 0 26px rgba(212, 175, 55, 0.28);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.22);
 }
 
 .aw-gcard-pill {
@@ -902,8 +1004,8 @@
 .aw-gcard-media {
   width: 100%;
   height: 170px;
-  background: radial-gradient(circle at 50% 45%, rgba(248, 225, 154, 0.12) 0%, rgba(16, 14, 18, 0.88) 80%);
-  border: 1px solid rgba(240, 199, 94, 0.22);
+  background: rgba(10, 9, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -970,11 +1072,9 @@
 .aw-modal-backdrop {
   position: fixed;
   inset: 0;
-  background:
-    radial-gradient(circle 760px at 50% 25%, rgba(248, 225, 154, 0.22) 0%, rgba(212, 175, 55, 0.10) 40%, transparent 75%),
-    rgba(9, 8, 12, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(7, 6, 10, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   z-index: 9999999;
   display: flex;
   align-items: center;
@@ -984,6 +1084,27 @@
   transition: opacity 0.3s ease;
   padding: 20px;
   box-sizing: border-box;
+  overflow: hidden;
+}
+
+.aw-modal-backdrop::before {
+  content: '';
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  width: 72vw;
+  height: 58vh;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(248, 225, 154, 0.22) 0%,
+    rgba(212, 175, 55, 0.11) 36%,
+    rgba(56, 189, 248, 0.08) 60%,
+    transparent 80%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: awModalAuroraShift 13s ease-in-out infinite alternate;
 }
 
 .aw-modal-backdrop.active {
@@ -993,22 +1114,23 @@
 
 .aw-modal-card {
   position: relative;
+  z-index: 1;
   max-width: 860px;
   width: 100%;
   max-height: 90vh;
-  background:
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(248, 225, 154, 0.18) 0%, rgba(212, 175, 55, 0.08) 46%, transparent 75%),
-    linear-gradient(180deg, rgba(24, 20, 16, 0.96) 0%, rgba(14, 12, 16, 0.98) 100%);
-  border: 1px solid rgba(248, 225, 154, 0.36);
+  background: rgba(12, 11, 16, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
   padding: 26px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.88),
-    0 0 60px rgba(212, 175, 55, 0.22),
-    inset 0 1px 0 rgba(248, 225, 154, 0.20);
+    0 30px 80px rgba(0, 0, 0, 0.84),
+    0 0 44px rgba(212, 175, 55, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
   transform: scale(0.95);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
