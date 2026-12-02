@@ -23,7 +23,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initHeroVisuals(prefersReducedMotion);
   initD2ScrollReveal(prefersReducedMotion);
+  ensureChatbotLoaded();
 });
+
+function ensureChatbotLoaded() {
+  if (window.__riyadviChatbotInitialized || document.getElementById('riyadviChatbotRoot')) return;
+  if (!document.querySelector('link[href*="chatbot.css"]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/chatbot.css?v=1.0';
+    document.head.appendChild(css);
+  }
+  if (!document.querySelector('script[src*="chatbot.js"]')) {
+    const js = document.createElement('script');
+    js.src = '/chatbot.js?v=1.0';
+    document.body.appendChild(js);
+  }
+}
 
 /* ==========================================================================
    1. MANIFESTO GENERATIVE PARTICLE WAVE CANVAS
