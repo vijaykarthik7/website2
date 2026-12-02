@@ -3846,7 +3846,7 @@ void main(void) {
     },
     {
       keywords: ['consultation', 'talk', 'contact', 'call', 'meeting', 'quote'],
-      reply: "You can book a free growth consultation right now! Call us at +91 9080822034, chat via WhatsApp at +91 8072487427, or complete the contact form below."
+      reply: "You can book a free growth consultation right now! Call us or chat via WhatsApp at +91 8072487427, or complete the contact form below."
     }
   ];
 
