@@ -31,12 +31,12 @@ function ensureChatbotLoaded() {
   if (!document.querySelector('link[href*="chatbot.css"]')) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/chatbot.css?v=1.0';
+    css.href = '/chatbot.css?v=1.1';
     document.head.appendChild(css);
   }
   if (!document.querySelector('script[src*="chatbot.js"]')) {
     const js = document.createElement('script');
-    js.src = '/chatbot.js?v=1.0';
+    js.src = '/chatbot.js?v=1.1';
     document.body.appendChild(js);
   }
 }

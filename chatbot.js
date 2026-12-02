@@ -263,18 +263,13 @@
       </form>
     </div>
 
-    <button type="button" class="rcb-launcher" id="rcbLauncher" aria-label="Open Riyadvi AI Chatbot" aria-expanded="false">
-      <span class="rcb-launcher-icon-wrap">
-        <span class="rcb-pulse-dot"></span>
-        <svg class="rcb-launcher-chat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <svg class="rcb-launcher-close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </span>
-      <span class="rcb-launcher-label">Ask Riyadvi AI</span>
+    <button type="button" class="rcb-launcher" id="rcbLauncher" title="Ask Riyadvi AI" aria-label="Open Riyadvi AI Chatbot" aria-expanded="false">
+      <span class="rcb-pulse-dot"></span>
+      <img src="/assets/riyadvilogo.png" alt="Riyadvi AI" class="rcb-launcher-logo" />
+      <svg class="rcb-launcher-close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
     </button>
   `;
 
