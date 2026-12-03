@@ -9,6 +9,9 @@
   window.__riyadviChatbotInitialized = true;
 
   const STORAGE_KEY = 'riyadvi_chatbot_history_v1';
+  const MEETING_STATE_KEY = 'riyadvi_chatbot_meeting_v1';
+  const MEETING_RECIPIENT = 'vijaykarthikeyanu77@gmail.com';
+  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${MEETING_RECIPIENT}`;
   const PHONE_DISPLAY = '+91 8072487427';
   const PHONE_TEL = 'tel:+918072487427';
   const WHATSAPP_BASE = 'https://wa.me/918072487427';
@@ -41,13 +44,24 @@
     return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
+  const SERVICE_CHOICES = [
+    'Web Development',
+    'Mobile App Development',
+    'UI/UX Design',
+    'Custom Software & AI',
+    'Digital Marketing',
+    'E-Commerce Solutions',
+    '3D Modeling & AR/VR',
+    'Riyadvi Guardian'
+  ];
+
   const QUICK_CHIPS = [
+    { label: 'Book a Meeting', action: 'start-meeting' },
     { label: 'Services', query: 'What services do you offer?' },
     { label: 'Project Estimate', query: 'How much does a project cost?' },
     { label: 'Riyadvi Guardian', query: 'What is Riyadvi Guardian?' },
     { label: 'Awards', query: 'Tell me about your awards' },
-    { label: 'WhatsApp / Call', query: 'How can I contact or talk to your team?' },
-    { label: 'Start Brief', query: 'I want to start a project brief' }
+    { label: 'WhatsApp / Call', query: 'How can I contact or talk to your team?' }
   ];
 
   const KNOWLEDGE_BASE = [
@@ -284,7 +298,64 @@
   const formEl = document.getElementById('rcbForm');
   const inputEl = document.getElementById('rcbInput');
 
+  const MEETING_TRIGGERS = [
+    'meeting', 'schedule', 'appointment', 'arrange a call', 'book a call',
+    'book a meeting', 'set up a call', 'consultation', 'meet with', 'zoom', 'google meet'
+  ];
+
+  function isMeetingTrigger(query) {
+    const q = query.toLowerCase();
+    return MEETING_TRIGGERS.some(t => q.includes(t));
+  }
+
+  function buildMailtoHref(name, phone, service) {
+    const subject = `Meeting Request from ${name} — ${service}`;
+    const body = [
+      'New Meeting Request (Riyadvi AI Chatbot)',
+      '',
+      `Name: ${name}`,
+      `Phone Number: ${phone}`,
+      `Service Needed: ${service}`,
+      `Page: ${window.location.href}`
+    ].join('\n');
+    return `mailto:${MEETING_RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function buildWhatsappMeetingHref(name, phone, service) {
+    const msg = `Hi Riyadvi team, I'd like to schedule a meeting.\nName: ${name}\nPhone: ${phone}\nService: ${service}`;
+    return `${WHATSAPP_BASE}?text=${encodeURIComponent(msg)}`;
+  }
+
+  async function sendMeetingEmail(name, phone, service) {
+    const payload = {
+      name,
+      phone,
+      service_needed: service,
+      source_page: window.location.href,
+      submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
+      _subject: `New Meeting Request: ${name} (${service})`,
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === 'false' || data.success === false) {
+      throw new Error(data.message || 'Failed to deliver email');
+    }
+    return data;
+  }
+
   let history = [];
+  let meetingState = null;
 
   function saveHistory() {
     try {
@@ -292,11 +363,30 @@
     } catch (_) {}
   }
 
+  function saveMeetingState() {
+    try {
+      if (meetingState) {
+        sessionStorage.setItem(MEETING_STATE_KEY, JSON.stringify(meetingState));
+      } else {
+        sessionStorage.removeItem(MEETING_STATE_KEY);
+      }
+    } catch (_) {}
+  }
+
   function renderActions(actions) {
     if (!actions || !actions.length) return '';
-    return `<div class="rcb-actions">${actions.map((act, i) => {
+    return `<div class="rcb-actions">${actions.map((act) => {
       if (act.type === 'scroll') {
         return `<button type="button" class="rcb-action-btn" data-rcb-scroll="${act.target}">${act.label}</button>`;
+      }
+      if (act.type === 'start-meeting') {
+        return `<button type="button" class="rcb-action-btn" data-rcb-start-meeting="true">${act.label}</button>`;
+      }
+      if (act.type === 'pick-service') {
+        return `<button type="button" class="rcb-action-btn" data-rcb-service="${escapeText(act.value)}">${act.label}</button>`;
+      }
+      if (act.type === 'cancel-meeting') {
+        return `<button type="button" class="rcb-action-btn is-secondary" data-rcb-cancel-meeting="true">${act.label}</button>`;
       }
       const tgt = act.sameTab ? '' : 'target="_blank" rel="noopener noreferrer"';
       return `<a href="${act.href}" ${tgt} class="rcb-action-btn">${act.label}</a>`;
@@ -317,14 +407,23 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
+  function pushBotMessage(html, actions) {
+    const botItem = { role: 'bot', html, actions: actions || [], time: nowTime() };
+    history.push(botItem);
+    appendMessageEl(botItem);
+    saveHistory();
+  }
+
   function seedWelcome() {
+    meetingState = null;
+    saveMeetingState();
     history = [
       {
         role: 'bot',
-        html: `Welcome to <strong>Riyadvi Software Technologies</strong>! I'm your AI studio concierge. How can I assist you with web engineering, mobile apps, AI solutions, or growth today?`,
+        html: `Welcome to <strong>Riyadvi Software Technologies</strong>! I'm your AI studio concierge. I can answer questions about our services or schedule a meeting with our team.`,
         actions: [
-          { label: 'Explore Services →', type: 'scroll', target: '#services' },
-          { label: 'Project Estimator →', type: 'scroll', target: '#estimator' }
+          { label: 'Book a Meeting →', type: 'start-meeting' },
+          { label: 'Explore Services →', type: 'scroll', target: '#services' }
         ],
         time: nowTime()
       }
@@ -336,6 +435,13 @@
 
   function loadHistory() {
     try {
+      const mRaw = sessionStorage.getItem(MEETING_STATE_KEY);
+      if (mRaw) {
+        const parsedM = JSON.parse(mRaw);
+        if (parsedM && parsedM.step && parsedM.step !== 'submitting') {
+          meetingState = parsedM;
+        }
+      }
       const raw = sessionStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -351,9 +457,12 @@
   }
 
   function renderChips() {
-    chipsEl.innerHTML = QUICK_CHIPS.map(c =>
-      `<button type="button" class="rcb-chip" data-rcb-query="${c.query}">${c.label}</button>`
-    ).join('');
+    chipsEl.innerHTML = QUICK_CHIPS.map(c => {
+      if (c.action === 'start-meeting') {
+        return `<button type="button" class="rcb-chip" data-rcb-start-meeting="true">${c.label}</button>`;
+      }
+      return `<button type="button" class="rcb-chip" data-rcb-query="${c.query}">${c.label}</button>`;
+    }).join('');
   }
 
   function toggleChat(forceOpen) {
@@ -375,6 +484,172 @@
     })[ch]);
   }
 
+  function createTypingIndicator() {
+    const typingRow = document.createElement('div');
+    typingRow.className = 'rcb-msg-row is-bot';
+    typingRow.innerHTML = `<div class="rcb-bubble rcb-typing"><span></span><span></span><span></span></div>`;
+    messagesEl.appendChild(typingRow);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return typingRow;
+  }
+
+  function startMeetingFlow(showUserEcho) {
+    if (showUserEcho) {
+      const userItem = { role: 'user', html: 'I would like to schedule a meeting.', actions: [], time: nowTime() };
+      history.push(userItem);
+      appendMessageEl(userItem);
+      saveHistory();
+    }
+    meetingState = { step: 'name', name: '', phone: '', service: '' };
+    saveMeetingState();
+
+    const typing = createTypingIndicator();
+    setTimeout(() => {
+      typing.remove();
+      pushBotMessage(
+        `I'd be happy to arrange a meeting with our team! First, what is your <strong>full name</strong>?`,
+        [{ label: 'Cancel', type: 'cancel-meeting' }]
+      );
+      if (window.innerWidth > 680) inputEl.focus();
+    }, 300);
+  }
+
+  function cancelMeetingFlow() {
+    if (!meetingState) return;
+    meetingState = null;
+    saveMeetingState();
+    pushBotMessage(
+      `No problem—I've cancelled the meeting request. Let me know if you need anything else!`,
+      [{ label: 'Book a Meeting →', type: 'start-meeting' }]
+    );
+  }
+
+  function buildSummaryHtml(name, phone, service, recipient) {
+    return `
+      <div class="rcb-summary-card">
+        <div class="rcb-summary-row"><span class="rcb-summary-label">Name</span><span class="rcb-summary-val">${escapeText(name)}</span></div>
+        <div class="rcb-summary-row"><span class="rcb-summary-label">Phone</span><span class="rcb-summary-val">${escapeText(phone)}</span></div>
+        <div class="rcb-summary-row"><span class="rcb-summary-label">Service</span><span class="rcb-summary-val">${escapeText(service)}</span></div>
+        <div class="rcb-summary-row"><span class="rcb-summary-label">Recipient</span><span class="rcb-summary-val">${escapeText(recipient)}</span></div>
+      </div>
+    `;
+  }
+
+  async function handleMeetingStep(text) {
+    const trimmed = text.trim();
+    if (/^(cancel|stop|exit|never\s?mind|quit)$/i.test(trimmed)) {
+      cancelMeetingFlow();
+      return;
+    }
+
+    if (meetingState.step === 'name') {
+      if (trimmed.length < 2 || !/[a-zA-Z\u00C0-\u024F]/.test(trimmed)) {
+        const typing = createTypingIndicator();
+        setTimeout(() => {
+          typing.remove();
+          pushBotMessage(
+            `Please enter your <strong>full name</strong> so we know who we're speaking with.`,
+            [{ label: 'Cancel', type: 'cancel-meeting' }]
+          );
+        }, 260);
+        return;
+      }
+      meetingState.name = trimmed;
+      meetingState.step = 'phone';
+      saveMeetingState();
+
+      const typing = createTypingIndicator();
+      setTimeout(() => {
+        typing.remove();
+        pushBotMessage(
+          `Nice to meet you, <strong>${escapeText(meetingState.name)}</strong>! Please share your <strong>phone number</strong> so our team can reach out.`,
+          [{ label: 'Cancel', type: 'cancel-meeting' }]
+        );
+      }, 300);
+      return;
+    }
+
+    if (meetingState.step === 'phone') {
+      const digits = trimmed.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) {
+        const typing = createTypingIndicator();
+        setTimeout(() => {
+          typing.remove();
+          pushBotMessage(
+            `That doesn't look like a valid phone number. Please enter a <strong>7–15 digit phone number</strong> (e.g., +91 98765 43210).`,
+            [{ label: 'Cancel', type: 'cancel-meeting' }]
+          );
+        }, 260);
+        return;
+      }
+      meetingState.phone = trimmed;
+      meetingState.step = 'service';
+      saveMeetingState();
+
+      const typing = createTypingIndicator();
+      setTimeout(() => {
+        typing.remove();
+        pushBotMessage(
+          `Got it! Which <strong>service or solution</strong> do you need for this meeting? Tap an option below or type your requirement:`,
+          [
+            ...SERVICE_CHOICES.map(s => ({ label: s, type: 'pick-service', value: s })),
+            { label: 'Cancel', type: 'cancel-meeting' }
+          ]
+        );
+      }, 300);
+      return;
+    }
+
+    if (meetingState.step === 'service') {
+      if (trimmed.length < 2) {
+        const typing = createTypingIndicator();
+        setTimeout(() => {
+          typing.remove();
+          pushBotMessage(
+            `Please select or type the <strong>service you need</strong>.`,
+            [
+              ...SERVICE_CHOICES.map(s => ({ label: s, type: 'pick-service', value: s })),
+              { label: 'Cancel', type: 'cancel-meeting' }
+            ]
+          );
+        }, 260);
+        return;
+      }
+
+      const finalName = meetingState.name;
+      const finalPhone = meetingState.phone;
+      const finalService = trimmed;
+      meetingState = null;
+      saveMeetingState();
+
+      const typing = createTypingIndicator();
+      const summaryHtml = buildSummaryHtml(finalName, finalPhone, finalService, MEETING_RECIPIENT);
+      const mailtoHref = buildMailtoHref(finalName, finalPhone, finalService);
+      const waHref = buildWhatsappMeetingHref(finalName, finalPhone, finalService);
+
+      try {
+        await sendMeetingEmail(finalName, finalPhone, finalService);
+        typing.remove();
+        pushBotMessage(
+          `<strong>Meeting request sent!</strong> Your details have been dispatched to <strong>${MEETING_RECIPIENT}</strong>. Our team will contact you shortly.${summaryHtml}`,
+          [
+            { label: 'Chat on WhatsApp ↗', type: 'link', href: waHref },
+            { label: 'Book Another →', type: 'start-meeting' }
+          ]
+        );
+      } catch (_) {
+        typing.remove();
+        pushBotMessage(
+          `I've prepared your meeting details below. Automated email delivery couldn't connect right now—tap <strong>Send via Email App ↗</strong> to send directly to <strong>${MEETING_RECIPIENT}</strong>:${summaryHtml}`,
+          [
+            { label: 'Send via Email App ↗', type: 'link', href: mailtoHref },
+            { label: 'Send via WhatsApp ↗', type: 'link', href: waHref }
+          ]
+        );
+      }
+    }
+  }
+
   function submitQuery(rawText) {
     const text = (rawText || '').trim();
     if (!text) return;
@@ -384,20 +659,21 @@
     appendMessageEl(userItem);
     saveHistory();
 
-    // Typing indicator
-    const typingRow = document.createElement('div');
-    typingRow.className = 'rcb-msg-row is-bot';
-    typingRow.innerHTML = `<div class="rcb-bubble rcb-typing"><span></span><span></span><span></span></div>`;
-    messagesEl.appendChild(typingRow);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (meetingState && meetingState.step) {
+      handleMeetingStep(text);
+      return;
+    }
 
+    if (isMeetingTrigger(text)) {
+      startMeetingFlow(false);
+      return;
+    }
+
+    const typingRow = createTypingIndicator();
     const result = matchReply(text);
     setTimeout(() => {
       typingRow.remove();
-      const botItem = { role: 'bot', html: result.html, actions: result.actions, time: nowTime() };
-      history.push(botItem);
-      appendMessageEl(botItem);
-      saveHistory();
+      pushBotMessage(result.html, result.actions);
     }, 360);
   }
 
@@ -413,16 +689,42 @@
   });
 
   chipsEl.addEventListener('click', (e) => {
+    const startBtn = e.target.closest('[data-rcb-start-meeting]');
+    if (startBtn) {
+      startMeetingFlow(true);
+      return;
+    }
     const btn = e.target.closest('.rcb-chip');
     if (!btn) return;
+    if (meetingState) {
+      meetingState = null;
+      saveMeetingState();
+    }
     submitQuery(btn.getAttribute('data-rcb-query'));
   });
 
   messagesEl.addEventListener('click', (e) => {
     const scrollBtn = e.target.closest('[data-rcb-scroll]');
-    if (!scrollBtn) return;
-    const target = scrollBtn.getAttribute('data-rcb-scroll');
-    scrollToSection(target, true);
+    if (scrollBtn) {
+      scrollToSection(scrollBtn.getAttribute('data-rcb-scroll'), true);
+      return;
+    }
+    const startBtn = e.target.closest('[data-rcb-start-meeting]');
+    if (startBtn) {
+      startMeetingFlow(true);
+      return;
+    }
+    const serviceBtn = e.target.closest('[data-rcb-service]');
+    if (serviceBtn) {
+      if (meetingState && meetingState.step === 'service') {
+        submitQuery(serviceBtn.getAttribute('data-rcb-service'));
+      }
+      return;
+    }
+    const cancelBtn = e.target.closest('[data-rcb-cancel-meeting]');
+    if (cancelBtn) {
+      cancelMeetingFlow();
+    }
   });
 
   document.addEventListener('keydown', (e) => {

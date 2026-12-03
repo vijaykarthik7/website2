@@ -361,6 +361,53 @@
   border-color: var(--rcb-gold);
 }
 
+.rcb-action-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #B8B8B8;
+}
+
+.rcb-action-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+/* Meeting Confirmation Summary Card inside Bubble */
+.rcb-summary-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(12, 11, 16, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.rcb-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rcb-summary-row:last-child {
+  border-bottom: none;
+}
+
+.rcb-summary-label {
+  color: var(--rcb-muted);
+  flex-shrink: 0;
+}
+
+.rcb-summary-val {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
 /* Typing Indicator */
 .rcb-typing {
   display: inline-flex;
