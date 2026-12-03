@@ -862,7 +862,32 @@
 
           const actionType = e.submitter ? e.submitter.getAttribute('data-action') : 'START_PROJECT';
           const clientName = userNameInput.value.trim() || 'Partner';
+          const clientCompany = companyInput ? companyInput.value.trim() : '';
+          const clientPhone = phoneInput ? phoneInput.value.trim() : '';
           const clientEmail = emailInput.value.trim() || 'your email';
+          const selectedServiceEl = document.querySelector('input[name="serviceChoice"]:checked');
+          const selectedTimelineEl = document.querySelector('input[name="timelineChoice"]:checked');
+          const serviceVal = selectedServiceEl ? selectedServiceEl.value : 'Not specified';
+          const timelineVal = selectedTimelineEl ? selectedTimelineEl.value : 'Not specified';
+          const goalsVal = goalsInput ? goalsInput.value.trim() : '';
+          const reachVal = budgetRange ? budgetRange.value : '';
+
+          if (typeof window.riyadviSendLeadEmail === 'function') {
+            window.riyadviSendLeadEmail({
+              source: 'Contact Project Brief Console',
+              reference_code: currentRefCode,
+              action_type: actionType,
+              name: clientName,
+              company: clientCompany || '—',
+              phone: clientPhone,
+              email: clientEmail,
+              service_needed: serviceVal,
+              timeline: timelineVal,
+              reach_scope: reachVal || '—',
+              project_goals: goalsVal,
+              _subject: `[${currentRefCode}] New Project Brief: ${clientName} (${serviceVal})`
+            }).catch(() => {});
+          }
 
           // Visual Stamp Slam Animation
           if (receivedStamp) receivedStamp.classList.add('slam');

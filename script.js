@@ -2176,16 +2176,13 @@ document.addEventListener('DOMContentLoaded', () => {
         guardianThankYou.style.display = 'flex';
       }
 
-      // =====================================================================
-      // NOTE: CONNECT REAL FORM SUBMISSION ENDPOINT HERE
-      // Example:
-      // const formData = new FormData(guardianForm);
-      // fetch('/api/guardian-consultation', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(Object.fromEntries(formData))
-      // });
-      // =====================================================================
+      if (typeof window.riyadviSendLeadEmail === 'function') {
+        const gData = Object.fromEntries(new FormData(guardianForm));
+        window.riyadviSendLeadEmail(Object.assign({
+          source: 'Riyadvi Guardian Consultation',
+          _subject: `New Guardian Consultation Request${gData.name ? ': ' + gData.name : ''}`
+        }, gData)).catch(() => {});
+      }
     });
   }
 
@@ -3660,16 +3657,23 @@ void main(void) {
           email: emailVal
         };
 
-        // =====================================================================
-        // TODO: CONNECT REAL CONSULTATION BLUEPRINT API ENDPOINT HERE
-        // Send estSelections (capability, scale, features, timeline, approach, contact)
-        // Example:
-        // fetch('/api/estimator-blueprint', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(estSelections)
-        // });
-        // =====================================================================
+        const metrics = calculateScopeMetrics();
+        if (typeof window.riyadviSendLeadEmail === 'function') {
+          window.riyadviSendLeadEmail({
+            source: 'Interactive Project Estimator',
+            name: nameVal,
+            phone: phoneVal,
+            email: emailVal,
+            capability: estSelections.capability ? estSelections.capability.title : 'Not selected',
+            scale: estSelections.scale ? estSelections.scale.title : 'Not selected',
+            features: (estSelections.features || []).map(f => f.title).join(', ') || 'None',
+            timeline: estSelections.timeline ? estSelections.timeline.title : 'Not selected',
+            approach: estSelections.approach ? estSelections.approach.title : 'Not selected',
+            estimated_complexity: `${metrics.complexity}%`,
+            estimated_window: metrics.weeksStr,
+            _subject: `New Project Estimate Blueprint: ${nameVal} (${estSelections.capability ? estSelections.capability.title : 'Scope'})`
+          }).catch(() => {});
+        }
 
         // Sound confirmation
         if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
