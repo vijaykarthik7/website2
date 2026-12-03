@@ -398,14 +398,17 @@
 
 .rcb-summary-label {
   color: var(--rcb-muted);
+  font-size: 11.5px;
   flex-shrink: 0;
 }
 
 .rcb-summary-val {
   color: #FFFFFF;
+  font-size: 12px;
   font-weight: 600;
   text-align: right;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 /* Typing Indicator */

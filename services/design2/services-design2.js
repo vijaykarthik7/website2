@@ -31,7 +31,7 @@ function ensureChatbotLoaded() {
   if (!document.querySelector('link[href*="chatbot.css"]')) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/chatbot.css?v=1.2';
+    css.href = '/chatbot.css?v=1.3';
     document.head.appendChild(css);
   }
   if (!document.querySelector('script[src*="chatbot.js"]')) {
