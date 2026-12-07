@@ -369,7 +369,7 @@
     },
     {
       keywords: ['portfolio', 'case study', 'case studies', 'projects', 'work', 'clients'],
-      reply: () => `Explore 80+ shipped projects across FinTech, HealthTech, Retail, Real Estate, and SaaS in our Portfolio Showcase.`,
+      reply: () => `Explore 700+ completed projects across FinTech, HealthTech, Retail, Real Estate, and SaaS in our Portfolio Showcase.`,
       actions: [{ label: 'View Portfolio →', type: 'scroll', target: '#portfolio' }]
     },
     {
