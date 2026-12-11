@@ -169,7 +169,7 @@
 
         <div class="svc-article-meta-bar">
           <div>Published: <span class="accent">September 2026</span></div>
-          <div>Review Status: <span class="accent">Verified UX &amp; Engineering Research</span></div>
+          <div>Article Type: <span class="accent">UX &amp; Engineering Research</span></div>
           <div>Domain: <span class="accent">Core Web Vitals &middot; Design Systems &middot; Conversion Science</span>
           </div>
         </div>
@@ -182,22 +182,20 @@
         <!-- Main Article Text -->
         <div class="svc-article-body">
           <p class="svc-section-lead" style="margin-bottom: 32px; color: #FFFFFF; font-weight: 500;">
-            In traditional agency workflows, page speed is treated as an afterthought—a technical task assigned to
-            backend developers days before product launch to compress images and minify script files. This workflow is
-            fundamentally obsolete. In modern web development, the performance ceiling of a website is set the moment a
-            designer arranges elements in Figma.
+            Performance is sometimes addressed late in a project, but design choices influence loading and interaction
+            costs. Designers and engineers can consider performance together from the start.
           </p>
 
           <h2>The Structural Trap of Late-Stage Optimization</h2>
           <p>
-            When a visual designer specifies four distinct custom font families, six heavy video hero loops,
-            unconstrained full-bleed image carousels, and complex scroll-jacking interactions, no amount of backend
-            server caching can salvage the user experience.
+            Large media files, many font resources, and complex interactions can increase loading and runtime work.
+            Caching and other optimizations can help, but should be tested alongside the design on representative
+            devices and networks.
           </p>
           <p>
-            The browser is physically constrained by network throughput, CPU decoders, and mobile memory limitations. If
-            a design requires 15 distinct HTTP round-trips to render its above-the-fold content, the page will
-            inevitably fail Google's Core Web Vitals, regardless of how fast the server responds.
+            Browser performance depends on network throughput, processing capacity, memory, and implementation. A high
+            request count or large above-the-fold payload can contribute to delays, but no single request count
+            determines whether a page meets Core Web Vitals.
           </p>
 
           <blockquote>
@@ -210,74 +208,63 @@
             Every primary metric evaluated by modern search engines is inextricably tied to layout and visual strategy:
           </p>
           <ul>
-            <li><strong>Largest Contentful Paint (LCP):</strong> If the hero section is designed around an unoptimized
-              background video, LCP will frequently exceed 4.0 seconds on mobile cellular networks. By contrast,
-              designing hero sections with high-contrast SVG geometry, localized ambient canvas glows, or CSS-only
-              gradients allows LCP to render in under 0.6 seconds.</li>
+            <li><strong>Largest Contentful Paint (LCP):</strong> LCP measures when the largest content element becomes
+              visible. Its timing depends on the asset, request priority, server response, network, and device; test
+              with field data rather than assuming a design will meet a particular threshold.</li>
             <li><strong>Cumulative Layout Shift (CLS):</strong> When designers omit explicit aspect-ratio constraints on
-              imagery, banners, or dynamic testimonial cards, browsers cannot allocate layout geometry in advance. As
-              images load, text jumps violently, causing mis-clicks and immediate frustration.</li>
+              imagery, banners, or dynamic content, layout shifts can occur as the page loads. Reserve space where
+              appropriate and measure CLS with representative content.</li>
             <li><strong>Interaction to Next Paint (INP):</strong> Complex nested DOM structures and heavy client-side
-              hover listeners monopolize the browser's main thread. When a user taps a mobile hamburger menu, a poorly
-              architected design causes a visible 300ms pause before the menu animates open.</li>
+              JavaScript and rendering work can delay feedback after an interaction. Measure INP and investigate slow
+              interactions on representative devices.</li>
           </ul>
 
           <div class="svc-article-callout">
             <div class="svc-article-callout-title">The Commercial Cost of Visual Excess</div>
             <p style="margin-bottom: 0; font-size: 15px; color: #cfcfe0;">
-              Research conducted by Deloitte Digital across luxury retail and B2B services demonstrated that a mere
-              0.1-second improvement in mobile loading speed produced an 8.4% increase in conversion rates and a 9.2%
-              increase in average order value. Speed is perceived as competence, luxury, and reliability.
+              Performance improvements can affect user experience and business outcomes, but the result depends on the
+              site and its audience. Measure changes with field data and experiments rather than assuming a fixed
+              conversion or order-value increase.
             </p>
           </div>
 
           <h2>The Concept of "Performance Budgets" in UI/UX Teams</h2>
           <p>
-            Leading enterprise design teams now establish strict performance budgets during initial wireframing:
+            Teams can set project-specific performance budgets during design and implementation:
           </p>
           <ol>
-            <li><strong>Typographic Discipline:</strong> Standardizing on a maximum of two font families and three
-              weights, using modern variable fonts to consolidate multiple weights into a single tiny file.</li>
+            <li><strong>Typography:</strong> Consider font count, file size, and loading behavior for the supported
+              languages and devices.</li>
             <li><strong>Vector &amp; Procedural Aesthetics:</strong> Replacing generic photographic stock libraries with
-              bespoke SVG diagrams, mathematical grid patterns, and lightweight procedural canvas animations that
-              download in tens of kilobytes rather than megabytes.</li>
-            <li><strong>Above-the-Fold Constraint:</strong> Requiring all initial viewport elements to fit within a
-              strict 200KB payload limit, ensuring instantaneous visual delivery on even the weakest mobile connections.
-            </li>
+              SVGs or other lightweight assets where they suit the content, while checking their effect on rendering and
+              accessibility.</li>
+            <li><strong>Initial Content:</strong> Set suitable budgets for scripts, fonts, and media, and test loading
+              on representative network conditions.</li>
           </ol>
 
           <h2>Luxury in Restraint: The Minimalist Technology Aesthetic</h2>
           <p>
-            The most prestigious global digital brands—from high-end hardware manufacturers to elite enterprise
-            consulting firms—do not bombard visitors with chaotic confetti animations and auto-playing media. They
-            project authority through spacious typography, razor-sharp alignment, rapid interactions, and whisper-quiet
-            performance.
+            A restrained visual design can still be distinctive. Choose typography, animation, and media to support the
+            content and user tasks, and consider their loading and interaction costs.
           </p>
           <p>
-            When a website loads instantaneously, responds immediately to touch, and navigates effortlessly, visitors
-            experience a subconscious sense of technological mastery. That visceral sense of quality cannot be faked
-            with flashy visual decoration; it can only be achieved when performance is embraced as an intentional design
-            decision.
+            Fast, predictable responses can support a good user experience. They should be measured and improved as
+            part of the design and engineering process.
           </p>
 
           <h2>Closing Perspective</h2>
           <p>
             The barrier between visual design and technical architecture has dissolved. True digital craft lies in
-            creating experiences that are aesthetically arresting precisely because they are lightweight, resilient, and
-            respectful of human attention. When design teams design for speed, everyone wins: users navigate with joy,
-            search engines reward visibility, and businesses capture lasting engagement.
+            creating experiences that balance visual quality with loading, interaction, accessibility, and resilience.
+            Performance is one of many factors that affect search visibility and business outcomes.
           </p>
 
           <div class="svc-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              <li>Deloitte Digital. "Milliseconds Make Millions: Quantifying Site Speed Commercial Value." Global Study.
-              </li>
-              <li>W3C Web Performance Working Group. "Navigation Timing and Resource Timing Level 2." Standards
-                Specification.</li>
-              <li>Google Search Central. "Why Core Web Vitals Matter to Google Search Results." Official Webmaster
-                Guidance.</li>
-              <li>HTTP Archive. "Annual Web Almanac: Chapter on Page Weight, Web Fonts, and Image Payloads."</li>
+              <li><a href="https://web.dev/articles/vitals">web.dev, Web Vitals.</a></li>
+              <li><a href="https://web.dev/articles/inp">web.dev, Interaction to Next Paint (INP).</a></li>
+              <li><a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Nielsen Norman Group, Response Times: The 3 Important Limits.</a></li>
             </ol>
           </div>
         </div>

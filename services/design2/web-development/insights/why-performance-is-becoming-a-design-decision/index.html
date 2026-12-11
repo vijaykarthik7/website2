@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>September 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Core Web Vitals &amp;middot; INP &amp;middot; Digital Ergonomics</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Core Web Vitals &middot; INP &middot; Digital Ergonomics</span></div>
         </div>
       </div>
     </article>
@@ -81,36 +81,31 @@
           </p>
 
           
-    <h2>The Demise of the 20MB Hero Animation</h2>
+    <h2>Rethinking Heavy Hero Animations</h2>
     <p>For years, digital design and web engineering operated in disconnected silos. Creative teams crafted lavish desktop mockups with full-screen auto-playing 4K videos, heavy uncompressed custom typography, and multi-layered parallax effects. The engineering team was then expected to somehow make this heavy experience load instantly on a budget smartphone over 4G cellular networks.</p>
-        <p>In 2026, this disconnection is no longer viable. Search engine indexing algorithms and consumer tolerance have established unambiguous boundaries: performance is fundamentally a creative design decision, not a post-launch engineering clean-up task.</p>
+        <p>Performance affects usability and is worth considering during design, rather than treating it only as a post-launch engineering task. The appropriate trade-offs depend on the audience, content, and devices being supported.</p>
   
     <h2>Understanding Interaction to Next Paint (INP)</h2>
     <p>With Google's replacement of First Input Delay (FID) with Interaction to Next Paint (INP), the criteria for responsiveness underwent a massive transformation. INP measures every user interaction throughout the entire lifecycle of a page—from navigation clicks to dropdown selections and form typing.</p>
-        <p>If an elaborate JavaScript animation or main-thread React re-render delays the visual feedback of a button press by more than 200 milliseconds, Google classifies the page as having poor usability. Designers must understand that every decorative DOM element and transition carries an interaction cost.</p>
+        <p>Interaction to Next Paint (INP) scores are considered good at 200 milliseconds or less, need improvement between 200 and 500 milliseconds, and are poor above 500 milliseconds. Long-running JavaScript tasks and expensive rendering can delay feedback, so every decorative element and transition should be evaluated for its interaction cost.</p>
   
     <h2>Budgeting Performance as Creative Discipline</h2>
-    <p>Leading digital consulting firms now establish strict performance budgets during the earliest wireframing phases:</p>
-        <ul>
-          <li>Maximum initial client JavaScript: 150KB gzipped.</li>
-          <li>Maximum font payload: 60KB (using modern variable font subsets).</li>
-          <li>Hero visual time-to-render: under 700ms on 4G cellular emulation.</li>
-        </ul>
-        <p>Rather than constraining creativity, performance budgets inspire elegant, purposeful minimalism, replacing gratuitous visual noise with tactile, responsive typography and hardware-accelerated CSS micro-interactions.</p>
+    <p>Teams can set project-specific performance budgets for JavaScript, fonts, and important visual content, then test them on representative devices and network conditions. The budgets should reflect the experience being built rather than be treated as universal limits.</p>
+        <p>Performance budgets can help teams weigh visual ideas against loading and interaction costs. They should guide design decisions without replacing testing with real users and devices.</p>
   
     <h2>The Commercial ROI of Sub-Second Latency</h2>
-    <p>Extensive commercial benchmarking across Fortune 500 portals proves that every 100-millisecond improvement in page responsiveness yields a 1.2% increase in business conversion rates. Fast websites project confidence, operational discipline, and technical authority.</p>
+    <p>Improving performance can make an experience feel more responsive, but business outcomes vary. Measure changes with suitable field data and experiments instead of assuming a fixed conversion increase.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
               
-    <li>Google Chrome Developer Relations. &quot;Optimizing Interaction to Next Paint (INP).&quot; Web.dev, 2024–2026.</li>
+    <li><a href="https://web.dev/articles/inp">web.dev, Interaction to Next Paint (INP).</a></li>
   
-    <li>Akamai Technologies. &quot;The Cost of Consumer Latency in Digital Brand Perception.&quot;</li>
+    <li><a href="https://web.dev/articles/vitals">web.dev, Web Vitals.</a></li>
   
-    <li>Nielsen Norman Group. &quot;Response Times: The Three Important Limits in Human Computer Interaction.&quot;</li>
+    <li><a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Nielsen Norman Group, Response Times: The 3 Important Limits.</a></li>
   
             </ol>
           </div>

@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>November 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Probabilistic UI &amp;middot; Confidence States &amp;middot; Human-AI Ergonomics</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Probabilistic UI &middot; Confidence States &middot; Human-AI Ergonomics</span></div>
         </div>
       </div>
     </article>
@@ -82,34 +82,28 @@
 
           
     <h2>The Shift from Deterministic to Probabilistic Interfaces</h2>
-    <p>For fifty years, human-computer interaction was grounded in deterministic predictability. If a user clicked "Save," the document was saved. If they opened a folder, the folder opened. Interfaces were static containers for reliable binary commands.</p>
+    <p>Many traditional interfaces are designed around explicit commands and predictable application rules. AI features can add outputs that are probabilistic, which changes how users need to review and interact with them.</p>
         <p>In AI-powered applications, interfaces become probabilistic: the underlying model provides suggestions, synthesizes data, or generates code with varying degrees of certainty. Designing for AI requires teaching users how to evaluate, steer, and verify non-deterministic outputs without losing confidence in the software.</p>
   
     <h2>Communicating Model Confidence and Epistemic Uncertainty</h2>
-    <p>Presenting AI output with uniform graphical certainty is dangerous. If an enterprise dashboard presents an AI sales forecast with the same authoritative visual weight as verified accounting records, users will place blind trust in what may be a low-confidence statistical hallucination.</p>
+    <p>Users may mistake generated suggestions for verified records if the interface does not distinguish them. Make the source, status, and limitations of AI-generated information clear.</p>
         <p>Thoughtful AI design introduces subtle visual confidence indicators: micro-badges, shaded typography, and clear citations linking generated assertions directly to underlying source records.</p>
   
     <h2>Graceful Failure States and Hallucination Recovery</h2>
-    <p>Traditional software failure presents a clear 404 or 500 error code. AI failures are insidious because the model presents completely fabricated assertions with calm grammatical eloquence. Designers must build inline correction mechanics:</p>
+    <p>AI systems can produce plausible-sounding but incorrect outputs. Interfaces should help users identify uncertainty, check sources, and correct results where appropriate:</p>
         <ul>
           <li><strong>One-Click Prompt Refinement:</strong> Allowing users to tweak specific parameters ("make more formal", "restrict to Q3 data") without re-typing entire queries.</li>
-          <li><strong>Direct Inline Editing:</strong> Permitting humans to edit generated text directly within the canvas, updating the AI's contextual memory automatically.</li>
+          <li><strong>Direct Inline Editing:</strong> Let users revise generated text, and clearly communicate whether those edits affect only the current result or future model context.</li>
         </ul>
   
     <h2>Inline Steering vs. Disconnected Chat Windows</h2>
-    <p>The generic chatbot sidebar widget is the lowest form of AI interface design. Disconnecting AI from the user's primary working canvas forces constant context switching. The future of AI UX is inline steering: AI capabilities embedded directly inside text editors, spreadsheets, and design canvases, acting as contextual copilot tools right where work happens.</p>
+    <p>Embedding AI features in a user's work context can reduce unnecessary context switching, while a separate chat interface may suit other tasks. Choose an interaction pattern based on user needs, provide clear controls, and make generated changes reviewable.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              
-    <li>Amershi, Saleema, et al. &quot;Guidelines for Human-AI Interaction.&quot; Microsoft Research &amp; ACM CHI.</li>
-  
-    <li>Nielsen Norman Group. &quot;AI UX: Design Patterns for Generative and Probabilistic Systems.&quot;</li>
-  
-    <li>Stanford Human-Computer Interaction Group. &quot;Principles of Mixed-Initiative Interfaces for Knowledge Work.&quot;</li>
-  
+              <li><a href="https://dl.acm.org/doi/10.1145/3290605.3300233">Amershi et al., Guidelines for Human-AI Interaction.</a></li>
             </ol>
           </div>
         </div>

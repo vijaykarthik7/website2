@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>October 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Netcode &amp;middot; Client Prediction &amp;middot; Rollback &amp;middot; Tick Rates</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Netcode &middot; Client Prediction &middot; Rollback &middot; Tick Rates</span></div>
         </div>
       </div>
     </article>
@@ -82,31 +82,26 @@
 
           
     <h2>The Unforgiving Physics of Network Latency</h2>
-    <p>No matter how fast internet infrastructure becomes, the speed of light in fiber optic cables remains an immutable physical boundary. Packet data travelling between a player in London and a game server in Frankfurt requires at least 25 to 40 milliseconds round-trip time.</p>
-        <p>In a fast-paced multiplayer shooter where a character moves 10 meters per second, a 50ms latency delay means the server and client are viewing completely different spatial realities. Multiplayer netcode is the engineering discipline of hiding this discrepancy.</p>
+    <p>Network latency cannot be eliminated: physical distance, routing, congestion, and server placement all affect round-trip time. A player's latency to a server depends on the network path and can vary over time.</p>
+        <p>Latency can make the state seen by a player differ from the server's state, especially in fast-moving games. Netcode techniques aim to make this difference manageable, but their behavior depends on the game and network conditions.</p>
   
     <h2>Authoritative Server Architecture vs. Peer-to-Peer Exploits</h2>
-    <p>Peer-to-peer (P2P) networking—where player consoles communicate directly with each other—is notoriously vulnerable to speed hacks, aimbots, and host advantage. Modern competitive multiplayer relies exclusively on dedicated authoritative servers.</p>
-        <p>The client only sends inputs ("move forward", "fire weapon"). The central server executes the physics simulation, validates spatial line-of-sight, and broadcasts verified game state updates back to all participants.</p>
+    <p>Peer-to-peer and client-hosted designs have different trade-offs, including host advantage and security concerns. Many competitive games use dedicated authoritative servers, but the appropriate model depends on the game and its requirements.</p>
+        <p>In an authoritative-server design, clients send inputs and the server applies game rules and distributes state updates. Implementations differ in how they validate actions and handle unreliable or delayed messages.</p>
   
     <h2>Client-Side Prediction and Server Reconciliation</h2>
-    <p>If a player had to wait for the server to acknowledge an input before moving, their character would feel dreadfully unresponsive, lagging by 100 milliseconds on every button press. Client-side prediction allows the local machine to immediately move the character forward locally.</p>
+    <p>Waiting for a server response before showing every movement can make controls feel delayed. Client-side prediction lets the client show a provisional response while awaiting the authoritative update.</p>
         <p>When the authoritative server update arrives moments later, the client compares its predicted position with the server position. If a slight discrepancy exists, the client reconciles the position smoothly without jarring teleportation.</p>
   
     <h2>Rollback Netcode and Lag Compensation in Fast Action</h2>
-    <p>When a player fires at an enemy running across their screen, they are aiming at where the enemy was 50 milliseconds ago. Server lag compensation temporarily rewinds the server's historical hitbox positions to the exact millisecond the player fired, verifying if the crosshair was on target at that historical moment. This eliminates the frustrating phenomenon of "shooting phantom air."</p>
+    <p>Some games use lag compensation to evaluate a shot against a recent historical state. The method is a design trade-off and may produce different results depending on latency limits, server rules, and the game's fairness model.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              
-    <li>Valve Software Developer Wiki. &quot;Source Multiplayer Networking: Latency Comp Monograph.&quot;</li>
-  
-    <li>Cannone, Tony. &quot;GGPO: Rollback Networking Implementation for Real-Time Competitive Games.&quot;</li>
-  
-    <li>GDC Vault. &quot;Overwatch Gameplay Architecture and Netcode Telemetry Deep Dive.&quot;</li>
-  
+              <li><a href="https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking">Valve Developer Community, Source Multiplayer Networking.</a></li>
+              <li><a href="https://www.ggpo.net/">GGPO Rollback Networking SDK.</a></li>
             </ol>
           </div>
         </div>

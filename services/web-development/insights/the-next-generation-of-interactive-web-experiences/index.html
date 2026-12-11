@@ -169,7 +169,7 @@
 
         <div class="svc-article-meta-bar">
           <div>Published: <span class="accent">October 2026</span></div>
-          <div>Review Status: <span class="accent">Verified Graphics &amp; Web Standards Research</span></div>
+          <div>Article Type: <span class="accent">Graphics &amp; Web Standards Research</span></div>
           <div>Domain: <span class="accent">WebGPU &middot; Three.js &middot; Spatial Web &middot; Performance
               Guardrails</span></div>
         </div>
@@ -182,38 +182,32 @@
         <!-- Main Article Text -->
         <div class="svc-article-body">
           <p class="svc-section-lead" style="margin-bottom: 32px; color: #FFFFFF; font-weight: 500;">
-            The browser has evolved from a static document viewer into a hardware-accelerated runtime capable of
-            delivering console-grade visual computing. With the widespread adoption of WebGPU and modern shader
-            pipelines, organizations can now craft web experiences that were technologically impossible just three years
-            ago. But harnessing this power without alienating everyday mobile users requires unprecedented engineering
-            discipline.
+            Modern browsers can support interactive graphics and computation through APIs such as WebGL and WebGPU.
+            Their availability and performance vary by browser, device, and workload, so interactive experiences need
+            suitable fallbacks and careful testing.
           </p>
 
           <h2>The Paradigm Shift: From WebGL to WebGPU</h2>
           <p>
-            For more than a decade, interactive 3D and high-performance graphics on the web relied on WebGL—a standard
-            derived from OpenGL ES 2.0 designed in 2007. While WebGL revolutionized web visualization, it suffered from
-            severe CPU-to-GPU synchronization bottlenecks, single-threaded execution limits, and an outdated global
-            state machine.
+            WebGL has enabled interactive 3D graphics in browsers for many years. Its JavaScript API and browser
+            execution model differ from WebGPU, and performance depends on the workload, implementation, browser, and
+            hardware.
           </p>
           <p>
-            WebGPU represents a clean-sheet architecture designed to map directly to modern low-level graphics APIs such
-            as Metal on Apple hardware, DirectX 12 on Windows, and Vulkan on Android and Linux. It unlocks
-            multi-threaded command encoding, general-purpose GPU compute (GPGPU), and drastically reduced driver
-            overhead.
+            WebGPU is an API for graphics and compute workloads designed to map efficiently to modern native GPU APIs.
+            Browser implementations and supported capabilities vary, so applications should detect availability and
+            provide suitable fallbacks.
           </p>
 
           <blockquote>
-            "WebGPU does not just make 3D graphics prettier; it gives the browser direct access to parallel hardware
-            compute. Complex fluid simulations, particle dynamics, and machine learning models can now run locally in
-            milliseconds without stalling the main UI thread."
+            "WebGPU exposes graphics and compute capabilities to web applications. The performance and suitability of
+            a workload depend on the implementation, browser, and device."
           </blockquote>
 
           <h2>The Commercial Value of Immersive Spatial Storytelling</h2>
           <p>
-            In an era of relentless digital noise, user attention is the scarcest commodity. Forward-thinking enterprise
-            brands utilize spatial web experiences not as gratuitous visual gimmicks, but as high-conversion
-            communicative engines:
+            Interactive graphics can support product exploration and data visualization when they help users
+            understand the content. Possible applications include:
           </p>
           <ul>
             <li><strong>Interactive Industrial Product Configuration:</strong> Industrial manufacturers allow
@@ -231,62 +225,49 @@
           <div class="svc-article-callout">
             <div class="svc-article-callout-title">The Thermal and Battery Reality Check</div>
             <p style="margin-bottom: 0; font-size: 15px; color: #cfcfe0;">
-              High-end GPU compute comes with physical consequences. A WebGPU scene that runs effortlessly at 120 FPS on
-              an M3 MacBook Pro can cause an older smartphone to rapidly throttle its processor, drain 5% of its battery
-              in three minutes, and cause the browser tab to crash with an Out-Of-Memory (OOM) error. Production
-              engineering must establish strict hardware tiering.
+              Complex graphics can increase CPU, GPU, and memory use, especially on constrained devices. Profile on
+              representative hardware and offer lower-cost or non-3D alternatives where appropriate.
             </p>
           </div>
 
           <h2>The Rule of Progressive Graphic Enhancement</h2>
           <p>
-            To deliver cutting-edge interactive graphics responsibly, enterprise engineering architectures enforce
-            strict progressive enhancement tiers:
+            To make interactive graphics more resilient, teams can use progressive enhancement:
           </p>
           <ol>
-            <li><strong>Hardware Capability Probing:</strong> Upon initialization, lightweight telemetry evaluates
-              device memory, GPU vendor strings, and display refresh rates.</li>
-            <li><strong>Tier 1 (High-Performance Desktop/Tablet):</strong> Renders full WebGPU pipeline with dynamic
-              shadows, post-processing bloom, and high-polygon meshes.</li>
-            <li><strong>Tier 2 (Mid-Range Mobile Hardware):</strong> Automatically falls back to optimized WebGL or
-              pre-baked texture sprites, reducing draw calls by 80% and locking frame rate to a stable 60 FPS.</li>
-            <li><strong>Tier 3 (Low-Power &amp; Accessibility Contexts):</strong> Bypasses 3D canvases entirely,
-              delivering an elegant static SVG illustration or CSS transform layout that consumes near-zero CPU power.
-            </li>
+            <li><strong>Feature Detection:</strong> Check for required APIs and features rather than collecting
+              unnecessary device-identifying data.</li>
+            <li><strong>Enhanced Experience:</strong> Offer richer graphics when the browser and device support them
+              and performance testing shows they are appropriate.</li>
+            <li><strong>Fallback Experience:</strong> Provide simpler graphics or static content when advanced features
+              are unavailable or would interfere with the user's task.</li>
           </ol>
 
-          <h2>Accessibility in Spatial Environments: The Hidden Mandate</h2>
+          <h2>Accessibility in Spatial Experiences</h2>
           <p>
-            Perhaps the most frequent mistake in interactive 3D web development is treating canvas elements as black
-            boxes that screen readers cannot interpret. An inaccessible 3D showcase exposes organizations to legal
-            liabilities and alienates millions of users.
+            A canvas does not automatically expose all of its visual information to assistive technologies. Provide
+            equivalent information and controls outside the canvas where needed, and test the experience with
+            assistive technologies.
           </p>
           <p>
-            Resilient spatial engineering couples every interactive 3D scene with a hidden, synchronized semantic DOM
-            layer. As a 3D camera transitions from an exterior view to an engine schematic, ARIA live announcements
-            update screen-reader focus, and full keyboard tab stops allow users to navigate between component
-            annotations without needing a mouse or touch swipe. Furthermore, interfaces must strictly honor the
-            <code>prefers-reduced-motion</code> media query by substituting sweeping camera fly-throughs with gentle
-            cross-fades.
+            Use semantic HTML for relevant content and controls, support keyboard interaction where appropriate, and
+            respect the <code>prefers-reduced-motion</code> setting. Choose announcements and focus behavior carefully
+            so that assistive-technology users receive useful, not excessive, updates.
           </p>
 
           <h2>Closing Perspective</h2>
           <p>
-            The future of the web belongs to experiences that marry cinematic sensory depth with rock-solid engineering
-            restraint. By combining WebGPU compute power with defensive fallback tiers and native accessibility
-            standards, organizations can build digital experiences that leave lasting impressions while remaining
-            usable, fast, and welcoming to every visitor on the planet.
+            Interactive graphics can be valuable when they support the task and remain usable across devices. Combine
+            measured performance, progressive enhancement, and accessible alternatives in the context of the
+            experience being built.
           </p>
 
           <div class="svc-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              <li>Khronos Group &amp; W3C. "WebGPU and WGSL Working Draft Standards Specifications." 2024–2026.</li>
-              <li>Three.js Engineering Community. "Transitioning from WebGLRenderer to WebGPURenderer: Architecture
-                &amp; Fallbacks."</li>
-              <li>Apple Developer Documentation. "Optimizing WebGPU &amp; Metal Shaders for Battery Efficiency."</li>
-              <li>W3C Web Accessibility Initiative (WAI). "Accessible Rich Internet Applications (WAI-ARIA) Guidelines
-                for 3D Canvas Elements."</li>
+              <li><a href="https://www.w3.org/TR/webgpu/">W3C, WebGPU Specification.</a></li>
+              <li><a href="https://www.w3.org/TR/webxr/">W3C, WebXR Device API.</a></li>
+              <li><a href="https://www.w3.org/TR/WCAG22/">W3C, Web Content Accessibility Guidelines (WCAG) 2.2.</a></li>
             </ol>
           </div>
         </div>
@@ -297,11 +278,11 @@
             <h3 class="svc-sidebar-title">Article Topics</h3>
             <ul class="svc-toc-list">
               <li>&bull; Shift: WebGL to WebGPU</li>
-              <li>&bull; Spatial Storytelling ROI</li>
-              <li>&bull; Thermal &amp; Battery Budgets</li>
-              <li>&bull; Progressive Graphic Tiers</li>
+              <li>&bull; Interactive Graphics Use Cases</li>
+              <li>&bull; Performance and Resource Use</li>
+              <li>&bull; Progressive Enhancement</li>
               <li>&bull; Accessibility in 3D</li>
-              <li>&bull; Cited References</li>
+              <li>&bull; Further Reading</li>
             </ul>
           </div>
 

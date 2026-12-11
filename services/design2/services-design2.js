@@ -136,7 +136,7 @@ const DISCIPLINES_DATA = [
     desc: 'Connecting information architecture, edge rendering, and sub-second execution into web applications that serve as high-performing digital flagships.',
     slug: 'web-development',
     accent: '#C9A45C',
-    metric: '99.9% Uptime &middot; &lt;0.8s LCP Edge',
+    metric: 'Uptime Monitoring &middot; Core Web Vitals',
     architectures: [
       'Headless Storefronts & Edge Middleware',
       'Next.js App Router & React Server Components',
@@ -218,7 +218,7 @@ const DISCIPLINES_DATA = [
     accent: '#80D8FF',
     metric: '6DoF Tracking &middot; Spatial UI Depth',
     architectures: [
-      'Apple VisionOS Spatial Computing Architecture',
+      'Apple visionOS Spatial Computing Architecture',
       'Meta Quest OpenXR Native C++ Engines',
       'WebXR Lightweight Browser Immersion',
       'Precision 6DoF Spatial Tracking & Occlusion'

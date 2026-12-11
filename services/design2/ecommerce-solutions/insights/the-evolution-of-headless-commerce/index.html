@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>October 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Next.js Commerce &amp;middot; GraphQL APIs &amp;middot; Omnichannel Retail</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Next.js Commerce &middot; GraphQL APIs &middot; Omnichannel Retail</span></div>
         </div>
       </div>
     </article>
@@ -82,12 +82,12 @@
 
           
     <h2>The Monolithic Commerce Trap</h2>
-    <p>Traditional all-in-one e-commerce platforms (legacy Magento, monolithic Shopify themes) couple the visual presentation layer directly with the backend database, checkout engine, and inventory logic. While this monolithic architecture makes initial store launch straightforward, it becomes a severe liability as the business scales.</p>
+    <p>Integrated commerce platforms can simplify initial setup, while some businesses later need more control over the presentation layer or integrations. Whether a platform becomes a constraint depends on the store's requirements and implementation.</p>
         <p>Marketing teams attempting to optimize frontend performance find themselves handcuffed by rigid server-rendered HTML templates, third-party plugin conflicts, and slow global page speeds that degrade mobile conversion rates.</p>
   
     <h2>Deconstructing the Headless Paradigm</h2>
-    <p>Headless commerce fundamentally decouples the buyer frontend (the "head") from backend business logic via unified GraphQL and REST APIs. The frontend is built as a high-performance modern web application (using Next.js or Remix) deployed to a global edge network.</p>
-        <p>The backend continues to handle PCI-compliant checkout, payment processing, customer accounts, and order management, while the frontend delivers sub-second page transitions, optimistic cart additions, and bespoke merchandising storytelling.</p>
+    <p>Headless commerce separates a storefront from commerce services through APIs. It can provide flexibility in how the storefront is built, but adds integration, hosting, and maintenance responsibilities.</p>
+        <p>Performance depends on the storefront, APIs, caching, network, and implementation. A headless architecture does not inherently produce faster page loads or transitions.</p>
   
     <h2>The Total Cost of Ownership (TCO) Reality</h2>
     <p>Headless is not a silver bullet for every retailer. Decoupling introduces significant architectural responsibility: teams must maintain custom hosting infrastructure, manage API rate limits, orchestrate webhooks, and ensure robust error logging.</p>
@@ -96,22 +96,17 @@
     <h2>When Headless Delivers Massive Enterprise ROI</h2>
     <p>Headless architecture is definitively justified when retailers require:</p>
         <ul>
-          <li><strong>Sub-Second Global Performance:</strong> Operating across multiple continents where edge-rendered catalog pages cut load times from 4.5 seconds to 600 milliseconds.</li>
+          <li><strong>Performance Requirements:</strong> A custom storefront may help address specific performance goals when the current implementation is a bottleneck; validate improvements with field measurements.</li>
           <li><strong>Omnichannel Touchpoint Syndication:</strong> Powering mobile native apps, in-store interactive kiosks, and digital signage from a single unified product catalog API.</li>
           <li><strong>Complex Custom B2B Rules:</strong> Managing tier-based volume pricing, negotiated corporate catalogs, and custom credit term checkouts that standard monolithic themes cannot accommodate.</li>
         </ul>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              
-    <li>Gartner Research. &quot;Market Guide for Headless Digital Commerce Architectures.&quot;</li>
-  
-    <li>Commercelayer Engineering. &quot;API-First Omnichannel Performance Benchmarking Report.&quot;</li>
-  
-    <li>Smashing Magazine. &quot;Architecting Next-Generation Headless Commerce with Next.js and GraphQL.&quot;</li>
-  
+              <li><a href="https://shopify.dev/docs/storefronts/hydrogen">Shopify, Hydrogen headless commerce toolkit.</a></li>
+              <li><a href="https://commercelayer.io/">Commerce Layer, API-first commerce platform.</a></li>
             </ol>
           </div>
         </div>

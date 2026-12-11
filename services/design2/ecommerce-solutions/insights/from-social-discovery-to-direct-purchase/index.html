@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>September 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Social Commerce &amp;middot; TokShop &amp;middot; Frictionless Funnels</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Social Commerce &middot; TikTok Shop &middot; Frictionless Funnels</span></div>
         </div>
       </div>
     </article>
@@ -77,36 +77,31 @@
         <!-- Main Article Text -->
         <div class="d2-article-body">
           <p style="font-size: 19px; line-height: 1.8; color: #FFFFFF; font-weight: 500; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--d2-border-subtle);">
-            Engineering frictionless unified checkout flows that capture customers directly from TikTok, Instagram, and creator ecosystems.
+            Considerations for connecting product discovery on social platforms with a clear and reliable checkout flow.
           </p>
 
           
-    <h2>The Death of the Traditional Marketing Funnel</h2>
-    <p>The classic linear e-commerce funnel—Awareness > Consideration > Search > Website Visit > Cart > Checkout—has been obliterated by algorithmic social media feeds. Today, a consumer discovers a niche kitchen gadget or luxury sneaker while watching a video and decides to buy within 15 seconds.</p>
-        <p>If that customer must click a link, wait 4 seconds for an external browser to load, navigate confusing category menus, and type in a 16-digit credit card number on a mobile keyboard, the impulse evaporates and the sale is lost.</p>
+    <h2>Social Discovery and Customer Journeys</h2>
+    <p>Social feeds can introduce products during browsing, and some platforms support shopping features within the app. Customer journeys still vary: people may discover a product on social media and complete a purchase later or through another channel.</p>
+        <p>Extra steps, slow pages, or difficult forms can add friction to a purchase. Measure the effect for the specific storefront rather than assuming a fixed time-to-purchase or a guaranteed lost sale.</p>
   
     <h2>The Mechanics of Social In-App Browsers</h2>
-    <p>When a user taps an external link inside TikTok, Instagram, or YouTube, the link opens inside an isolated WebKit in-app browser. These sandboxed webviews introduce severe technical constraints: third-party cookies are blocked, stored passwords in Apple Safari Keychain may be inaccessible, and Google Autofill is frequently suppressed.</p>
+    <p>Links opened from social apps may use an in-app browser or the device's default browser. Cookie behavior, saved-password access, autofill, and payment support vary by app, operating system, and browser version, so test the intended customer journey.</p>
         <p>E-commerce retailers must engineer specialized, ultra-lightweight landing pages tailored specifically to in-app browser environments.</p>
   
-    <h2>Tokenized One-Click In-App Checkout</h2>
-    <p>The breakthrough solution is tokenized native mobile wallet integration. By instantly presenting native Apple Pay and Google Pay sheets directly on the product landing page, shoppers authenticate the transaction via Face ID or fingerprint in 1.8 seconds.</p>
-        <p>Shipping addresses, billing records, and payment tokens are transferred cryptographically in a single gesture, eliminating form-filling friction entirely.</p>
+    <h2>Mobile Wallets and Checkout</h2>
+    <p>Where supported, mobile wallets such as Apple Pay and Google Pay can simplify checkout by using payment credentials already stored with the wallet. Availability and authentication steps depend on the device, browser, merchant integration, and region.</p>
+        <p>Wallets can reduce some manual form entry, but customers may still need to review details or complete additional authentication.</p>
   
     <h2>Inventory Attribution and Influencer Telemetry</h2>
-    <p>Social commerce requires granular attribution. Server-to-server Conversions APIs (Meta CAPI, TikTok Events API) ensure that conversions occurring inside sandboxed webviews are attributed with 100% accuracy, enabling real-time ad budget reallocation toward top-performing creative assets.</p>
+    <p>Server-side conversion APIs can provide another way to send event data to advertising platforms. They do not guarantee complete attribution: consent choices, event matching, deduplication, browser restrictions, and platform reporting all affect measurement.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
               
-    <li>eMarketer / Insider Intelligence. &quot;Global Social Commerce Forecast and In-App Checkout Trends.&quot;</li>
-  
-    <li>Meta Business Engineering. &quot;Conversions API (CAPI) Best Practices for In-App Mobile Webviews.&quot;</li>
-  
-    <li>Journal of Marketing Research. &quot;Impulse Buying Dynamics and Latency Friction in Algorithmic Feeds.&quot;</li>
-  
+    <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api">Meta, Conversions API.</a></li>
             </ol>
           </div>
         </div>

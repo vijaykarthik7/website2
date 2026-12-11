@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>November 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Generative Search &amp;middot; Vector Embeddings &amp;middot; Conversational Discovery</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Generative Search &middot; Vector Embeddings &middot; Conversational Discovery</span></div>
         </div>
       </div>
     </article>
@@ -81,36 +81,31 @@
           </p>
 
           
-    <h2>The Failure of Rigid Keyword Search</h2>
-    <p>For twenty-five years, e-commerce discovery was governed by literal keyword matching and faceted filtering. A shopper had to know the precise taxonomy of the store: "men's jacket > waterproof > navy > medium." If a shopper entered a natural human intent—such as "I need an outfit for an outdoor autumn wedding in rainy Scotland"—traditional search engines returned zero results or irrelevant blue blazers.</p>
-        <p>This taxonomy friction forced shoppers through dozens of pagination clicks, driving bounce rates above 65% for exploratory queries.</p>
+    <h2>Keyword Search and Product Discovery</h2>
+    <p>Many commerce sites support keyword search and filters, which can work well for specific product attributes but may not capture every natural-language request. Search quality depends on the catalog, indexing, query handling, and available filters.</p>
+        <p>Semantic search can provide another way to find products from a descriptive query, but it should be evaluated against the store's catalog and customer needs.</p>
   
     <h2>The Mechanics of Vector Embeddings in Retail</h2>
     <p>Modern e-commerce platforms decouple product search from literal keywords using high-dimensional vector embeddings. Catalog items are ingested into vector databases (Pinecone, Qdrant) where dense semantic relationships—including fabric warmth, formal tone, seasonality, and stylistic compatibility—are mapped mathematically.</p>
-        <p>When a shopper describes a complex situational scenario, the vector engine identifies products that match the conceptual intent, even if the query shares zero direct vocabulary with the product title.</p>
+        <p>When a shopper describes a need in different words from a product title, semantic search can help retrieve relevant catalog items. Results depend on catalog data, the embedding model, and search configuration.</p>
   
     <h2>Conversational Consultation vs. Catalog Browsing</h2>
     <p>Rather than browsing hundreds of thumbnail cards, consumers can engage with multimodal AI shopping assistants that mimic expert in-store concierges. A shopper can upload a photo of a dress and ask, "What shoes and jewelry in your inventory will complement this for a black-tie gala?"</p>
-        <p>The AI assistant synthesizes color theory, current editorial trends, and catalog compatibility to curate a complete personalized ensemble in seconds.</p>
+        <p>An assistant can use product attributes and catalog relationships to suggest complementary items. Recommendations should be grounded in current product data and reviewed for relevance.</p>
   
-    <h2>Inventory Grounding and Zero-Hallucination Guarantees</h2>
-    <p>The cardinal danger of commercial generative AI is hallucination: recommending products that do not exist or displaying obsolete pricing. Resilient commerce architectures employ strict Retrieval-Augmented Generation (RAG) with real-time ERP inventory validation.</p>
-        <p>Before any product is presented to the buyer, an automated validation layer verifies live stock availability in the shopper's regional fulfillment center, locking price and availability guarantees.</p>
+    <h2>Inventory Grounding and Data Validation</h2>
+    <p>Generative systems can produce inaccurate product details or stale availability. Retrieval-Augmented Generation (RAG) and checks against current catalog or inventory services can reduce these risks, but do not eliminate them.</p>
+        <p>Validate price, stock, and regional availability against the authoritative commerce system before presenting or purchasing an item. Explain any limits and handle data that changes between the check and checkout.</p>
   
     <h2>Commercial Impact on Average Order Value (AOV)</h2>
-    <p>Brands deploying validated semantic discovery report a 35% reduction in zero-result searches and a 28% increase in multi-item cart conversion, driven by contextual ensemble recommendations.</p>
+    <p>Measure search relevance, zero-result queries, and order outcomes for the specific catalog and audience. Do not assume semantic discovery will produce a fixed improvement in conversion or order value.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              
-    <li>National Retail Federation (NRF). &quot;The State of Generative AI in Consumer Retail Discovery.&quot;</li>
-  
-    <li>Shopify Engineering. &quot;Vector Search and Semantic Product Understanding at Scale.&quot;</li>
-  
-    <li>Harvard Business Review. &quot;How Generative AI Is Reshaping Customer Purchase Journeys.&quot;</li>
-  
+              <li><a href="https://docs.pinecone.io/guides/search/semantic-search">Pinecone Documentation, Semantic search.</a></li>
+              <li><a href="https://help.shopify.com/en/manual/online-store/storefront-search">Shopify Help Center, Storefront search.</a></li>
             </ol>
           </div>
         </div>

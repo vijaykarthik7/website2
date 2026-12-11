@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>September 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Unreal Engine 5 &amp;middot; Lumen &amp;middot; Nanite &amp;middot; Path Tracing</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Unreal Engine 5 &middot; Lumen &middot; Nanite &middot; Path Tracing</span></div>
         </div>
       </div>
     </article>
@@ -82,30 +82,27 @@
 
           
     <h2>The Historical Era of Baked Lighting and Normal Maps</h2>
-    <p>For three decades, 3D game rendering was fundamentally an elaborate art of optical illusion. Lightmaps had to be baked for hours on render farms into static textures, meaning lights could never move during gameplay. Detailed surface geometry was faked using normal maps on low-polygon models, and reflections were faked using static cubemaps.</p>
-        <p>This forced art teams to spend half their production cycle baking lighting and authoring manual LOD (Level of Detail) meshes.</p>
+    <p>Baked lightmaps, normal maps, and cubemaps have long helped games achieve detailed visuals within real-time performance budgets. Baked lighting does not respond dynamically to changing lights, so it remains useful for static scenes while dynamic techniques support other needs.</p>
   
     <h2>Nanite: The Geometric Revolution of Virtualized Micropolygons</h2>
-    <p>Epic Games' Nanite geometry system in Unreal Engine 5 completely dismantled the traditional polygon budget. Nanite virtualizes geometry, streaming millions of micropolygons directly from NVMe storage and drawing only the polygons that occupy physical screen pixels.</p>
-        <p>Artists can now import raw film-quality ZBrush sculpts and photogrammetry scans with tens of millions of polygons with zero manual retopology and zero LOD authoring overhead.</p>
+    <p>Unreal Engine's Nanite virtualized geometry system supports high-detail meshes, fine-grained streaming, and automatic level-of-detail handling. Its practical limits still depend on the content, materials, engine version, and target hardware.</p>
+        <p>Nanite can reduce the need for manual level-of-detail setup on supported assets, but it does not remove every preparation or optimization task from a production pipeline.</p>
   
     <h2>Lumen &amp; Hardware Raytracing: The Real-Time Global Illumination Era</h2>
-    <p>Lumen provides fully dynamic global illumination and reflections that react instantaneously to changing scene conditions. Opening a door immediately floods a dark room with bounced light reflecting the color of the external grass.</p>
-        <p>Baking lightmaps is completely obsolete. Artists light scenes intuitively like cinematographers on a physical movie set.</p>
+    <p>Lumen provides dynamic global illumination and reflections in Unreal Engine. Lighting updates as the scene changes, subject to the feature's settings, content, and performance characteristics.</p>
+        <p>Baked lighting remains useful for some projects, while dynamic systems such as Lumen are suited to scenes that need lighting to respond to changing conditions.</p>
   
-    <h2>Frame Generation, Upscaling, and the 16.6ms Budget</h2>
-    <p>To achieve locked 60 FPS (a strict 16.6-millisecond frame budget) at 4K resolution under raytracing workloads, modern rendering pipelines depend on machine-learning temporal upscalers (NVIDIA DLSS 3.5, AMD FSR 3, Unreal TSR). Scenes are rendered at 1080p or 1440p and reconstructed to pristine 4K with ray-reconstruction denoising.</p>
+    <h2>Frame Generation, Upscaling, and Frame Budgets</h2>
+    <p>At 60 frames per second, each frame has about 16.7 milliseconds for all CPU and GPU work. Upscaling, frame generation, and denoising can be useful tools for some workloads, but they are not required in every pipeline and do not guarantee a particular frame rate or image quality.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
               
-    <li>Karis, Brian, et al. &quot;A Deep Dive into Nanite Virtualized Geometry.&quot; Epic Games Engineering.</li>
+    <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine">Epic Games, Nanite Virtualized Geometry Overview.</a></li>
   
-    <li>SIGGRAPH Advances in Real-Time Rendering Course. &quot;Hardware Ray Tracing and Dynamic GI Architectures.&quot;</li>
-  
-    <li>NVIDIA Developer Technical Blog. &quot;Ray Reconstruction and Neural Shading in Modern Rendering Engines.&quot;</li>
+    <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine">Epic Games, Lumen Global Illumination and Reflections.</a></li>
   
             </ol>
           </div>
@@ -123,7 +120,7 @@
   
     <li>&bull; Lumen &amp; Hardware Raytracing: The Real-Time Global Illumination Era</li>
   
-    <li>&bull; Frame Generation, Upscaling, and the 16.6ms Budget</li>
+    <li>&bull; Frame Generation, Upscaling, and Frame Budgets</li>
   
     <li>&bull; The Future of Real-Time Path Tracing</li>
   

@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>October 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Retopology &amp;middot; Normal Baking &amp;middot; Draw Calls &amp;middot; Texture Atlasing</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Retopology &middot; Normal Baking &middot; Draw Calls &middot; Texture Atlasing</span></div>
         </div>
       </div>
     </article>
@@ -82,30 +82,27 @@
 
           
     <h2>The Unyielding Physics of the GPU Frame Budget</h2>
-    <p>A 3D artist can sculpt a breathtaking 40-million polygon character with 8K textures in ZBrush. But if that asset must run in a real-time mobile game or WebGL browser scene, the GPU has exactly 16.6 milliseconds (to maintain 60 FPS) or 11.1 milliseconds (for 90 FPS VR) to calculate all geometry, shadows, lighting, and post-processing.</p>
-        <p>Technical 3D optimization is the discipline of preserving 98% of the perceived visual detail while eliminating 99% of the underlying polygonal and memory overhead.</p>
+    <p>At 60 frames per second, each frame has about 16.7 milliseconds; at 90 frames per second, about 11.1 milliseconds. CPU work, GPU rendering, and other frame tasks share that time, so asset complexity is one factor in meeting a target frame rate.</p>
+        <p>3D optimization balances visual quality with performance and memory constraints. The right trade-offs depend on the target hardware, viewing distance, scene, and application.</p>
   
     <h2>The Art and Science of Quad Retopology</h2>
     <p>Dense sculptural meshes generated through photogrammetry or CAD imports contain millions of chaotic, uneven triangles. Professional 3D optimization requires disciplined retopology: creating a clean low-poly mesh composed of uniform, quad-dominant polygons that follow the natural deformation contours of the object.</p>
         <p>Clean edge loops around hinges and joints ensure that the model flexes and bends smoothly during animation without unsightly creasing or surface pinching.</p>
   
     <h2>Baking High-Res Normal Details onto Low-Poly Meshes</h2>
-    <p>The secret of real-time 3D performance is normal map baking. By casting mathematical rays from the low-poly surface to the ultra-dense high-poly sculpt, tiny bevels, screw heads, leather pores, and fabric weaves are encoded into a 2D tangent-space normal texture.</p>
-        <p>During real-time rendering, the GPU calculates lighting reflections as if all millions of microscopic surface details were physically present, while rendering only 15,000 low-poly polygons.</p>
+    <p>Normal-map baking can encode high-resolution surface detail into a texture used by a lower-resolution mesh. It can preserve the appearance of small details under suitable lighting, but does not reproduce geometric silhouettes or replace every use of geometry.</p>
   
     <h2>Draw Call Reduction Through Texture Atlasing</h2>
-    <p>A common mistake in 3D scenes is assigning separate materials and textures to every individual bolt and panel. Each distinct material requires a separate draw call from the CPU to the GPU. Combining multiple meshes and packing their UV islands into a single shared texture atlas collapses 50 individual draw calls into a single lightning-fast GPU instruction.</p>
+    <p>Separate materials and meshes can increase rendering work, though the effect depends on the engine and scene. Batching compatible objects or sharing materials and texture atlases can reduce draw calls, with trade-offs such as less granular culling and material flexibility.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
               
-    <li>Marmoset Toolbag Technical Guides. &quot;The Essential Guide to Normal Map Baking and Tangent Space.&quot;</li>
+    <li><a href="https://www.khronos.org/gltf/">Khronos Group, glTF 3D Asset Delivery Format.</a></li>
   
-    <li>Unity Technologies. &quot;Graphics Performance Profiling and Draw Call Batching Best Practices.&quot;</li>
-  
-    <li>Blender Studio Open Source Project. &quot;Production Retopology Standards for Film and Real-Time Assets.&quot;</li>
+    <li><a href="https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/reduce-draw-calls/draw-call-batching/draw-call-batching">Unity User Manual, Introduction to static batching.</a></li>
   
             </ol>
           </div>

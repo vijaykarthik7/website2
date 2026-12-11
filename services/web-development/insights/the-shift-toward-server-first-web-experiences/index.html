@@ -169,7 +169,7 @@
 
         <div class="svc-article-meta-bar">
           <div>Published: <span class="accent">October 2026</span></div>
-          <div>Review Status: <span class="accent">Verified Engineering Research</span></div>
+          <div>Article Type: <span class="accent">Engineering Research</span></div>
           <div>Domain: <span class="accent">Next.js &middot; React Server Components &middot; Edge Compute</span></div>
         </div>
       </div>
@@ -208,41 +208,36 @@
 
           <h2>The Mechanics of React Server Components (RSC)</h2>
           <p>
-            The modern response to this crisis is the server-first architecture popularized by React Server Components
-            and frameworks like Next.js App Router. Unlike traditional Server-Side Rendering (SSR)—which rendered
-            complete HTML on the server but still required sending the entire JavaScript bundle to the client for full
-            hydration—React Server Components fundamentally partition code into two distinct categories:
+            React Server Components let supported frameworks render some components ahead of time in a server or
+            build-time environment. Server-rendered HTML and client-side interactivity can be combined, but the exact
+            behavior depends on the framework and application:
           </p>
           <ul>
-            <li><strong>Server Components:</strong> Execute exclusively on the server or edge environment. Their source
-              code, heavy database connectors, Markdown parsers, and data formatting libraries are never bundled into
-              client JavaScript. They emit pre-rendered UI structures directly into an efficient binary stream.</li>
-            <li><strong>Client Components (Islands of Interactivity):</strong> Specifically tagged modules that contain
-              genuine stateful interactions (e.g., interactive filters, animated modal dialogs, real-time input masks).
-              Only the code required for these specific elements is downloaded and hydrated by the browser.</li>
+            <li><strong>Server Components:</strong> Run in a server or build-time environment and are not themselves
+              sent to the browser as client component code. They can use server-side resources, subject to the
+              framework's rules.</li>
+            <li><strong>Client Components:</strong> Provide browser-side interactivity and are included in the client
+              bundle as required by the framework. Keep client boundaries focused on the interactions the page needs.</li>
           </ul>
 
           <div class="svc-article-callout">
             <div class="svc-article-callout-title">Architectural Impact on Initial Bundle Size</div>
             <p style="margin-bottom: 0; font-size: 15px; color: #cfcfe0;">
-              In traditional Single-Page Applications, a corporate marketing website commonly required between 1.8MB and
-              3.5MB of compressed JavaScript before the user could reliably interact. Under a disciplined Server-First
-              React architecture, initial client JavaScript payloads are routinely reduced below 120KB—a 95% reduction
-              in client-side code execution.
+              Moving suitable work out of the client bundle can reduce the JavaScript a page needs to download, but
+              there is no universal bundle size or reduction. Measure the production build and user experience for the
+              specific application.
             </p>
           </div>
 
           <h2>Streaming HTML Pipelines &amp; Edge Topologies</h2>
           <p>
-            Coupled with Server Components is the emergence of HTTP streaming. Historically, a server had to wait for
-            every database query to finish before returning the first byte of HTML to the visitor. If a personalized
-            recommendation engine took 800ms, the entire page was delayed by 800ms.
+            Without streaming, an application may wait for required data before sending a response. Streaming can send
+            parts of a response as they become available, depending on the server, framework, and rendering strategy.
           </p>
           <p>
-            Modern edge streaming flips this sequence. Using React Suspense boundaries, an edge server immediately
-            flushes the shell of the website (navigation, layout, above-the-fold hero content) within 50 milliseconds of
-            the request. As slower data fetches resolve in parallel on the backend, their HTML fragments are streamed
-            into the open HTTP connection and slotted into place with zero layout shifting.
+            React Suspense can be used with supported server-rendering APIs to stream a shell and later content.
+            Response time and layout stability still depend on implementation, data sources, and the user's network and
+            device.
           </p>
 
           <h2>Business Implications for Enterprise Leadership</h2>
@@ -251,14 +246,13 @@
             engineering preference; it directly impacts bottom-line metrics:
           </p>
           <ol>
-            <li><strong>Search Engine Dominance:</strong> Search engine crawlers receive rich, fully formed semantic
-              HTML on the very first byte, eliminating indexing delays and boosting organic search rankings.</li>
-            <li><strong>Elimination of Interaction Hesitation:</strong> Meeting Google's Interaction to Next Paint (INP)
-              standards under 200ms ensures users never feel the sluggish tap lag characteristic of heavily hydrated
-              legacy sites.</li>
-            <li><strong>International Market Reach:</strong> Users in emerging markets operating on entry-level
-              smartphones and constrained cellular plans experience instantaneous responsiveness rather than broken
-              timeouts.</li>
+            <li><strong>Rendering and Indexing:</strong> Server rendering can make content available in the initial
+              response, but search visibility depends on many factors and is not guaranteed by the rendering approach
+              alone.</li>
+            <li><strong>Interaction Responsiveness:</strong> A good INP score is 200 milliseconds or less at the 75th
+              percentile. This is a field metric, not a guarantee that every interaction feels immediate.</li>
+            <li><strong>Device and Network Support:</strong> Reducing unnecessary client work may help on constrained
+              devices, but test representative devices and network conditions.</li>
           </ol>
 
           <h2>Practical Challenges and Architectural Trade-Offs</h2>
@@ -278,21 +272,15 @@
 
           <h2>Closing Perspective</h2>
           <p>
-            The pendulum of web architecture has decisively swung away from bloated client-side JavaScript monocultures.
-            By combining the immediate responsiveness of server rendering with surgical islands of client interactivity,
-            modern engineering teams can finally deliver digital platforms that respect user bandwidth while providing
-            dynamic, stateful enterprise utility.
+            Server and client rendering each have trade-offs. Choose a rendering strategy based on the content,
+            interactions, data needs, deployment environment, and devices being supported.
           </p>
 
           <div class="svc-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              <li>React Core Team. "RFC: React Server Components." React Engineering Documentation, 2023–2026.</li>
-              <li>Deloitte Digital. "Milliseconds Make Millions: The Real Value of Mobile Site Speed." Performance
-                Benchmarking Report.</li>
-              <li>Google Chrome Team. "Interaction to Next Paint (INP): The New Core Web Vital." Web.dev Documentation.
-              </li>
-              <li>HTTP Archive. "State of the Web: JavaScript Payload Growth and Hydration Overhead Analysis."</li>
+              <li><a href="https://react.dev/reference/rsc/server-components">React, Server Components.</a></li>
+              <li><a href="https://web.dev/articles/inp">web.dev, Interaction to Next Paint (INP).</a></li>
             </ol>
           </div>
         </div>

@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>October 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>WebGPU &amp;middot; Three.js &amp;middot; High-Performance WebGL</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>WebGPU &middot; Three.js &middot; High-Performance WebGL</span></div>
         </div>
       </div>
     </article>
@@ -82,30 +82,25 @@
 
           
     <h2>The Emergence of WebGPU</h2>
-    <p>For more than a decade, interactive 3D in web browsers relied upon WebGL—an API conceived in 2011 based on OpenGL ES 2.0. While groundbreaking in its era, WebGL forced all GPU operations through a single CPU thread, creating severe CPU bottlenecks and restricting complex spatial computations.</p>
-        <p>The widespread adoption of WebGPU in modern browsers represents an epochal leap forward. WebGPU provides direct, low-overhead access to modern native graphics APIs (Metal on Apple platforms, Vulkan on Android/Windows, and DirectX 12). This enables compute shaders to execute complex particle physics, fluid dynamics, and generative geometry directly on the GPU without freezing the browser's main thread.</p>
+    <p>WebGL has enabled interactive 3D graphics in browsers for many years. Its JavaScript API and browser execution model differ from WebGPU, and performance depends on the workload, implementation, browser, and hardware.</p>
+        <p>WebGPU provides a modern interface for graphics and compute workloads, with browser implementations mapping to platform graphics APIs. Support and capabilities vary, so applications should detect availability and provide suitable fallbacks.</p>
   
     <h2>Progressive Enhancement for 3D Interfaces</h2>
-    <p>The cardinal error of early 3D websites was treating WebGL as an all-or-nothing requirement. If a visitor had a low-end mobile device or disabled hardware acceleration, the entire website broke. The next generation of interactive web experiences adopts strict progressive enhancement:</p>
-        <p>The core information architecture, semantic HTML, and critical commercial content render instantaneously in pure CSS and server-streamed HTML. The 3D canvas is treated as an ambient visual layer that initializes asynchronously once the main thread is idle.</p>
+    <p>Interactive 3D should not prevent access to essential page content. Progressive enhancement can provide a useful experience when graphics features are unavailable or the device cannot support the full scene.</p>
+        <p>Keep important information available in HTML and load optional 3D content in a way that accounts for device performance, network conditions, and user preferences.</p>
   
     <h2>Memory Management and Mobile Fallbacks</h2>
-    <p>WebGL and WebGPU contexts consume significant VRAM. If a 3D scene allocates uncompressed 4K textures, mobile operating systems will quietly terminate the browser tab to protect system stability. Disciplined 3D engineering uses KTX2/Basis Universal texture compression, reducing texture memory footprint by up to 75% while maintaining visual fidelity.</p>
+    <p>Large textures and complex scenes can increase memory use and may cause performance problems on constrained devices. KTX2 and Basis Universal can reduce transfer size and support GPU-friendly texture formats, but memory use and visual quality depend on the chosen encoding and runtime format.</p>
   
     <h2>Editorial Storytelling in Three Dimensions</h2>
     <p>When applied with restraint, 3D interaction transforms abstract technical concepts into intuitive physical models. Instead of reading paragraphs about server architecture, an enterprise client can rotate a spatial diagram, inspect data pipelines, and experience the scale of a technical solution firsthand.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
               
-    <li>W3C GPU for the Web Working Group. &quot;WebGPU Standard Specification and Compute Shader Architecture.&quot;</li>
-  
-    <li>Khronos Group. &quot;glTF 2.0 Transmission and KTX2 Texture Compression Benchmarks.&quot;</li>
-  
-    <li>Apple Developer Documentation. &quot;Hardware-Accelerated Web Graphics on Apple Silicon.&quot;</li>
-  
+    <li><a href="https://www.w3.org/TR/webgpu/">W3C, WebGPU Specification.</a></li>
             </ol>
           </div>
         </div>

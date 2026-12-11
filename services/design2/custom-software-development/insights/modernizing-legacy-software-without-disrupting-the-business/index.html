@@ -65,8 +65,8 @@
 
         <div class="d2-article-meta">
           <div>Published: <span>September 2026</span></div>
-          <div>Review Status: <span>Verified Engineering Analysis</span></div>
-          <div>Domain: <span>Strangler Fig Pattern &amp;middot; Change Data Capture &amp;middot; Zero Downtime</span></div>
+          <div>Article Type: <span>Engineering Analysis</span></div>
+          <div>Domain: <span>Strangler Fig Pattern &middot; Change Data Capture &middot; Incremental Migration</span></div>
         </div>
       </div>
     </article>
@@ -81,32 +81,27 @@
           </p>
 
           
-    <h2>The Catastrophic Myth of the Big-Bang Rewrite</h2>
-    <p>Every few years, an executive team resolves to replace their aging legacy system with an ambitious, multi-million dollar "ground-up rewrite." Two years later, the project is inevitably over budget, years behind schedule, and crippled by the realization that thousands of obscure but crucial business rules embedded in the legacy code were omitted from the new specification.</p>
-        <p>Big-bang rewrites in enterprise software fail over 70% of the time. The only battle-tested path to modernizing mission-critical legacy software is incremental decomposition.</p>
+    <h2>Risks of a Big-Bang Rewrite</h2>
+    <p>Replacing a legacy system with a ground-up rewrite can be costly and risky. If existing behavior and business rules are poorly understood, important requirements may be missed during planning or implementation.</p>
+        <p>A large rewrite can be risky when existing behavior and business rules are poorly understood. Incremental modernization is one approach; the right strategy depends on system constraints, risk tolerance, and business goals.</p>
   
     <h2>The Strangler Fig Application Pattern</h2>
     <p>Named after the Australian fig tree that slowly envelops and replaces its host tree, the Strangler Fig pattern places an intelligent API proxy in front of the legacy monolith. When users request features, the proxy routes legacy traffic to the old system, while new features are routed to modern cloud microservices.</p>
         <p>Over time, individual capabilities are carved off one by one until the legacy system is reduced to an empty shell that can be safely decommissioned.</p>
   
-    <h2>Change Data Capture (CDC) for Zero-Downtime Migration</h2>
-    <p>The core challenge of incremental migration is database synchronization. Using Change Data Capture (CDC) tools like Debezium, any write transaction in the legacy database is instantly streamed as an event to Apache Kafka and mirrored to modern PostgreSQL read replicas in real time.</p>
-        <p>This allows teams to run legacy and modern systems in parallel, verifying transaction accuracy and state parity without a single second of customer downtime.</p>
+    <h2>Change Data Capture (CDC) for Incremental Migration</h2>
+    <p>Change Data Capture (CDC) tools such as Debezium can capture database changes and publish them to downstream systems. A pipeline may use Kafka and a target database, but delivery latency, ordering, schema handling, and failure recovery depend on its configuration.</p>
+        <p>Running systems in parallel can help teams compare results before a cutover. It requires reconciliation and rollback planning; CDC does not by itself guarantee zero downtime or identical state.</p>
   
     <h2>Preserving Historic Business Rules and Edge Cases</h2>
-    <p>Legacy systems endure because they encode decades of real-world edge cases—bizarre tax exceptions, regulatory grandfather clauses, and specialized partner requirements. Modernization must involve automated regression testing against millions of historical production transactions to guarantee identical business outputs before cutover.</p>
+    <p>Legacy systems may contain important business rules that are not fully documented. Build regression tests from representative historical cases and critical workflows, then compare outputs and reconcile differences before cutover. Testing reduces risk but cannot prove identical behavior for every possible input.</p>
   
 
           <div class="d2-article-references">
-            <h4>Cited Engineering Standards &amp; Research:</h4>
+            <h4>Further reading:</h4>
             <ol>
-              
-    <li>Martin Fowler. &quot;Strangler Fig Application.&quot; martinfowler.com/bliki/StranglerFigApplication.html.</li>
-  
-    <li>Debezium Project Documentation. &quot;Change Data Capture Patterns for Distributed Architecture Migrations.&quot;</li>
-  
-    <li>MIT Sloan Management Review. &quot;The Hidden Value and Risks of Legacy Systems in Enterprise Transformation.&quot;</li>
-  
+              <li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler, Strangler Fig Application.</a></li>
+              <li><a href="https://debezium.io/documentation/">Debezium Documentation.</a></li>
             </ol>
           </div>
         </div>
@@ -121,7 +116,7 @@
   
     <li>&bull; The Strangler Fig Application Pattern</li>
   
-    <li>&bull; Change Data Capture (CDC) for Zero-Downtime Migration</li>
+    <li>&bull; Change Data Capture (CDC) for Incremental Migration</li>
   
     <li>&bull; Preserving Historic Business Rules and Edge Cases</li>
   
