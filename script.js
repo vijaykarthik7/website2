@@ -1871,19 +1871,90 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 9. Riyadvi Guardian™ Platform Centered Three-Band Interactions & Form
   // =========================================================================
-  const guardianPillChips = document.querySelectorAll('.guardian-pill-chip');
   const guardianFeatureCards = document.querySelectorAll('.guardian-feature-card');
   const tierCards = document.querySelectorAll('.tier-card');
   const guardianForm = document.getElementById('guardianForm');
   const guardianThankYou = document.getElementById('guardianThankYou');
+  const guardianGrowthVisual = document.querySelector('.guardian-growth-visual');
+  const guardianShieldSymbol = guardianGrowthVisual && guardianGrowthVisual.querySelector('.guardian-shield-3d');
+  const guardianGrowthCards = guardianGrowthVisual
+    ? Array.from(guardianGrowthVisual.querySelectorAll('.guardian-growth-step'))
+    : [];
+  const guardianGrowthLinks = guardianGrowthVisual
+    ? Array.from(guardianGrowthVisual.querySelectorAll('.guardian-link'))
+    : [];
+  const guardianGrowthSignals = guardianGrowthVisual
+    ? Array.from(guardianGrowthVisual.querySelectorAll('.guardian-link-signal'))
+    : [];
 
-  guardianPillChips.forEach((chip) => {
-    chip.addEventListener('mouseenter', () => {
-      if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-        AudioEngine.playBeep(720, 'sine', 0.04, 0.015);
+  if (
+    guardianGrowthVisual &&
+    guardianShieldSymbol &&
+    guardianGrowthCards.length &&
+    guardianGrowthLinks.length === guardianGrowthCards.length &&
+    guardianGrowthSignals.length === guardianGrowthCards.length &&
+    typeof gsap !== 'undefined' &&
+    typeof ScrollTrigger !== 'undefined' &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const shieldBounds = guardianShieldSymbol.getBoundingClientRect();
+    const shieldCenterX = shieldBounds.left + shieldBounds.width / 2;
+    const shieldCenterY = shieldBounds.top + shieldBounds.height / 2;
+    const cardOrigins = guardianGrowthCards.map((card) => {
+      const bounds = card.getBoundingClientRect();
+      return {
+        x: shieldCenterX - (bounds.left + bounds.width / 2),
+        y: shieldCenterY - (bounds.top + bounds.height / 2)
+      };
+    });
+
+    const guardianLineLengths = guardianGrowthLinks.map((line) => line.getTotalLength());
+    guardianGrowthLinks.forEach((line, index) => {
+      gsap.set(line, {
+        strokeDasharray: `${guardianLineLengths[index]} ${guardianLineLengths[index]}`,
+        strokeDashoffset: guardianLineLengths[index]
+      });
+    });
+    gsap.set(guardianGrowthSignals, { autoAlpha: 0 });
+
+    const guardianReveal = gsap.timeline({
+      scrollTrigger: {
+        trigger: guardianGrowthVisual,
+        start: 'top 60%',
+        end: 'bottom 20%',
+        toggleActions: 'play reverse play reverse'
       }
     });
-  });
+
+    guardianGrowthCards.forEach((card, index) => {
+      const startAt = index * 0.65;
+      guardianReveal.to(guardianGrowthLinks[index], {
+        strokeDashoffset: 0,
+        duration: 1.5,
+        ease: 'power2.out'
+      }, startAt);
+      guardianReveal.to(guardianGrowthSignals[index], {
+        autoAlpha: 1,
+        duration: 0.25,
+        ease: 'none'
+      }, startAt + 0.1);
+      guardianReveal.fromTo(card, {
+        x: cardOrigins[index].x,
+        y: cardOrigins[index].y,
+        scale: 0.78,
+        autoAlpha: 0
+      }, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        autoAlpha: 1,
+        duration: 1.5,
+        ease: 'power2.out'
+      }, startAt);
+    });
+  }
 
   guardianFeatureCards.forEach((card) => {
     card.addEventListener('mouseenter', () => {
@@ -1949,7 +2020,7 @@ document.addEventListener('DOMContentLoaded', () => {
       x: 25,
       y: 18,
       title: "Healthcare & Telemedicine Systems",
-      desc: "HIPAA-compliant patient portals, doctor tele-consultation booking engines, and electronic health record (EHR) sync engineered with zero downtime and ironclad security.",
+      desc: "Patient portals, telehealth appointment booking, and electronic health record (EHR) integrations designed with privacy, security, and service continuity in mind.",
       stack: ["HIPAA Compliant Cloud", "Real-Time WebRTC", "React Native Mobile App", "Secure EHR Interop"],
       geo: "LAT 37.7749° N // LON 122.4194° W"
     },
@@ -2018,28 +2089,6 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: "Rapid concept-to-deployment execution in 4-week sprints, investor-ready UI/UX design, serverless backend infrastructure, and scalable cloud elasticity.",
       stack: ["4-Week MVP Sprints", "Supabase / Postgres", "Modern Tailwind/React", "Mixpanel Growth Funnel"],
       geo: "LAT 1.3521° N // LON 103.8198° E"
-    },
-    {
-      num: "09",
-      name: "SMEs",
-      cta: "SME",
-      x: 48,
-      y: 18,
-      title: "SME Digital Transformation Suite",
-      desc: "Modernizing legacy manual processes, automating customer service inquiries with AI WhatsApp bots, and establishing dominant multi-channel online pipelines.",
-      stack: ["Automated Invoicing", "WhatsApp Business Funnel", "Lead Capture Automation", "Cloud Operations Hub"],
-      geo: "LAT 19.0760° N // LON 72.8777° E"
-    },
-    {
-      num: "10",
-      name: "Enterprise",
-      cta: "ENTERPRISE",
-      x: 64,
-      y: 20,
-      title: "Enterprise Multi-Tenant Infrastructure",
-      desc: "High-availability microservice clusters, enterprise single sign-on (SSO), role-based permissions (RBAC), and SOC-2 standard cloud architectures.",
-      stack: ["Kubernetes Microservices", "OAuth 2.0 / Okta SSO", "Multi-Region Cloud Failover", "24/7 SLA Telemetry"],
-      geo: "LAT 48.8566° N // LON 2.3522° E"
     }
   ];
 
@@ -2158,7 +2207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       setTimeout(() => {
         if (hudSectorTag) hudSectorTag.textContent = `SECTOR ${data.num} // ${data.name.toUpperCase()}`;
-        if (hudCounterTag) hudCounterTag.textContent = `${data.num} / 10`;
+        if (hudCounterTag) hudCounterTag.textContent = `${data.num} / ${String(industriesData.length).padStart(2, '0')}`;
         if (hudCardTitle) hudCardTitle.textContent = data.title;
         if (hudCardDesc) hudCardDesc.textContent = data.desc;
 
@@ -2449,7 +2498,7 @@ void main(void) {
       solution: "Re-platformed into modern microservices with responsive enterprise dashboard and sub-50ms API response.",
       technologies: ["React", "Next.js", "TypeScript", "PostgreSQL", "AWS Elastic Cloud"],
       metrics: [
-        { target: 99.99, prefix: "", suffix: "%", decimals: 2, label: "UPTIME GUARANTEED" },
+        { target: 99.99, prefix: "", suffix: "%", decimals: 2, label: "UPTIME" },
         { target: 65, prefix: "", suffix: "%", decimals: 0, label: "LATENCY REDUCTION" }
       ]
     },
@@ -3543,7 +3592,7 @@ void main(void) {
 
       if (formFeedback) {
         formFeedback.style.display = 'block';
-        formFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Your inquiry for <em>${service}</em> has been securely registered. A technical director will contact you within 2 hours.`;
+        formFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Your inquiry for <em>${service}</em> has been securely registered. A technical director will contact you within 2 business hours.`;
       }
       AudioEngine.playBeep(920, 'sine', 0.15, 0.04);
       leadForm.reset();
@@ -4194,7 +4243,7 @@ void main(void) {
       num: '06',
       tag: '06 // IMMERSIVE',
       name: 'AR/VR Development',
-      oneLiner: 'We create immersive Augmented Reality and Virtual Reality experiences that connect digital with reality.',
+      oneLiner: 'We create immersive Augmented Reality and Virtual Reality experiences that blend digital content with the physical world.',
       image: 'assets/bento_ar_vr.gif'
     },
     {
