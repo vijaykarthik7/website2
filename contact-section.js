@@ -19,11 +19,8 @@
       // 6. Interactive Card Spotlights & Copy Buttons
       initContactCards();
 
-      // 7. Multi-step Stepper & Form Logic with Validation
+      // 7. Enquiry Form Logic with Validation
       initBriefConsole();
-
-      // 8. Dynamic Barcode Generator
-      renderBarcode('RIYADVI-INIT-261126');
     }
 
     if (document.readyState === 'loading') {
@@ -533,7 +530,7 @@
     }
 
     /* ==========================================================================
-       7. STEPPER & PROJECT BRIEF LOGIC
+       7. COMMUNICATION & ENQUIRY FORM LOGIC
        ========================================================================== */
     function initBriefConsole() {
       // Inputs
@@ -541,16 +538,14 @@
       const companyInput = document.getElementById('companyName');
       const phoneInput = document.getElementById('phoneNumber');
       const emailInput = document.getElementById('emailAddress');
-      const goalsInput = document.getElementById('projectGoals');
-      const budgetRange = document.getElementById('budgetRange');
-      const serviceRadios = document.querySelectorAll('input[name="serviceChoice"]');
-      const timelineRadios = document.querySelectorAll('input[name="timelineChoice"]');
+      const messageInput = document.getElementById('enquiryMessage');
+      const categoryRadios = document.querySelectorAll('input[name="enquiryCategory"]');
+      const contactMethodRadios = document.querySelectorAll('input[name="preferredContactMethod"]');
 
       // Ticket Elements
       const valClient = document.getElementById('valClient');
       const valCompany = document.getElementById('valCompany');
       const valService = document.getElementById('valService');
-      const valBudget = document.getElementById('valBudget');
       const valTimeline = document.getElementById('valTimeline');
       const valReach = document.getElementById('valReach');
       const valGoals = document.getElementById('valGoals');
@@ -558,38 +553,38 @@
       const ticketStatusBadge = document.getElementById('ticketStatusBadge');
       const ringCircle = document.getElementById('ringCircle');
       const ringText = document.getElementById('ringText');
+      const categoryChoices = document.getElementById('enquiryCategoryChoices');
+      const phoneLabel = document.querySelector('label[for="phoneNumber"]');
+      const submitButton = document.getElementById('btnConsultation');
+      const submitError = document.getElementById('err-formSubmit');
+      const charCountEl = document.getElementById('charCount');
 
-      // Generate Reference Code: BRF-YYMMDD-####
+      // Generate a draft enquiry reference; it is not marked received until submission succeeds.
       let now = new Date();
       let yy = String(now.getFullYear()).slice(-2);
       let mm = String(now.getMonth() + 1).padStart(2, '0');
       let dd = String(now.getDate()).padStart(2, '0');
       let randRef = Math.floor(1000 + Math.random() * 9000);
-      let currentRefCode = 'BRF-' + yy + mm + dd + '-' + randRef;
+      let currentRefCode = 'ENQ-' + yy + mm + dd + '-' + randRef;
       if (ticketRef) ticketRef.textContent = currentRefCode;
+      renderBarcode(currentRefCode);
 
       // Validation Functions
       function validateField(id) {
         if (id === 'userName') {
-          if (!userNameInput.value.trim()) {
+          if (!userNameInput || !userNameInput.value.trim()) {
             showError('userName', 'Your name is required.');
             return false;
           }
           clearError('userName');
           return true;
         }
-        if (id === 'companyName') {
-          if (!companyInput.value.trim()) {
-            showError('companyName', 'Company name is required.');
-            return false;
-          }
-          clearError('companyName');
-          return true;
-        }
         if (id === 'phoneNumber') {
           const phoneRegex = /^[+]?[\d\s\-()]{7,20}$/;
-          if (!phoneInput.value.trim() || !phoneRegex.test(phoneInput.value.trim())) {
-            showError('phoneNumber', 'Valid phone number required.');
+          const value = phoneInput ? phoneInput.value.trim() : '';
+          const required = phoneInput && phoneInput.required;
+          if ((required && !value) || (value && !phoneRegex.test(value))) {
+            showError('phoneNumber', required ? 'A valid phone number is required for this contact method.' : 'Enter a valid phone number.');
             return false;
           }
           clearError('phoneNumber');
@@ -597,19 +592,20 @@
         }
         if (id === 'emailAddress') {
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+          const value = emailInput ? emailInput.value.trim() : '';
+          if (!value || !emailRegex.test(value)) {
             showError('emailAddress', 'Valid email address required.');
             return false;
           }
           clearError('emailAddress');
           return true;
         }
-        if (id === 'projectGoals') {
-          if (!goalsInput.value.trim()) {
-            showError('projectGoals', 'Please provide a brief project overview.');
+        if (id === 'enquiryMessage') {
+          if (!messageInput || !messageInput.value.trim()) {
+            showError('enquiryMessage', 'Please enter a message for our team.');
             return false;
           }
-          clearError('projectGoals');
+          clearError('enquiryMessage');
           return true;
         }
         return true;
@@ -617,34 +613,27 @@
 
       function validateAll() {
         let firstInvalid = null;
-        const validName = validateField('userName');
-        if (!validName && !firstInvalid) firstInvalid = userNameInput;
+        if (!validateField('userName')) firstInvalid = userNameInput;
 
-        const selectedService = document.querySelector('input[name="serviceChoice"]:checked');
-        if (!selectedService) {
-          const chipsGrid = document.querySelector('.service-chips-grid');
-          if (chipsGrid) {
-            chipsGrid.classList.remove('shake');
-            void chipsGrid.offsetWidth;
-            chipsGrid.classList.add('shake');
+        const selectedCategory = document.querySelector('input[name="enquiryCategory"]:checked');
+        if (!selectedCategory) {
+          showError('enquiryCategory', 'Please select an enquiry category.');
+          if (categoryChoices) {
+            categoryChoices.classList.remove('shake');
+            void categoryChoices.offsetWidth;
+            categoryChoices.classList.add('shake');
+            if (!firstInvalid) firstInvalid = categoryChoices;
           }
-          if (!firstInvalid && chipsGrid) firstInvalid = chipsGrid;
+        } else {
+          clearError('enquiryCategory');
         }
 
-
-        const validCompany = validateField('companyName');
-        if (!validCompany && !firstInvalid) firstInvalid = companyInput;
-
-        const validPhone = validateField('phoneNumber');
-        if (!validPhone && !firstInvalid) firstInvalid = phoneInput;
-
-        const validEmail = validateField('emailAddress');
-        if (!validEmail && !firstInvalid) firstInvalid = emailInput;
-
-        const validGoals = validateField('projectGoals');
-        if (!validGoals && !firstInvalid) firstInvalid = goalsInput;
+        if (!validateField('emailAddress') && !firstInvalid) firstInvalid = emailInput;
+        if (!validateField('phoneNumber') && !firstInvalid) firstInvalid = phoneInput;
+        if (!validateField('enquiryMessage') && !firstInvalid) firstInvalid = messageInput;
 
         if (firstInvalid) {
+          if (firstInvalid === categoryChoices) categoryChoices.setAttribute('tabindex', '-1');
           firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
           firstInvalid.focus();
           return false;
@@ -695,15 +684,19 @@
 
       // Update Completion Ring
       function updateCompletion() {
-        const selectedService = document.querySelector('input[name="serviceChoice"]:checked');
+        const selectedCategory = document.querySelector('input[name="enquiryCategory"]:checked');
+        const emailValue = emailInput ? emailInput.value.trim() : '';
+        const phoneValue = phoneInput ? phoneInput.value.trim() : '';
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+        const phoneValid = /^[+]?[\d\s\-()]{7,20}$/.test(phoneValue);
         const fields = [
-          userNameInput ? userNameInput.value.trim() : '',
-          companyInput ? companyInput.value.trim() : '',
-          (phoneInput ? phoneInput.value.trim() : '') || (emailInput ? emailInput.value.trim() : ''),
-          selectedService ? selectedService.value : '',
-          goalsInput ? goalsInput.value.trim() : ''
+          Boolean(userNameInput && userNameInput.value.trim()),
+          emailValid,
+          Boolean(selectedCategory),
+          Boolean(messageInput && messageInput.value.trim())
         ];
-        const validCount = fields.filter(f => Boolean(f)).length;
+        if (phoneInput && phoneInput.required) fields.push(phoneValid);
+        const validCount = fields.filter(Boolean).length;
         const pct = Math.round((validCount / fields.length) * 100);
 
         if (ringText) ringText.textContent = pct + '%';
@@ -711,16 +704,10 @@
         const offset = circumference - (pct / 100) * circumference;
         if (ringCircle) ringCircle.style.strokeDashoffset = offset;
 
-        if (ticketStatusBadge) {
-          if (pct === 100) {
-            ticketStatusBadge.textContent = 'Ready';
-            ticketStatusBadge.style.color = '#f8e19a';
-            ticketStatusBadge.style.borderColor = '#e8c468';
-          } else {
-            ticketStatusBadge.textContent = 'Draft';
-            ticketStatusBadge.style.color = 'var(--muted)';
-            ticketStatusBadge.style.borderColor = 'var(--gold-border)';
-          }
+        if (ticketStatusBadge && !ticketStatusBadge.classList.contains('sent')) {
+          ticketStatusBadge.textContent = 'Draft Enquiry';
+          ticketStatusBadge.style.color = 'var(--muted)';
+          ticketStatusBadge.style.borderColor = 'var(--gold-border)';
         }
       }
 
@@ -729,7 +716,6 @@
         userNameInput.addEventListener('input', () => {
           if (valClient) valClient.textContent = userNameInput.value.trim() || '—';
           flashTicketRow('rowClient');
-          renderBarcode(userNameInput.value.trim() || currentRefCode);
           updateCompletion();
           if (userNameInput.value.trim()) clearError('userName');
         });
@@ -739,8 +725,6 @@
         companyInput.addEventListener('input', () => {
           if (valCompany) valCompany.textContent = companyInput.value.trim() || '—';
           flashTicketRow('rowCompany');
-          updateCompletion();
-          if (companyInput.value.trim()) clearError('companyName');
         });
       }
 
@@ -748,9 +732,9 @@
         const em = emailInput ? emailInput.value.trim() : '';
         const ph = phoneInput ? phoneInput.value.trim() : '';
         if (valReach) {
-          if (em && ph) valReach.textContent = em + ' / ' + ph;
-          else if (em) valReach.textContent = em;
-          else if (ph) valReach.textContent = ph;
+          if (em && ph) valReach.textContent = 'Email: ' + em + ' / Phone: ' + ph;
+          else if (em) valReach.textContent = 'Email: ' + em;
+          else if (ph) valReach.textContent = 'Phone: ' + ph;
           else valReach.textContent = '—';
         }
         flashTicketRow('rowReach');
@@ -760,167 +744,162 @@
       if (phoneInput) {
         phoneInput.addEventListener('input', () => {
           syncReach();
-          if (phoneInput.value.trim()) clearError('phoneNumber');
+          const value = phoneInput.value.trim();
+          if (!value && !phoneInput.required) clearError('phoneNumber');
+          else if (/^[+]?[\d\s\-()]{7,20}$/.test(value)) clearError('phoneNumber');
+          updateCompletion();
         });
       }
 
       if (emailInput) {
         emailInput.addEventListener('input', () => {
           syncReach();
-          if (emailInput.value.trim()) clearError('emailAddress');
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) clearError('emailAddress');
+          updateCompletion();
         });
       }
 
-      // Service Chips Sync & Headline Verb Locking
-      serviceRadios.forEach(radio => {
+      // Enquiry Category Sync
+      categoryRadios.forEach(radio => {
         radio.addEventListener('change', () => {
           if (valService) valService.textContent = radio.value;
           flashTicketRow('rowService');
-          const verb = radio.getAttribute('data-verb');
-          if (verb) lockHeadlineVerb(verb);
-          renderBarcode(radio.value + '-' + currentRefCode);
+          clearError('enquiryCategory');
+          updateCompletion();
         });
       });
 
-      // Budget Slider Sync
-      const budgetTiers = [
-        { name: 'Starter Tier', range: 'Under $2,000', display: 'Starter <$2k' },
-        { name: 'Growth Tier', range: '$2,000 – $5,000', display: 'Growth $2k–$5k' },
-        { name: 'Scale Tier', range: '$5,000 – $15,000', display: 'Scale $5k–$15k' },
-        { name: 'Enterprise Tier', range: '$15,000+', display: 'Enterprise $15k+' }
-      ];
-
-      const budgetTierName = document.getElementById('budgetTierName');
-      const budgetTierRange = document.getElementById('budgetTierRange');
-
-      if (budgetRange) {
-        budgetRange.addEventListener('input', () => {
-          const idx = parseInt(budgetRange.value, 10);
-          const tier = budgetTiers[idx];
-          if (budgetTierName) budgetTierName.textContent = tier.name;
-          if (budgetTierRange) budgetTierRange.textContent = tier.range;
-          if (valBudget) valBudget.textContent = tier ? tier.display : "";
-          flashTicketRow('rowBudget');
-
-          for (let i = 0; i <= 3; i++) {
-            const t = document.getElementById('tick' + i);
-            if (t) t.classList.toggle('active', i === idx);
-          }
-        });
-      }
-
-      // Goals & Character Count
-      const charCountEl = document.getElementById('charCount');
-      if (goalsInput) {
-        goalsInput.addEventListener('input', () => {
-          if (charCountEl) charCountEl.textContent = goalsInput.value.length;
-          if (valGoals) valGoals.textContent = goalsInput.value.trim() || 'Awaiting project description...';
+      // Message Preview & Character Count
+      if (messageInput) {
+        messageInput.addEventListener('input', () => {
+          if (charCountEl) charCountEl.textContent = messageInput.value.length;
+          if (valGoals) valGoals.textContent = messageInput.value.trim() || 'Awaiting your message...';
           flashTicketRow('rowGoals');
           updateCompletion();
-          if (goalsInput.value.trim()) clearError('projectGoals');
+          if (messageInput.value.trim()) clearError('enquiryMessage');
         });
       }
 
       // Quick Prompt Buttons
-      document.querySelectorAll('[data-insert]').forEach(btn => {
+      document.querySelectorAll('.quick-pill-btn[data-insert]').forEach(btn => {
         btn.addEventListener('click', () => {
           const insertText = btn.getAttribute('data-insert');
-          if (goalsInput) {
-            if (goalsInput.value.trim().length > 0) {
-              goalsInput.value = goalsInput.value.trim() + '\n\n' + insertText;
-            } else {
-              goalsInput.value = insertText;
-            }
-            goalsInput.dispatchEvent(new Event('input'));
-            goalsInput.focus();
+          if (messageInput && insertText) {
+            messageInput.value = insertText;
+            messageInput.dispatchEvent(new Event('input', { bubbles: true }));
+            messageInput.focus();
           }
         });
       });
 
-      // Timeline Radios Sync
-      timelineRadios.forEach(radio => {
+      // Preferred Contact Method Sync and Conditional Phone Requirement
+      function syncContactMethod() {
+        const selectedMethod = document.querySelector('input[name="preferredContactMethod"]:checked');
+        const method = selectedMethod ? selectedMethod.value : 'No Preference';
+        const requiresPhone = method === 'Phone Call' || method === 'WhatsApp';
+        if (phoneInput) {
+          phoneInput.required = requiresPhone;
+          if (phoneLabel) phoneLabel.textContent = requiresPhone ? 'Phone Number *' : 'Phone Number (Optional)';
+        }
+        if (valTimeline) valTimeline.textContent = method;
+        flashTicketRow('rowTimeline');
+        if (requiresPhone && phoneInput && phoneInput.value.trim()) validateField('phoneNumber');
+        else if (!requiresPhone && phoneInput && !phoneInput.value.trim()) clearError('phoneNumber');
+        updateCompletion();
+      }
+
+      contactMethodRadios.forEach(radio => {
         radio.addEventListener('change', () => {
-          if (valTimeline) valTimeline.textContent = radio.value;
-          flashTicketRow('rowTimeline');
+          syncContactMethod();
         });
       });
+      syncContactMethod();
 
       // Form Submission
-      const form = document.getElementById('projectBriefForm');
+      const form = document.getElementById('enquiryForm');
       const successView = document.getElementById('successView');
       const receivedStamp = document.getElementById('receivedStamp');
-      const successHeading = document.getElementById('successHeading');
-      const successLead = document.getElementById('successLead');
       const successRef = document.getElementById('successRef');
       const btnSendAnother = document.getElementById('btnSendAnother');
 
       if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('input', () => {
+          if (submitError) {
+            submitError.textContent = '';
+            submitError.classList.remove('visible');
+          }
+        });
+
+        form.addEventListener('submit', async (e) => {
           e.preventDefault();
 
           if (!validateAll()) return;
 
-          const actionType = e.submitter ? e.submitter.getAttribute('data-action') : 'START_PROJECT';
-          const clientName = userNameInput.value.trim() || 'Partner';
-          const clientCompany = companyInput ? companyInput.value.trim() : '';
-          const clientPhone = phoneInput ? phoneInput.value.trim() : '';
-          const clientEmail = emailInput.value.trim() || 'your email';
-          const selectedServiceEl = document.querySelector('input[name="serviceChoice"]:checked');
-          const selectedTimelineEl = document.querySelector('input[name="timelineChoice"]:checked');
-          const serviceVal = selectedServiceEl ? selectedServiceEl.value : 'Not specified';
-          const timelineVal = selectedTimelineEl ? selectedTimelineEl.value : 'Not specified';
-          const goalsVal = goalsInput ? goalsInput.value.trim() : '';
-          const reachVal = budgetRange ? budgetRange.value : '';
-
-          if (typeof window.riyadviSendLeadEmail === 'function') {
-            window.riyadviSendLeadEmail({
-              source: 'Contact Project Brief Console',
-              reference_code: currentRefCode,
-              action_type: actionType,
-              name: clientName,
-              company: clientCompany || '—',
-              phone: clientPhone,
-              email: clientEmail,
-              service_needed: serviceVal,
-              timeline: timelineVal,
-              reach_scope: reachVal || '—',
-              project_goals: goalsVal,
-              _subject: `[${currentRefCode}] New Project Brief: ${clientName} (${serviceVal})`
-            }).catch(() => {});
+          if (submitError) {
+            submitError.textContent = '';
+            submitError.classList.remove('visible');
+          }
+          if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.setAttribute('aria-busy', 'true');
           }
 
-          // Visual Stamp Slam Animation
-          if (receivedStamp) receivedStamp.classList.add('slam');
+          const selectedCategory = document.querySelector('input[name="enquiryCategory"]:checked');
+          const selectedMethod = document.querySelector('input[name="preferredContactMethod"]:checked');
+          const enquiry = {
+            source: 'Communication & Enquiry Hub',
+            enquiry_reference: currentRefCode,
+            full_name: userNameInput.value.trim(),
+            company_name: companyInput ? companyInput.value.trim() : '',
+            email_address: emailInput.value.trim(),
+            phone_number: phoneInput ? phoneInput.value.trim() : '',
+            enquiry_category: selectedCategory.value,
+            message: messageInput.value.trim(),
+            preferred_contact_method: selectedMethod ? selectedMethod.value : 'No Preference',
+            submitted_at: new Date().toISOString(),
+            enquiry_status: 'New',
+            _replyto: emailInput.value.trim(),
+            _subject: `[${currentRefCode}] New Enquiry: ${userNameInput.value.trim()} (${selectedCategory.value})`
+          };
 
-          // Burst Gold Confetti
-          launchGoldConfetti();
+          try {
+            if (typeof window.riyadviSendLeadEmail !== 'function') {
+              throw new Error('The enquiry submission service is unavailable.');
+            }
+            const response = await window.riyadviSendLeadEmail(enquiry);
+            if (!response || (response.success !== true && response.success !== 'true')) {
+              throw new Error('The enquiry service did not confirm receipt.');
+            }
 
-          // Update Boarding Pass Status
-          if (ticketStatusBadge) {
-            ticketStatusBadge.textContent = 'Sent';
-            ticketStatusBadge.classList.add('sent');
-          }
-
-          // Update Success View Copy
-          if (successHeading) {
-            if (actionType === 'FREE_CONSULTATION') {
-              successHeading.textContent = 'Consultation requested, ' + clientName + '.';
-            } else {
-              successHeading.textContent = 'Project brief received, ' + clientName + '.';
+            if (successRef) successRef.textContent = currentRefCode;
+            if (ticketStatusBadge) {
+              ticketStatusBadge.textContent = 'Enquiry Received';
+              ticketStatusBadge.classList.add('sent');
+            }
+            if (receivedStamp) receivedStamp.classList.add('slam');
+            launchGoldConfetti();
+            form.reset();
+            if (phoneInput) phoneInput.required = false;
+            if (phoneLabel) phoneLabel.textContent = 'Phone Number (Optional)';
+            if (charCountEl) charCountEl.textContent = '0';
+            form.style.display = 'none';
+            if (successView) successView.style.display = 'flex';
+          } catch (error) {
+            console.error('Enquiry submission failed:', error);
+            if (submitError) {
+              submitError.textContent = 'We could not send your enquiry right now. Please try again or use the direct contact details on this page.';
+              submitError.classList.add('visible');
+            }
+          } finally {
+            if (submitButton) {
+              submitButton.disabled = false;
+              submitButton.removeAttribute('aria-busy');
             }
           }
-          if (successLead) {
-            successLead.innerHTML = 'Our technical team will review your scope and reply to <strong style="color:#fff;">' + clientEmail + '</strong> within 2 business hours. Your reference is <strong style="color:var(--gold);">' + currentRefCode + '</strong>.';
-          }
-          if (successRef) successRef.textContent = currentRefCode;
-
-          // Transition form to success roadmap view
-          form.style.display = 'none';
-          if (successView) successView.style.display = 'flex';
         });
       }
 
-      // Reset Button: Send Another Brief
+      // Reset Button: Send Another Enquiry
       if (btnSendAnother) {
         btnSendAnother.addEventListener('click', () => {
           if (form) {
@@ -930,7 +909,7 @@
           if (successView) successView.style.display = 'none';
           if (receivedStamp) receivedStamp.classList.remove('slam');
           if (ticketStatusBadge) {
-            ticketStatusBadge.textContent = 'Draft';
+            ticketStatusBadge.textContent = 'Draft Enquiry';
             ticketStatusBadge.classList.remove('sent');
           }
           now = new Date();
@@ -938,13 +917,29 @@
           mm = String(now.getMonth() + 1).padStart(2, '0');
           dd = String(now.getDate()).padStart(2, '0');
           randRef = Math.floor(1000 + Math.random() * 9000);
-          currentRefCode = 'BRF-' + yy + mm + dd + '-' + randRef;
+          currentRefCode = 'ENQ-' + yy + mm + dd + '-' + randRef;
           if (ticketRef) ticketRef.textContent = currentRefCode;
-
+          if (successRef) successRef.textContent = currentRefCode;
           if (valClient) valClient.textContent = '—';
           if (valCompany) valCompany.textContent = '—';
+          if (valService) valService.textContent = '—';
+          if (valTimeline) valTimeline.textContent = 'No Preference';
           if (valReach) valReach.textContent = '—';
-          if (valGoals) valGoals.textContent = 'Awaiting project description...';
+          if (valGoals) valGoals.textContent = 'Awaiting your message...';
+          if (charCountEl) charCountEl.textContent = '0';
+          if (phoneInput) phoneInput.required = false;
+          if (phoneLabel) phoneLabel.textContent = 'Phone Number (Optional)';
+          if (submitError) {
+            submitError.textContent = '';
+            submitError.classList.remove('visible');
+          }
+          if (form) {
+            form.querySelectorAll('.is-valid, .is-invalid').forEach(input => {
+              input.classList.remove('is-valid', 'is-invalid');
+            });
+          }
+          ['userName', 'phoneNumber', 'emailAddress', 'enquiryCategory', 'enquiryMessage'].forEach(clearError);
+          renderBarcode(currentRefCode);
           updateCompletion();
         });
       }

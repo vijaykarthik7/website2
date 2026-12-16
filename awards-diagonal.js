@@ -595,10 +595,10 @@
         if (modalImg) modalImg.style.display = 'none';
         if (modalPdf) {
           modalPdf.style.display = 'block';
-          modalPdf.src = data.pdfUrl || 'assets/awards/Official_Certificate_of_Excellence_TechBehemoths_Global_Awards_2025.pdf';
+          modalPdf.src = data.pdfUrl || '/assets/awards/Official_Certificate_of_Excellence_TechBehemoths_Global_Awards_2025.pdf';
         }
         if (modalCta) {
-          modalCta.href = data.pdfUrl || 'assets/awards/Official_Certificate_of_Excellence_TechBehemoths_Global_Awards_2025.pdf';
+          modalCta.href = data.pdfUrl || '/assets/awards/Official_Certificate_of_Excellence_TechBehemoths_Global_Awards_2025.pdf';
           modalCta.textContent = 'Download Official Certificate (PDF) ↗';
         }
       } else {
@@ -682,7 +682,7 @@
           org,
           imgSrc: img ? img.src : '',
           isPdf,
-          pdfUrl: isPdf ? 'assets/awards/Official_Certificate_of_Excellence_TechBehemoths_Global_Awards_2025.pdf' : '',
+          pdfUrl: isPdf ? '/assets/awards/Official_Certificate_of_Excellence_TechBehemoths_Global_Awards_2025.pdf' : '',
           verifyUrl: link ? link.href : ''
         });
       });

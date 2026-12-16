@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/services/design2/services-design2.css?v=10.0">
+  <link rel="stylesheet" href="/services/design2/services-design2.css?v=10.1">
   
 </head>
 <body class="d2-body">
@@ -25,7 +25,7 @@
   <!-- Global Brand Navbar -->
   <header class="d2-navbar" id="d2Navbar">
     <div class="d2-container d2-nav-inner">
-      <a href="/index.html" class="d2-brand" aria-label="Riyadvi Software Technologies Home">
+      <a href="/" class="d2-brand" aria-label="Riyadvi Software Technologies Home">
         <img src="/assets/riyadvilogo.png" alt="Riyadvi Emblem" class="d2-brand-logo">
         <div>
           <div class="d2-brand-name">RIYADVI</div>
@@ -33,15 +33,19 @@
         </div>
       </a>
 
-      <nav class="d2-nav-links" aria-label="Main Navigation">
-        <a href="/index.html#home" class="d2-nav-link">Home</a>
-        <a href="/index.html#about" class="d2-nav-link">About Us</a>
-        <a href="/services/design2/" class="d2-nav-link active">Services</a>
-        <a href="/index.html#contact" class="d2-nav-link">Contact</a>
+      <nav class="d2-nav-links" aria-label="Main Navigation" style="gap: 20px;">
+        <a href="/" class="d2-nav-link">Home</a>
+        <a href="/about" class="d2-nav-link">About Us</a>
+        <a href="/awards" class="d2-nav-link">Awards</a>
+        <a href="/services/" class="d2-nav-link active">Services</a>
+        <a href="/industries" class="d2-nav-link">Industries</a>
+        <a href="/guardian" class="d2-nav-link">Guardian</a>
+        <a href="/estimator" class="d2-nav-link">Estimator</a>
+        <a href="/contact" class="d2-nav-link">Contact</a>
       </nav>
 
       <div style="display: flex; align-items: center; gap: 16px;">
-        <a href="/index.html#contact" class="d2-btn d2-btn-primary" style="padding: 10px 20px; font-size: 13px;">Let's Talk &rarr;</a>
+        <a href="/contact" class="d2-btn d2-btn-primary" style="padding: 10px 20px; font-size: 13px;">Let's Talk &rarr;</a>
       </div>
     </div>
   </header>
@@ -69,7 +73,7 @@
             </p>
             <div class="d2-manifesto-actions">
               <a href="#disciplines" class="d2-btn d2-btn-primary">Explore Nine Disciplines &darr;</a>
-              <a href="/index.html#contact" class="d2-btn d2-btn-secondary">Initiate a Conversation</a>
+              <a href="/contact" class="d2-btn d2-btn-secondary">Initiate a Conversation</a>
             </div>
           </div>
 
@@ -97,7 +101,7 @@
             <span class="d2-badge-dot"></span>
             SECTION 02 // CAPABILITY INDEX
           </span>
-          <h2 class="d2-disciplines-headline">Nine Disciplines. <span class="d2-gold-text">Different Possibilities.</span></h2>
+          <h2 class="d2-disciplines-headline">Explore <span class="d2-gold-text">Our Services</span></h2>
           <p class="d2-disciplines-lead">
             Select a discipline below to examine our engineering philosophy, business problem framing, delivery architectures, and research perspectives.
           </p>
@@ -158,8 +162,7 @@
           <div class="d2-stage-display" id="d2StageDisplay">
             <div>
               <div class="d2-stage-meta">
-                <span class="d2-stage-num">01 // WEB DEVELOPMENT</span>
-                <span class="d2-badge" style="margin-bottom: 0; padding: 4px 10px; font-size: 10px;">CORE ENGINEERING</span>
+                <span class="d2-badge" style="margin-bottom: 0; padding: 4px 10px; font-size: 10px; margin-left: auto;">CORE ENGINEERING</span>
               </div>
               <h3 class="d2-stage-headline">Web Development</h3>
               <p class="d2-stage-quote">"Digital experiences built to do more than look good."</p>
@@ -197,7 +200,6 @@
         <!-- Mobile Stacked Editorial Service List -->
         <div class="d2-disciplines-mobile">
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">01 // WEB DEVELOPMENT</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Web Development</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Digital experiences built to do more than look good."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">Connecting information architecture, edge rendering, and sub-second execution into web applications.</p>
@@ -205,7 +207,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">02 // CUSTOM SOFTWARE</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Custom Software Development</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Software that follows the way your business actually works."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">Resilient distributed architectures engineered around proprietary workflows and high-throughput data.</p>
@@ -213,7 +214,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">03 // MOBILE APPS</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Mobile App Development</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Useful experiences designed for the devices people carry every day."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">Native iOS, Android, and cross-platform apps built for fluid interactions and offline resilience.</p>
@@ -221,7 +221,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">04 // COMMERCE</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">E-Commerce Solutions</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Connected shopping experiences from discovery to delivery."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">Headless storefronts, zero-friction checkouts, and real-time inventory management.</p>
@@ -229,7 +228,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">05 // GAMES</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Game Development</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Interactive worlds shaped by imagination, mechanics, and engineering."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">2D/3D gameplay mechanics, real-time physics engines, and multiplayer networks.</p>
@@ -237,7 +235,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">06 // SPATIAL</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">AR/VR Development</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Digital experiences that move beyond the boundaries of a screen."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">Mixed-reality environments, spatial computing, and digital twins for professional training.</p>
@@ -245,7 +242,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">07 // DESIGN</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">UI/UX Design</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Thoughtful interactions that make complex experiences feel natural."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">User research, atomic design systems, and interaction design that clarifies complexity.</p>
@@ -253,7 +249,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">08 // 3D</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">3D Modeling</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Giving ideas form, dimension, and a sense of reality."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">Hard-surface modeling, PBR texturing, and optimized geometry for real-time WebGL.</p>
@@ -261,7 +256,6 @@
           </div>
 
           <div class="d2-discipline-mobile-card">
-            <span class="d2-tab-num">09 // MARKETING</span>
             <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Digital Marketing</h3>
             <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">"Connecting meaningful messages with the people they are meant to reach."</p>
             <p style="font-size: 14px; color: var(--d2-text-secondary);">Technical SEO, Generative Engine Optimization, and attribution-driven performance campaigns.</p>
@@ -287,8 +281,8 @@
             Every breakthrough project starts with an honest discussion about requirements, constraints, and operational objectives. Let's examine what technology can make possible for your organization.
           </p>
           <div class="d2-cta-actions">
-            <a href="/index.html#contact" class="d2-btn d2-btn-primary">Start a Project Consultation &rarr;</a>
-            <a href="/index.html#about" class="d2-btn d2-btn-secondary">Learn About Our Team</a>
+            <a href="/contact" class="d2-btn d2-btn-primary">Start a Project Consultation &rarr;</a>
+            <a href="/about" class="d2-btn d2-btn-secondary">Learn About Our Team</a>
           </div>
         </div>
       </div>
@@ -330,7 +324,7 @@
             <li><a href="/services/design2/ui-ux-design">UI/UX Design</a></li>
             <li><a href="/services/design2/3d-modeling">3D Modeling</a></li>
             <li><a href="/services/design2/digital-marketing">Digital Marketing</a></li>
-            <li><a href="/index.html#about">About Riyadvi</a></li>
+            <li><a href="/about">About Riyadvi</a></li>
           </ul>
         </div>
 
@@ -348,17 +342,17 @@
       <div class="d2-footer-bottom">
         <div>&copy; 2026 Riyadvi Software Technologies Pvt. Ltd. All rights reserved.</div>
         <div style="display: flex; gap: 20px;">
-          <a href="/index.html#home">Home</a>
-          <a href="/services/design2/">All Services</a>
-          <a href="/index.html#services">Services Overview</a>
-          <a href="/index.html#contact">Contact</a>
+          <a href="/">Home</a>
+          <a href="/services/">All Services</a>
+          <a href="/services/">Services Overview</a>
+          <a href="/contact">Contact</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="/services/design2/services-design2.js?v=10.0"></script>
+  <script src="/services/design2/services-design2.js?v=10.2"></script>
   
 </body>
 </html>

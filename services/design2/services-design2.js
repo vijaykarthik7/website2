@@ -36,7 +36,7 @@ function ensureChatbotLoaded() {
   }
   if (!document.querySelector('script[src*="chatbot.js"]')) {
     const js = document.createElement('script');
-    js.src = '/chatbot.js?v=2.0';
+    js.src = '/chatbot.js?v=2.2';
     document.body.appendChild(js);
   }
 }
@@ -130,13 +130,11 @@ function initManifestoCanvas(reducedMotion) {
    ========================================================================== */
 const DISCIPLINES_DATA = [
   {
-    num: '01',
     name: 'Web Development',
     quote: '"Digital experiences built to do more than look good."',
     desc: 'Connecting information architecture, edge rendering, and sub-second execution into web applications that serve as high-performing digital flagships.',
     slug: 'web-development',
     accent: '#C9A45C',
-    metric: 'Uptime Monitoring &middot; Core Web Vitals',
     architectures: [
       'Headless Storefronts & Edge Middleware',
       'Next.js App Router & React Server Components',
@@ -146,13 +144,11 @@ const DISCIPLINES_DATA = [
     problem: 'When slow page speed, brittle legacy CMS systems, or poor core web vitals hinder enterprise pipeline conversion and brand authority.'
   },
   {
-    num: '02',
     name: 'Custom Software Development',
     quote: '"Software that follows the way your business actually works."',
     desc: 'Replacing disconnected SaaS subscriptions and manual workarounds with resilient, purpose-built distributed architectures engineered around proprietary workflows.',
     slug: 'custom-software-development',
     accent: '#82B1FF',
-    metric: 'mTLS Zero-Trust &middot; 45k req/s Mesh',
     architectures: [
       'Distributed Event-Driven Microservices',
       'High-Throughput Go & Rust Core Engines',
@@ -162,13 +158,11 @@ const DISCIPLINES_DATA = [
     problem: 'When off-the-shelf software forces compromise, creates data silos, and scales subscription costs faster than company revenue.'
   },
   {
-    num: '03',
     name: 'Mobile App Development',
     quote: '"Useful experiences designed for the devices people carry every day."',
     desc: 'Crafting native iOS, Android, and cross-platform applications engineered for tactile precision, battery efficiency, and offline resilience.',
     slug: 'mobile-app-development',
     accent: '#B388FF',
-    metric: '60 FPS Tactile &middot; Offline-First Sync',
     architectures: [
       'Swift / SwiftUI Native iOS Architectures',
       'Kotlin Jetpack Compose Android Platforms',
@@ -178,13 +172,11 @@ const DISCIPLINES_DATA = [
     problem: 'When mobile apps suffer from battery drain, sluggish frame rates, poor offline behavior, or platform-inconsistent UX.'
   },
   {
-    num: '04',
     name: 'E-Commerce Solutions',
     quote: '"Connected shopping experiences from discovery to delivery."',
     desc: 'Building high-converting headless storefronts, frictionless checkout funnels, and real-time inventory synchronization systems.',
     slug: 'ecommerce-solutions',
     accent: '#FFD180',
-    metric: 'Sub-second Checkout &middot; Zero Cart Lag',
     architectures: [
       'Headless Shopify Plus & MedusaJS Backends',
       'Algolia & Typesense Instant Predictive Search',
@@ -194,13 +186,11 @@ const DISCIPLINES_DATA = [
     problem: 'When monolithic e-commerce platforms buckle under traffic spikes, exhibit cart latency, or prevent bespoke UX experiments.'
   },
   {
-    num: '05',
     name: 'Game Development',
     quote: '"Interactive worlds shaped by imagination, mechanics, and engineering."',
     desc: 'Developing immersive 2D and 3D gameplay systems, custom physics pipelines, and synchronized multiplayer networks in Unity and Unreal Engine.',
     slug: 'game-development',
     accent: '#FF8A80',
-    metric: 'Deterministic Physics &middot; Low Latency Netcode',
     architectures: [
       'Unity 6 & Unreal Engine 5 Real-Time Pipelines',
       'Deterministic Physics & Simulation Engines',
@@ -210,13 +200,11 @@ const DISCIPLINES_DATA = [
     problem: 'When interactive projects need high-fidelity 60/120 FPS rendering, robust network synchronization, and fluid gameplay ergonomics.'
   },
   {
-    num: '06',
     name: 'AR/VR Development',
     quote: '"Digital experiences that move beyond the boundaries of a screen."',
     desc: 'Spatial computing, mixed-reality simulation, and interactive digital twins engineered for industrial training, medical practice, and architectural visualization.',
     slug: 'ar-vr-development',
     accent: '#80D8FF',
-    metric: '6DoF Tracking &middot; Spatial UI Depth',
     architectures: [
       'Apple visionOS Spatial Computing Architecture',
       'Meta Quest OpenXR Native C++ Engines',
@@ -226,13 +214,11 @@ const DISCIPLINES_DATA = [
     problem: 'When industrial training, spatial commerce, or medical procedures require risk-free, photorealistic immersion that 2D screens cannot deliver.'
   },
   {
-    num: '07',
     name: 'UI/UX Design',
     quote: '"Thoughtful interactions that make complex experiences feel natural."',
     desc: 'User research, design token architectures, and atomic component systems that transform complex enterprise workflows into intuitive, joyful interfaces.',
     slug: 'ui-ux-design',
     accent: '#CCFF90',
-    metric: 'WCAG 2.2 AA &middot; Scalable Design Tokens',
     architectures: [
       'Figma Token Studio & Design Systems Architecture',
       'WCAG 2.2 AAA Accessibility Conformance',
@@ -242,13 +228,11 @@ const DISCIPLINES_DATA = [
     problem: 'When complex operational workflows confuse operators, increase error rates, and reduce enterprise end-user satisfaction.'
   },
   {
-    num: '08',
     name: '3D Modeling',
     quote: '"Giving ideas form, dimension, and a sense of reality."',
     desc: 'Hard-surface and organic modeling, PBR material synthesis, and optimized polygonal topologies for real-time WebGL, games, and industrial prototyping.',
     slug: '3d-modeling',
     accent: '#EA80FC',
-    metric: 'PBR Shaders &middot; WebGL Sub-50k Poly',
     architectures: [
       'Subdivision Surface & Parametric Hard Modeling',
       'Substance 3D PBR Material Shading Pipelines',
@@ -258,13 +242,11 @@ const DISCIPLINES_DATA = [
     problem: 'When digital products lack tactile presence, product visualizations feel static, or 3D assets bloat web load times.'
   },
   {
-    num: '09',
     name: 'Digital Marketing',
     quote: '"Connecting meaningful messages with the people they are meant to reach."',
     desc: 'Technical SEO, Generative Engine Optimization (GEO), first-party attribution modeling, and data-driven performance campaigns.',
     slug: 'digital-marketing',
     accent: '#FFAB40',
-    metric: 'Algorithmic GEO &middot; Multi-Touch Attribution',
     architectures: [
       'Generative Engine Optimization (GEO) Frameworks',
       'First-Party Server-Side Attribution Tracking',
@@ -280,11 +262,9 @@ function initDisciplinesComposer() {
   const stage = document.getElementById('d2StageDisplay');
   if (!tabs.length || !stage) return;
 
-  const numEl = stage.querySelector('.d2-stage-num');
   const titleEl = stage.querySelector('.d2-stage-headline') || stage.querySelector('.d2-stage-title') || stage.querySelector('h3');
   const quoteEl = stage.querySelector('.d2-stage-quote');
   const descEl = stage.querySelector('.d2-stage-body') || stage.querySelector('.d2-stage-desc') || stage.querySelector('#d2StageBody');
-  const metricEl = stage.querySelector('.d2-stage-tag') || stage.querySelector('#d2StageMetric');
   const archEl = stage.querySelector('#d2StageArchitectures');
   const probEl = stage.querySelector('#d2StageProblem');
   const linkEl = stage.querySelector('.d2-stage-link') || stage.querySelector('#d2StageLink') || stage.querySelector('.d2-btn-primary');
@@ -307,11 +287,9 @@ function initDisciplinesComposer() {
       stage.style.transform = 'translateY(4px)';
 
       setTimeout(() => {
-        if (numEl) numEl.textContent = `${data.num} // ${data.name.toUpperCase()}`;
         if (titleEl) titleEl.textContent = data.name;
         if (quoteEl) quoteEl.textContent = data.quote;
         if (descEl) descEl.textContent = data.desc;
-        if (metricEl) metricEl.innerHTML = data.metric || 'Enterprise Scalability';
         if (archEl && data.architectures) {
           archEl.innerHTML = data.architectures.map(a => `<li>${a}</li>`).join('');
         }

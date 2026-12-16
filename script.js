@@ -114,75 +114,85 @@ document.addEventListener('DOMContentLoaded', () => {
   const preloaderCanvas = document.getElementById('preloaderCanvas');
   const preloaderBar = document.getElementById('preloaderBar');
 
-  if (preloader && preloaderCanvas) {
-    const pCtx = preloaderCanvas.getContext('2d');
-    let pWidth = (preloaderCanvas.width = window.innerWidth);
-    let pHeight = (preloaderCanvas.height = window.innerHeight);
-
-    window.addEventListener('resize', () => {
-      pWidth = preloaderCanvas.width = window.innerWidth;
-      pHeight = preloaderCanvas.height = window.innerHeight;
-    });
-
-    const particles = [];
-    const NUM_PARTICLES = 50;
-    const centerX = pWidth / 2;
-    const centerY = pHeight / 2;
-
-    for (let i = 0; i < NUM_PARTICLES; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 120 + Math.random() * (Math.min(pWidth, pHeight) * 0.4);
-      particles.push({
-        x: centerX + Math.cos(angle) * dist,
-        y: centerY + Math.sin(angle) * dist,
-        targetX: centerX,
-        targetY: centerY,
-        size: Math.random() * 2 + 1,
-        speed: 0.02 + Math.random() * 0.03,
-        alpha: Math.random() * 0.7 + 0.3
-      });
-    }
-
-    let pAnimId;
-    function animatePreloaderParticles() {
-      if (!pCtx) return;
-      pCtx.clearRect(0, 0, pWidth, pHeight);
-
-      particles.forEach((p) => {
-        p.x += (p.targetX - p.x) * p.speed;
-        p.y += (p.targetY - p.y) * p.speed;
-
-        pCtx.beginPath();
-        pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        pCtx.fillStyle = `rgba(244, 211, 107, ${p.alpha})`;
-        pCtx.shadowBlur = 8;
-        pCtx.shadowColor = '#D4AF37';
-        pCtx.fill();
-      });
-
-      pAnimId = requestAnimationFrame(animatePreloaderParticles);
-    }
-    animatePreloaderParticles();
-
-    // Trigger progress bar
-    setTimeout(() => {
-      if (preloaderBar) preloaderBar.style.width = '100%';
-    }, 50);
-
-    let preloaderDismissed = false;
-    function dismissPreloader() {
-      if (preloaderDismissed) return;
-      preloaderDismissed = true;
-      cancelAnimationFrame(pAnimId);
+  if (preloader) {
+    const isSubpage = document.body.classList.contains('multipage-body') && (document.body.dataset.page || '') !== 'home';
+    const preloaderSeen = (() => { try { return sessionStorage.getItem('riyadvi_preloader_seen') === '1'; } catch (e) { return false; } })();
+    if (isSubpage || preloaderSeen) {
       preloader.classList.add('preloader-hidden');
-      try { AudioEngine.playBeep(980, 'sine', 0.12, 0.02); } catch (e) { }
-    }
+      preloader.style.display = 'none';
+    } else if (preloaderCanvas) {
+      try { sessionStorage.setItem('riyadvi_preloader_seen', '1'); } catch (e) { }
+      const pCtx = preloaderCanvas.getContext('2d');
+      let pWidth = (preloaderCanvas.width = window.innerWidth);
+      let pHeight = (preloaderCanvas.height = window.innerHeight);
 
-    // Dismiss early on window load (400ms) or at 800ms max for instant perceived speed
-    window.addEventListener('load', () => {
-      setTimeout(dismissPreloader, 400);
-    });
-    setTimeout(dismissPreloader, 800);
+      window.addEventListener('resize', () => {
+        pWidth = preloaderCanvas.width = window.innerWidth;
+        pHeight = preloaderCanvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const NUM_PARTICLES = 50;
+      const centerX = pWidth / 2;
+      const centerY = pHeight / 2;
+
+      for (let i = 0; i < NUM_PARTICLES; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 120 + Math.random() * (Math.min(pWidth, pHeight) * 0.4);
+        particles.push({
+          x: centerX + Math.cos(angle) * dist,
+          y: centerY + Math.sin(angle) * dist,
+          targetX: centerX,
+          targetY: centerY,
+          size: Math.random() * 2 + 1,
+          speed: 0.02 + Math.random() * 0.03,
+          alpha: Math.random() * 0.7 + 0.3
+        });
+      }
+
+      let pAnimId;
+      function animatePreloaderParticles() {
+        if (!pCtx) return;
+        pCtx.clearRect(0, 0, pWidth, pHeight);
+
+        particles.forEach((p) => {
+          p.x += (p.targetX - p.x) * p.speed;
+          p.y += (p.targetY - p.y) * p.speed;
+
+          pCtx.beginPath();
+          p.x !== undefined && pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(244, 211, 107, ${p.alpha})`;
+          pCtx.shadowBlur = 8;
+          pCtx.shadowColor = '#D4AF37';
+          pCtx.fill();
+        });
+
+        pAnimId = requestAnimationFrame(animatePreloaderParticles);
+      }
+      animatePreloaderParticles();
+
+      // Trigger progress bar
+      setTimeout(() => {
+        if (preloaderBar) preloaderBar.style.width = '100%';
+      }, 50);
+
+      let preloaderDismissed = false;
+      function dismissPreloader() {
+        if (preloaderDismissed) return;
+        preloaderDismissed = true;
+        cancelAnimationFrame(pAnimId);
+        preloader.classList.add('preloader-hidden');
+        try { AudioEngine.playBeep(980, 'sine', 0.12, 0.02); } catch (e) { }
+      }
+
+      // Dismiss early on window load (400ms) or at 800ms max for instant perceived speed
+      window.addEventListener('load', () => {
+        setTimeout(dismissPreloader, 400);
+      });
+      setTimeout(dismissPreloader, 800);
+    } else {
+      preloader.classList.add('preloader-hidden');
+    }
   }
 
   // =========================================================================
@@ -192,6 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const canvas = document.getElementById('videoHeroCanvas');
   const heroSection = document.getElementById('home');
+  const aboutSection = document.getElementById('about');
+  const videoHeroStage = document.getElementById('videoHeroStage');
   const videoHeroAmbient = document.getElementById('videoHeroAmbient');
   const scrollDownHint = document.getElementById('scrollDownHint');
   const heroEditorialCenter = document.getElementById('heroEditorialCenter');
@@ -199,25 +211,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroLeftColumn = document.getElementById('heroLeftColumn');
   const heroRightColumn = document.getElementById('heroRightColumn');
 
-  if (canvas && heroSection) {
+  if (canvas && (heroSection || aboutSection)) {
     const ctx = canvas.getContext('2d');
     const TOTAL_FRAMES = 175;
     const frames = new Array(TOTAL_FRAMES + 1);
     const isLoaded = new Array(TOTAL_FRAMES + 1).fill(false);
 
-    let targetFrame = 1;
-    let currentFrame = 1;
+    const isAboutOnly = Boolean(aboutSection && !heroSection);
+    let targetFrame = isAboutOnly ? 105 : 1;
+    let currentFrame = isAboutOnly ? 105 : 1;
     let renderedFrame = -1;
     let hasPlayedTouchChime = false;
 
     function getFrameSrc(index) {
       const num = String(index).padStart(3, '0');
-      return `assets/HeroAbout/VideoHero_frames/frame_${num}.webp`;
+      return `/assets/HeroAbout/VideoHero_frames/frame_${num}.webp`;
     }
 
     function getFallbackFrameSrc(index) {
       const num = String(index).padStart(3, '0');
-      return `assets/HeroAbout/VideoHero_frames/frame_${num}.png`;
+      return `/assets/HeroAbout/VideoHero_frames/frame_${num}.png`;
     }
 
     function resizeCanvas() {
@@ -339,9 +352,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     setTimeout(loadNextBatch, 60);
 
-    // Scroll progress smoothly spans from Hero top into About Us timeline
-    const aboutSection = document.getElementById('about');
-    const videoHeroStage = document.getElementById('videoHeroStage');
+    // Scroll progress smoothly spans Hero and/or About Us timeline
+    const homeOverviewSection = document.getElementById('homeOverview');
 
     function updateScrollProgress(forcedProgress) {
       let progress;
@@ -352,25 +364,35 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalDist = (aboutSection.offsetTop + aboutSection.offsetHeight) - window.innerHeight * 0.95;
         const currentY = window.scrollY || window.pageYOffset || 0;
         progress = Math.max(0, Math.min(1, (currentY - startY) / Math.max(1, totalDist - startY)));
+      } else if (aboutSection) {
+        const totalDist = Math.max(1, aboutSection.offsetHeight - window.innerHeight * 0.85);
+        const currentY = Math.max(0, (window.scrollY || window.pageYOffset || 0) - aboutSection.offsetTop);
+        progress = Math.max(0, Math.min(1, currentY / totalDist));
       } else {
+        const endEl = homeOverviewSection || heroSection;
         const currentY = window.scrollY || window.pageYOffset || 0;
-        progress = Math.max(0, Math.min(1, currentY / (window.innerHeight * 2.5)));
+        const totalDist = Math.max(1, (endEl.offsetTop + endEl.offsetHeight) - window.innerHeight * 0.9);
+        progress = Math.max(0, Math.min(1, currentY / totalDist));
       }
 
-      // Smooth Continuous Dual-Stage Scrub across Hero & all Timeline Milestones:
-      // Stage 1 (progress 0.0 -> 0.28): Hands approach and connect at Frame 105 (golden portal bursts open at About Us header)
-      // Stage 2 (progress 0.28 -> 1.0): Fluid continuous scrub across cosmic halo & empowered synthesis through all timeline milestones (Frame 105 -> 175)
-      // NEVER gets stuck, frozen or paused anywhere in the scroll!
-      const p_split = 0.28;
-      let calculatedFrame;
-      if (progress <= p_split) {
-        const sub = progress / p_split;
-        calculatedFrame = 1 + sub * (105 - 1);
+      if (isAboutOnly) {
+        // Dedicated About page: scrub connected halo through empowered synthesis (Frames 105 -> 175)
+        targetFrame = Math.max(105, Math.min(TOTAL_FRAMES, 105 + progress * (TOTAL_FRAMES - 105)));
+      } else if (heroSection && !aboutSection) {
+        // Dedicated Hero + Overview page: approach and touch inside crisp AI/Cloud halo (Frames 1 -> 118)
+        targetFrame = Math.max(1, Math.min(118, 1 + progress * 117));
       } else {
-        const sub = (progress - p_split) / (1 - p_split);
-        calculatedFrame = 105 + sub * (TOTAL_FRAMES - 105);
+        const p_split = 0.28;
+        let calculatedFrame;
+        if (progress <= p_split) {
+          const sub = progress / p_split;
+          calculatedFrame = 1 + sub * (105 - 1);
+        } else {
+          const sub = (progress - p_split) / (1 - p_split);
+          calculatedFrame = 105 + sub * (TOTAL_FRAMES - 105);
+        }
+        targetFrame = Math.max(1, Math.min(TOTAL_FRAMES, calculatedFrame));
       }
-      targetFrame = Math.max(1, Math.min(TOTAL_FRAMES, calculatedFrame));
 
       // Cue hint fade smoothly when scroll starts past 35px
       const currentScrollY = window.scrollY || window.pageYOffset || 0;
@@ -440,15 +462,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // ScrollTrigger: Smoothly animates Frame 1 to 175 across Hero and all About Us milestones without sticking
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && heroSection && aboutSection) {
+    // ScrollTrigger: Smoothly animates VideoHero across Hero and/or About Us milestones
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && (heroSection || aboutSection)) {
       gsap.registerPlugin(ScrollTrigger);
+      const vhStartEl = heroSection || aboutSection;
+      const vhEndEl = aboutSection || homeOverviewSection || heroSection;
 
-      // Complete hand touching and full cinematic journey (Frame 1 to 175) across Hero and entire About section
       ScrollTrigger.create({
-        trigger: heroSection,
+        trigger: vhStartEl,
         start: "top top",
-        endTrigger: aboutSection,
+        endTrigger: vhEndEl,
         end: "bottom 95%",
         scrub: 0.18,
         onUpdate: (self) => {
@@ -456,20 +479,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Keep VideoHero canvas visible through ALL About Us milestones, then gracefully fade out ONLY when reaching Awards (Rocket handover)
-      ScrollTrigger.create({
-        trigger: aboutSection,
-        start: "bottom 85%",
-        end: "bottom 15%",
-        scrub: true,
-        onUpdate: (self) => {
-          if (videoHeroStage) {
-            const op = Math.max(0, 1 - self.progress * 1.25);
-            videoHeroStage.style.opacity = op.toFixed(2);
-            videoHeroStage.style.visibility = op < 0.01 ? 'hidden' : 'visible';
+      const vhFadeEl = document.getElementById('footer') || vhEndEl;
+      if (aboutSection && heroSection) {
+        ScrollTrigger.create({
+          trigger: aboutSection,
+          start: "bottom 85%",
+          end: "bottom 15%",
+          scrub: true,
+          onUpdate: (self) => {
+            if (videoHeroStage) {
+              const op = Math.max(0, 1 - self.progress * 1.25);
+              videoHeroStage.style.opacity = op.toFixed(2);
+              videoHeroStage.style.visibility = op < 0.01 ? 'hidden' : 'visible';
+            }
           }
-        }
-      });
+        });
+      } else if (vhFadeEl && vhFadeEl.id === 'footer' && !homeOverviewSection) {
+        ScrollTrigger.create({
+          trigger: vhFadeEl,
+          start: "top 95%",
+          end: "top 35%",
+          scrub: true,
+          onUpdate: (self) => {
+            if (videoHeroStage) {
+              const op = Math.max(0, 1 - self.progress * 1.15);
+              videoHeroStage.style.opacity = op.toFixed(2);
+              videoHeroStage.style.visibility = op < 0.01 ? 'hidden' : 'visible';
+            }
+          }
+        });
+      }
+      if (homeOverviewSection && videoHeroStage) {
+        videoHeroStage.style.opacity = '1';
+        videoHeroStage.style.visibility = 'visible';
+      }
     }
 
     // Direct scroll listener for smooth fallback & Lenis updates
@@ -521,8 +564,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const trustSectionEl = document.getElementById('trust');
   const servicesSectionEl = document.getElementById('services');
   const industriesSectionEl = document.getElementById('industries');
+  const rocketStartEl = awardsSectionEl || servicesSectionEl;
+  const rocketEndEl = servicesSectionEl || awardsSectionEl;
 
-  if (rocketCanvas && awardsSectionEl && servicesSectionEl) {
+  if (rocketCanvas && rocketStartEl) {
     const rCtx = rocketCanvas.getContext('2d');
     const TOTAL_ROCKET_FRAMES = 240;
     const rocketFrames = new Array(TOTAL_ROCKET_FRAMES + 1);
@@ -535,7 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getRocketFrameSrc(index) {
       const num = String(index).padStart(3, '0');
-      return `assets/rocket/ezgif-frame-${num}.jpg`;
+      return `/assets/rocket/ezgif-frame-${num}.jpg`;
     }
 
     function resizeRocketCanvas() {
@@ -639,9 +684,11 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(loadNextRocketBatch, 100);
     }
 
-    // Connect IntersectionObserver to trigger loading when scrolling towards section
-    const aboutSectionElForRocket = document.getElementById('about');
-    if ('IntersectionObserver' in window && aboutSectionElForRocket) {
+    // Connect IntersectionObserver or start immediately if on dedicated page
+    const aboutSectionElForRocket = document.getElementById('about') || rocketStartEl;
+    if (rocketStartEl.getBoundingClientRect().top < (window.innerHeight || 900) + 600) {
+      startRocketLoading();
+    } else if ('IntersectionObserver' in window && aboutSectionElForRocket) {
       const rocketObserver = new IntersectionObserver((entries) => {
         if (entries.some(e => e.isIntersecting)) {
           startRocketLoading();
@@ -650,7 +697,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { rootMargin: '600px 0px' });
       rocketObserver.observe(aboutSectionElForRocket);
     } else {
-      setTimeout(startRocketLoading, 2000);
+      setTimeout(startRocketLoading, 1200);
     }
 
     function updateRocketProgress(progressVal) {
@@ -695,22 +742,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateRocketVisibility() {
-      if (!rocketStage || !awardsSectionEl || !servicesSectionEl) return;
-      const rectA = awardsSectionEl.getBoundingClientRect();
-      const rectS = servicesSectionEl.getBoundingClientRect();
+      if (!rocketStage || !rocketStartEl || !rocketEndEl) return;
+      const rectA = rocketStartEl.getBoundingClientRect();
+      const rectS = rocketEndEl.getBoundingClientRect();
       const vh = window.innerHeight || 800;
 
-      // Check if user is anywhere in or entering Sections 3 to 5
       if (rectA.top > vh || rectS.bottom < 0) {
         rocketStage.style.opacity = '0';
         rocketStage.style.visibility = 'hidden';
       } else {
         let opacity = 1;
-        // Fade in as Awards top enters from vh down to 0
         if (rectA.top > 0) {
           opacity = Math.max(0, Math.min(1, (vh - rectA.top) / (vh * 0.75)));
         }
-        // Fade out as Services bottom exits gracefully into next section
         if (rectS.bottom < vh * 0.6) {
           const outFade = Math.max(0, Math.min(1, rectS.bottom / (vh * 0.6)));
           opacity = Math.min(opacity, outFade);
@@ -724,11 +768,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
 
-      // Scrub progress smoothly across Sections 3 to 5
       ScrollTrigger.create({
-        trigger: awardsSectionEl,
+        trigger: rocketStartEl,
         start: 'top top',
-        endTrigger: servicesSectionEl,
+        endTrigger: rocketEndEl,
         end: 'bottom bottom',
         scrub: 0.25,
         onUpdate: (self) => {
@@ -736,11 +779,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Visibility & Entrance/Exit trigger
       ScrollTrigger.create({
-        trigger: awardsSectionEl,
+        trigger: rocketStartEl,
         start: 'top bottom',
-        endTrigger: servicesSectionEl,
+        endTrigger: rocketEndEl,
         end: 'bottom top',
         scrub: true,
         onUpdate: () => {
@@ -753,8 +795,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       updateRocketVisibility();
       if (typeof ScrollTrigger === 'undefined' || ScrollTrigger.getAll().length === 0) {
-        const awardsTop = awardsSectionEl.offsetTop;
-        const servicesBottom = servicesSectionEl.offsetTop + servicesSectionEl.offsetHeight;
+        const awardsTop = rocketStartEl.offsetTop;
+        const servicesBottom = rocketEndEl.offsetTop + rocketEndEl.offsetHeight;
         const totalDist = servicesBottom - awardsTop - window.innerHeight;
         const currentPos = window.scrollY - awardsTop;
         const p = Math.max(0, Math.min(1, currentPos / Math.max(1, totalDist)));
@@ -786,7 +828,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 3C. Earth Orbital Scroll-Bound Canvas Animation Engine
   //     Scrub-controls 240 cinema frames of planetary 3D Earth rotation & orbital telemetry.
-  //     Active across Section 6 (Industries), Section 7 (Guardian), and Section 8 (Portfolio).
+  //     Active across the Industries and Guardian sections.
   // =========================================================================
   const earthStage = document.getElementById('earthScrollStage');
   const earthCanvas = document.getElementById('earthCanvas');
@@ -797,9 +839,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const earthTrajectoryLabel = document.getElementById('earthTrajectoryLabel');
 
   const guardianSectionEl = document.getElementById('guardian');
-  const portfolioSectionEl = document.getElementById('portfolio');
+  const earthStartEl = industriesSectionEl || guardianSectionEl;
+  const earthEndEl = guardianSectionEl || industriesSectionEl;
 
-  if (earthCanvas && industriesSectionEl && portfolioSectionEl) {
+  if (earthCanvas && earthStartEl) {
     const eCtx = earthCanvas.getContext('2d');
     const TOTAL_EARTH_FRAMES = 240;
     const earthFrames = new Array(TOTAL_EARTH_FRAMES + 1);
@@ -812,12 +855,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getEarthFrameSrc(index) {
       const num = String(index).padStart(3, '0');
-      return `assets/earth/ezgif-frame-${num}.webp`;
+      return `/assets/earth/ezgif-frame-${num}.webp`;
     }
 
     function getEarthFallbackFrameSrc(index) {
       const num = String(index).padStart(3, '0');
-      return `assets/earth/ezgif-frame-${num}.png`;
+      return `/assets/earth/ezgif-frame-${num}.png`;
     }
 
     function resizeEarthCanvas() {
@@ -933,8 +976,10 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(loadNextEarthBatch, 100);
     }
 
-    const servicesSectionForEarth = document.getElementById('services');
-    if ('IntersectionObserver' in window && servicesSectionForEarth) {
+    const servicesSectionForEarth = document.getElementById('services') || earthStartEl;
+    if (earthStartEl.getBoundingClientRect().top < (window.innerHeight || 900) + 600) {
+      startEarthLoading();
+    } else if ('IntersectionObserver' in window && servicesSectionForEarth) {
       const earthObserver = new IntersectionObserver((entries) => {
         if (entries.some(e => e.isIntersecting)) {
           startEarthLoading();
@@ -943,7 +988,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { rootMargin: '600px 0px' });
       earthObserver.observe(servicesSectionForEarth);
     } else {
-      setTimeout(startEarthLoading, 3000);
+      setTimeout(startEarthLoading, 1500);
     }
 
     function updateEarthProgress(progressVal) {
@@ -984,24 +1029,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateEarthVisibility() {
-      if (!earthStage || !industriesSectionEl || !portfolioSectionEl) return;
-      const rectInd = industriesSectionEl.getBoundingClientRect();
-      const rectPort = portfolioSectionEl.getBoundingClientRect();
+      if (!earthStage || !earthStartEl || !earthEndEl) return;
+      const rectInd = earthStartEl.getBoundingClientRect();
+      const rectGuardian = earthEndEl.getBoundingClientRect();
       const vh = window.innerHeight || 800;
 
-      // Check if user is anywhere in or entering Sections 6 to 8
-      if (rectInd.top > vh || rectPort.bottom < 0) {
+      if (rectInd.top > vh || rectGuardian.bottom < 0) {
         earthStage.style.opacity = '0';
         earthStage.style.visibility = 'hidden';
       } else {
         let opacity = 1;
-        // Fade in as Industries top enters from vh down to 0
         if (rectInd.top > 0) {
           opacity = Math.max(0, Math.min(1, (vh - rectInd.top) / (vh * 0.75)));
         }
-        // Fade out as Portfolio bottom exits from vh down to 0
-        if (rectPort.bottom < vh) {
-          const outFade = Math.max(0, Math.min(1, rectPort.bottom / (vh * 0.75)));
+        if (rectGuardian.bottom < vh) {
+          const outFade = Math.max(0, Math.min(1, rectGuardian.bottom / (vh * 0.75)));
           opacity = Math.min(opacity, outFade);
         }
         earthStage.style.opacity = opacity.toFixed(2);
@@ -1013,11 +1055,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
 
-      // Scrub progress smoothly across Sections 6 to 8
       ScrollTrigger.create({
-        trigger: industriesSectionEl,
+        trigger: earthStartEl,
         start: 'top top',
-        endTrigger: portfolioSectionEl,
+        endTrigger: earthEndEl,
         end: 'bottom bottom',
         scrub: 0.25,
         onUpdate: (self) => {
@@ -1025,11 +1066,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Visibility & Entrance/Exit trigger
       ScrollTrigger.create({
-        trigger: industriesSectionEl,
+        trigger: earthStartEl,
         start: 'top bottom',
-        endTrigger: portfolioSectionEl,
+        endTrigger: earthEndEl,
         end: 'bottom top',
         scrub: true,
         onUpdate: () => {
@@ -1042,9 +1082,9 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       updateEarthVisibility();
       if (typeof ScrollTrigger === 'undefined' || ScrollTrigger.getAll().length === 0) {
-        const indTop = industriesSectionEl.offsetTop;
-        const portBottom = portfolioSectionEl.offsetTop + portfolioSectionEl.offsetHeight;
-        const totalDist = portBottom - indTop - window.innerHeight;
+        const indTop = earthStartEl.offsetTop;
+        const guardianBottom = earthEndEl.offsetTop + earthEndEl.offsetHeight;
+        const totalDist = guardianBottom - indTop - window.innerHeight;
         const currentPos = window.scrollY - indTop;
         const p = Math.max(0, Math.min(1, currentPos / Math.max(1, totalDist)));
         updateEarthProgress(p);
@@ -1088,8 +1128,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const estimatorSectionEl = document.getElementById('estimator') || document.querySelector('.section-estimator');
   const contactSectionEl = document.getElementById('contact') || document.querySelector('.section-contact-full');
   const footerSectionEl = document.getElementById('footer') || document.querySelector('.footer');
+  const handaniStartEl = estimatorSectionEl || contactSectionEl;
+  const handaniEndEl = contactSectionEl || estimatorSectionEl;
 
-  if (handaniCanvas && estimatorSectionEl && contactSectionEl) {
+  if (handaniCanvas && handaniStartEl) {
     const hCtx = handaniCanvas.getContext('2d');
     const TOTAL_HANDANI_FRAMES = 225;
     const handaniFrames = new Array(TOTAL_HANDANI_FRAMES + 1);
@@ -1102,7 +1144,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getHandaniFrameSrc(index) {
       const num = String(index).padStart(3, '0');
-      return `assets/handani/ezgif-frame-${num}.jpg`;
+      return `/assets/handani/ezgif-frame-${num}.jpg`;
     }
 
     function resizeHandaniCanvas() {
@@ -1169,7 +1211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       img.src = getHandaniFrameSrc(idx);
     }
 
-    // Lazy load Handani frames when scrolling towards portfolio/estimator section
+    // Lazy load Handani frames as the estimator approaches
     let handaniLoadingStarted = false;
     function startHandaniLoading() {
       if (handaniLoadingStarted) return;
@@ -1206,17 +1248,18 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(loadNextHandaniBatch, 100);
     }
 
-    const portfolioSectionForHandani = document.getElementById('portfolio');
-    if ('IntersectionObserver' in window && portfolioSectionForHandani) {
+    if (handaniStartEl.getBoundingClientRect().top < (window.innerHeight || 900) + 600) {
+      startHandaniLoading();
+    } else if ('IntersectionObserver' in window) {
       const handaniObserver = new IntersectionObserver((entries) => {
         if (entries.some(e => e.isIntersecting)) {
           startHandaniLoading();
           handaniObserver.disconnect();
         }
       }, { rootMargin: '600px 0px' });
-      handaniObserver.observe(portfolioSectionForHandani);
+      handaniObserver.observe(handaniStartEl);
     } else {
-      setTimeout(startHandaniLoading, 4000);
+      setTimeout(startHandaniLoading, 1800);
     }
 
     function updateHandaniProgress(progressVal) {
@@ -1257,27 +1300,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateHandaniVisibility() {
-      if (!handaniStage || !estimatorSectionEl || !contactSectionEl) return;
-      const rectEst = estimatorSectionEl.getBoundingClientRect();
-      const rectContact = contactSectionEl.getBoundingClientRect();
+      if (!handaniStage || !handaniStartEl || !handaniEndEl) return;
+      const rectEst = handaniStartEl.getBoundingClientRect();
+      const rectContact = handaniEndEl.getBoundingClientRect();
       const vh = window.innerHeight || 800;
 
-      // Check if user is anywhere in or entering Estimator or Contact
       if (rectEst.top > vh || rectContact.bottom <= 0) {
         handaniStage.style.opacity = '0';
         handaniStage.style.visibility = 'hidden';
       } else {
         let opacity = 1;
-        // Fade in as Estimator enters from bottom of viewport
         if (rectEst.top > 0) {
           opacity = Math.max(0, Math.min(1, (vh - rectEst.top) / (vh * 0.75)));
         }
-        // Fade out as Contact exits top of viewport
         if (rectContact.bottom < vh) {
           const outFade = Math.max(0, Math.min(1, rectContact.bottom / (vh * 0.6)));
           opacity = Math.min(opacity, outFade);
         }
-        // Keep footer 100% solid pure black: fade out Handani as footer enters
         if (footerSectionEl) {
           const rectFooter = footerSectionEl.getBoundingClientRect();
           if (rectFooter.top < vh) {
@@ -1294,11 +1333,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
 
-      // Scrub progress smoothly across Estimator and Contact
       ScrollTrigger.create({
-        trigger: estimatorSectionEl,
+        trigger: handaniStartEl,
         start: 'top top',
-        endTrigger: contactSectionEl,
+        endTrigger: handaniEndEl,
         end: 'bottom bottom',
         scrub: 0.25,
         onUpdate: (self) => {
@@ -1306,45 +1344,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Visibility & Entrance/Exit trigger
       ScrollTrigger.create({
-        trigger: estimatorSectionEl,
+        trigger: handaniStartEl,
         start: 'top bottom',
-        endTrigger: contactSectionEl,
+        endTrigger: handaniEndEl,
         end: 'bottom top',
         scrub: true,
         onUpdate: () => {
           updateHandaniVisibility();
         }
       });
-
-      // Global Presence Trans-Continental Arc Scroll-Down Draw Animation
-      const globalArcLine = document.getElementById('canadaAustraliaArc');
-      const globalAmbientTrail = document.querySelector('.arc-ambient-trail');
-      const globalMapConsole = document.querySelector('.global-map-console');
-      if (globalArcLine && globalMapConsole) {
-        gsap.fromTo([globalArcLine, globalAmbientTrail].filter(Boolean),
-          { strokeDashoffset: 1400 },
-          {
-            strokeDashoffset: 0,
-            duration: 2.0,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: globalMapConsole,
-              start: 'top 80%',
-              toggleActions: 'play reverse play reverse'
-            }
-          }
-        );
-      }
     }
 
     // Direct scroll listener for smooth fallback & Lenis updates
     window.addEventListener('scroll', () => {
       updateHandaniVisibility();
       if (typeof ScrollTrigger === 'undefined' || ScrollTrigger.getAll().length === 0) {
-        const startTop = estimatorSectionEl.offsetTop;
-        const totalDist = (contactSectionEl.offsetTop + contactSectionEl.offsetHeight) - startTop - window.innerHeight;
+        const startTop = handaniStartEl.offsetTop;
+        const totalDist = (handaniEndEl.offsetTop + handaniEndEl.offsetHeight) - startTop - window.innerHeight;
         const currentPos = window.scrollY - startTop;
         const p = Math.max(0, Math.min(1, currentPos / Math.max(1, totalDist)));
         updateHandaniProgress(p);
@@ -1370,6 +1387,29 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(handaniRenderLoop);
     }
     requestAnimationFrame(handaniRenderLoop);
+  }
+
+  // Global Presence Trans-Continental Arc Scroll-Down Draw Animation (Decoupled for multi-page /contact)
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    const globalArcLines = document.querySelectorAll('.arc-main-line');
+    const globalAmbientTrails = document.querySelectorAll('.arc-ambient-trail');
+    const globalMapConsole = document.querySelector('.global-map-console');
+    if (globalArcLines.length && globalMapConsole) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo([...globalArcLines, ...globalAmbientTrails],
+        { strokeDashoffset: 1400 },
+        {
+          strokeDashoffset: 0,
+          duration: 2.0,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: globalMapConsole,
+            start: 'top 85%',
+            toggleActions: 'play reverse play reverse'
+          }
+        }
+      );
+    }
   }
 
 
@@ -1401,7 +1441,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(renderCursorRing);
 
     // Contextual cursor labels for interactive elements
-    const hoverElements = document.querySelectorAll('[data-cursor], a, button, .award-card, .capability-card, .portfolio-card');
+    const hoverElements = document.querySelectorAll('[data-cursor], a, button, .award-card, .capability-card');
     hoverElements.forEach((el) => {
       el.addEventListener('mouseenter', () => {
         const labelText = el.getAttribute('data-cursor') || 'VIEW';
@@ -1423,49 +1463,68 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const navbar = document.getElementById('topNavbar');
   let lastScrollTop = 0;
+  const pageRouteKey = (document.body.dataset.page || '').trim();
 
-  window.addEventListener('scroll', () => {
-    const st = window.pageYOffset || document.documentElement.scrollTop;
+  function setActiveNavByKey(activeKey) {
+    if (!activeKey) return;
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      const navTarget = link.getAttribute('data-nav');
+      const navGroup = (link.dataset.navGroup || '').split(',').map(s => s.trim()).filter(Boolean);
+      const isMatch = navTarget === activeKey || navGroup.includes(activeKey);
+      link.classList.toggle('active', isMatch);
+    });
+  }
 
-    // Background blur & shrink
-    if (st > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+  if (pageRouteKey) {
+    setActiveNavByKey(pageRouteKey);
+  }
 
-    // Scroll Down -> Hide, Scroll Up -> Reappear
-    if (st > 250) {
-      if (st > lastScrollTop + 10) {
-        navbar.classList.add('nav-hidden');
-      } else if (st < lastScrollTop - 10) {
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      const st = window.pageYOffset || document.documentElement.scrollTop;
+
+      // Background blur & shrink
+      if (st > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Scroll Down -> Hide, Scroll Up -> Reappear
+      if (st > 250) {
+        if (st > lastScrollTop + 10) {
+          navbar.classList.add('nav-hidden');
+        } else if (st < lastScrollTop - 10) {
+          navbar.classList.remove('nav-hidden');
+        }
+      } else {
         navbar.classList.remove('nav-hidden');
       }
-    } else {
-      navbar.classList.remove('nav-hidden');
-    }
-    lastScrollTop = Math.max(0, st);
+      lastScrollTop = Math.max(0, st);
 
-    // Active indicator tracking across sections using exact viewport coordinates
-    const pageSections = document.querySelectorAll('main > section[id], section[id]:not(.chapter-content-section)');
-    let activeSecId = null;
-    const scrollInspectionY = 140; // line of inspection near top of viewport below floating navbar
-    pageSections.forEach((sec) => {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= scrollInspectionY && rect.bottom > scrollInspectionY) {
-        activeSecId = sec.getAttribute('id');
+      if (pageRouteKey) {
+        setActiveNavByKey(pageRouteKey);
+        return;
       }
-    });
-    // Fallback: if scrolled near very top, activate 'home'
-    if (!activeSecId && st < 200) {
-      activeSecId = 'home';
-    }
-    if (activeSecId) {
-      document.querySelectorAll('.nav-link').forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('data-nav') === activeSecId);
+
+      // Single-page fallback active indicator tracking
+      const pageSections = document.querySelectorAll('main > section[id], section[id]:not(.chapter-content-section)');
+      let activeSecId = null;
+      const scrollInspectionY = 140;
+      pageSections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= scrollInspectionY && rect.bottom > scrollInspectionY) {
+          activeSecId = sec.getAttribute('id');
+        }
       });
-    }
-  }, { passive: true });
+      if (!activeSecId && st < 200) {
+        activeSecId = 'home';
+      }
+      if (activeSecId) {
+        setActiveNavByKey(activeSecId);
+      }
+    }, { passive: true });
+  }
 
   // Mobile Menu Toggle with Body Lock & Smooth Navigation
   const mobileToggle = document.getElementById('mobileNavToggle');
@@ -1606,7 +1665,7 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: "We align every pixel and database schema with commercial objectives, conversion funnels, and revenue metrics.",
         tag: "COMMERCIAL ROI & CONVERSION ARCHITECTURE",
         credit: "The Riyadvi Engineering Standard • Pillar 01",
-        img: "assets/bento_service_landscape.jpg"
+        img: "/assets/bento_service_landscape.jpg"
       },
       {
         num: "02",
@@ -1615,7 +1674,7 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: "Senior architects and full-stack engineers experienced in modern TypeScript, Next.js, Cloud APIs, and 3D WebGL.",
         tag: "SENIOR ARCHITECTS & FULL-STACK ENGINE",
         credit: "The Riyadvi Engineering Standard • Pillar 02",
-        img: "assets/timeline_studio_chennai.jpg"
+        img: "/assets/timeline_studio_chennai.jpg"
       },
       {
         num: "03",
@@ -1624,7 +1683,7 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: "Aesthetic sophistication paired with friction-free UX to wow prospective clients while maximizing conversions.",
         tag: "AESTHETIC SOPHISTICATION & FRICTION-FREE UX",
         credit: "The Riyadvi Engineering Standard • Pillar 03",
-        img: "assets/bento_service_bridge.jpg"
+        img: "/assets/bento_service_bridge.jpg"
       },
       {
         num: "04",
@@ -1633,7 +1692,7 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: "Clear sprints, real-time staging previews, weekly syncs, and comprehensive documentation from kickoff to deployment.",
         tag: "AGILE VELOCITY & SPRINT TRANSPARENCY",
         credit: "The Riyadvi Engineering Standard • Pillar 04",
-        img: "assets/timeline_designrush_award.jpg"
+        img: "/assets/timeline_designrush_award.jpg"
       },
       {
         num: "05",
@@ -1642,7 +1701,7 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: "50+ recurring clients rely on Riyadvi as their ongoing technological co-pilot and growth infrastructure.",
         tag: "RECURRING GROWTH CO-PILOT INFRASTRUCTURE",
         credit: "The Riyadvi Engineering Standard • Pillar 05",
-        img: "assets/bento_service_hand.jpg"
+        img: "/assets/bento_service_hand.jpg"
       },
       {
         num: "06",
@@ -1651,7 +1710,7 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: "Proactive maintenance, 24/7 uptime monitoring, security patching, and ongoing performance tuning.",
         tag: "PROACTIVE 24/7 UPTIME & SECURITY PATCHING",
         credit: "The Riyadvi Engineering Standard • Pillar 06",
-        img: "assets/timeline_guardian3d_system.jpg"
+        img: "/assets/timeline_guardian3d_system.jpg"
       }
     ];
 
@@ -1873,8 +1932,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const guardianFeatureCards = document.querySelectorAll('.guardian-feature-card');
   const tierCards = document.querySelectorAll('.tier-card');
-  const guardianForm = document.getElementById('guardianForm');
-  const guardianThankYou = document.getElementById('guardianThankYou');
   const guardianGrowthVisual = document.querySelector('.guardian-growth-visual');
   const guardianShieldSymbol = guardianGrowthVisual && guardianGrowthVisual.querySelector('.guardian-shield-3d');
   const guardianGrowthCards = guardianGrowthVisual
@@ -1972,32 +2029,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  if (guardianForm) {
-    guardianForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      // Acoustic confirmation feedback
-      if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-        AudioEngine.playBeep(880, 'sine', 0.12, 0.03);
-        setTimeout(() => AudioEngine.playBeep(1100, 'sine', 0.18, 0.04), 100);
-      }
-
-      // Hide the form fields and show the green dashed thank-you box
-      guardianForm.style.display = 'none';
-      if (guardianThankYou) {
-        guardianThankYou.style.display = 'flex';
-      }
-
-      if (typeof window.riyadviSendLeadEmail === 'function') {
-        const gData = Object.fromEntries(new FormData(guardianForm));
-        window.riyadviSendLeadEmail(Object.assign({
-          source: 'Riyadvi Guardian Consultation',
-          _subject: `New Guardian Consultation Request${gData.name ? ': ' + gData.name : ''}`
-        }, gData)).catch(() => {});
-      }
-    });
-  }
-
   // =========================================================================
   // 10. Industry Ecosystem Interactive Selector & HUD Controller
   // =========================================================================
@@ -2005,7 +2036,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "01",
       name: "Real Estate",
-      cta: "REAL ESTATE",
       x: 38,
       y: 14,
       title: "Real Estate Digital Infrastructure",
@@ -2016,7 +2046,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "02",
       name: "Healthcare",
-      cta: "HEALTHCARE",
       x: 25,
       y: 18,
       title: "Healthcare & Telemedicine Systems",
@@ -2027,7 +2056,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "03",
       name: "Education",
-      cta: "EDTECH",
       x: 16,
       y: 28,
       title: "EdTech & Learning Infrastructure",
@@ -2038,7 +2066,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "04",
       name: "Retail",
-      cta: "RETAIL",
       x: 55,
       y: 12,
       title: "Omnichannel Retail & POS Networks",
@@ -2049,7 +2076,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "05",
       name: "E-Commerce",
-      cta: "E-COMMERCE",
       x: 72,
       y: 15,
       title: "High-Volume Direct-to-Consumer (D2C)",
@@ -2060,7 +2086,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "06",
       name: "Sports & Fitness",
-      cta: "FITNESS",
       x: 32,
       y: 26,
       title: "Member Portals & Fitness Telemetry",
@@ -2071,7 +2096,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "07",
       name: "Professional Services",
-      cta: "ADVISORY",
       x: 22,
       y: 12,
       title: "Professional Services & Legal Tech",
@@ -2082,7 +2106,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       num: "08",
       name: "Startups",
-      cta: "STARTUP",
       x: 12,
       y: 20,
       title: "Rapid MVP Launchpad Architecture",
@@ -2206,7 +2229,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       setTimeout(() => {
-        if (hudSectorTag) hudSectorTag.textContent = `SECTOR ${data.num} // ${data.name.toUpperCase()}`;
+        if (hudSectorTag) hudSectorTag.textContent = `SECTOR ${data.num} ${data.name.toUpperCase()}`;
         if (hudCounterTag) hudCounterTag.textContent = `${data.num} / ${String(industriesData.length).padStart(2, '0')}`;
         if (hudCardTitle) hudCardTitle.textContent = data.title;
         if (hudCardDesc) hudCardDesc.textContent = data.desc;
@@ -2220,7 +2243,7 @@ document.addEventListener('DOMContentLoaded', () => {
           `).join('');
         }
 
-        if (hudCtaText) hudCtaText.textContent = `CONSULT ${data.cta} EXPERTS`;
+        if (hudCtaText) hudCtaText.textContent = 'CONSULT OUR EXPERTS';
         if (hudGeoCoords) hudGeoCoords.textContent = data.geo;
 
         if (!prefersReducedMotion) {
@@ -2769,804 +2792,7 @@ void main(void) {
 
 
 
-  // =========================================================================
-  // 11. Interactive 6-Step Project Estimator Logic (Three-Zone Console)
-  // =========================================================================
-
-  // Master Data Array for All Steps, Options, Timelines, and Weights
-  const estimatorStepsData = [
-    {
-      id: 'capability',
-      stepNum: 1,
-      name: 'Capability',
-      category: 'WHAT DO YOU NEED?',
-      question: 'What primary digital capability are you looking to build?',
-      hint: 'Choose one option to continue.',
-      type: 'single',
-      options: [
-        {
-          id: 'web',
-          title: 'Full-Stack Web Development',
-          desc: 'Websites, portals & web apps',
-          icon: '🌐',
-          weeks: 6,
-          complexity: 40
-        },
-        {
-          id: 'mobile',
-          title: 'iOS & Android Mobile App',
-          desc: 'Native-feel apps for both stores',
-          icon: '📱',
-          weeks: 10,
-          complexity: 55
-        },
-        {
-          id: 'guardian',
-          title: 'Riyadvi Guardian Growth Funnel',
-          desc: 'Ads, capture, CRM & telemetry',
-          icon: '🛡️',
-          weeks: 4,
-          complexity: 35
-        },
-        {
-          id: 'webgl',
-          title: '3D WebGL Digital Experience',
-          desc: 'Immersive tours & configurators',
-          icon: '🧊',
-          weeks: 8,
-          complexity: 60
-        },
-        {
-          id: 'enterprise',
-          title: 'Custom Enterprise Software',
-          desc: 'Internal systems & platforms',
-          icon: '🏢',
-          weeks: 14,
-          complexity: 75
-        }
-      ]
-    },
-    {
-      id: 'scale',
-      stepNum: 2,
-      name: 'Scale',
-      category: 'SCALE & CAPACITY',
-      question: 'What scale or volume does this solution need to handle?',
-      hint: 'Select the target capacity for initial deployment.',
-      type: 'single',
-      options: [
-        {
-          id: 'starter',
-          title: 'Starter Deployment',
-          desc: 'Validated traffic, single region, core audience',
-          icon: '🚀',
-          weeks: 0,
-          complexity: 0
-        },
-        {
-          id: 'growth',
-          title: 'Growth Tier',
-          desc: 'High concurrency, multi-region CDN, automated pipelines',
-          icon: '⚡',
-          weeks: 3,
-          complexity: 10
-        },
-        {
-          id: 'enterprise_scale',
-          title: 'Enterprise Infrastructure',
-          desc: 'Mission-critical SLA, multi-cloud redundancy, global scale',
-          icon: '🌐',
-          weeks: 7,
-          complexity: 25
-        }
-      ]
-    },
-    {
-      id: 'features',
-      stepNum: 3,
-      name: 'Features',
-      category: 'HIGH-IMPACT MODULES',
-      question: 'Which advanced capabilities need to be integrated?',
-      hint: 'Select all that apply. (Optional — skip if not needed)',
-      type: 'multi',
-      options: [
-        {
-          id: 'payments',
-          title: 'Payments & Subscriptions',
-          desc: 'Stripe, recurrent billing & automated invoicing',
-          icon: '💳',
-          weeks: 1,
-          complexity: 4
-        },
-        {
-          id: 'crm',
-          title: 'CRM & Automation',
-          desc: 'HubSpot/Salesforce sync & automated customer journeys',
-          icon: '🔄',
-          weeks: 1,
-          complexity: 4
-        },
-        {
-          id: 'ai',
-          title: 'AI Chatbot / Agents',
-          desc: 'Intelligent LLM assistant & custom knowledge base',
-          icon: '🤖',
-          weeks: 1,
-          complexity: 4
-        },
-        {
-          id: 'analytics',
-          title: 'Analytics & Telemetry',
-          desc: 'Custom funnel telemetry, heatmaps & conversion tracking',
-          icon: '📊',
-          weeks: 1,
-          complexity: 4
-        },
-        {
-          id: 'admin',
-          title: 'Admin Dashboard',
-          desc: 'Granular role-based permissions & audit logging',
-          icon: '🖥️',
-          weeks: 1,
-          complexity: 4
-        },
-        {
-          id: 'i18n',
-          title: 'Multi-language / Global',
-          desc: 'Localized currency, i18n routing & geo-adaptation',
-          icon: '🌍',
-          weeks: 1,
-          complexity: 4
-        }
-      ]
-    },
-    {
-      id: 'timeline',
-      stepNum: 4,
-      name: 'Timeline',
-      category: 'TARGET TIMELINE',
-      question: 'What is your ideal go-to-market milestone?',
-      hint: 'Helps us benchmark scope against engineering velocity.',
-      type: 'single',
-      options: [
-        {
-          id: 'asap',
-          title: 'As soon as possible',
-          desc: 'Urgent sprint launch in under 6 weeks',
-          icon: '⏱️',
-          maxWeeks: 6
-        },
-        {
-          id: 'standard',
-          title: 'Standard pace',
-          desc: 'Balanced rollout between 6 to 12 weeks',
-          icon: '📅',
-          maxWeeks: 12
-        },
-        {
-          id: 'flexible',
-          title: 'Flexible schedule',
-          desc: 'Strategic horizon with phased iterations 12+ weeks',
-          icon: '🎯',
-          maxWeeks: 99
-        }
-      ]
-    },
-    {
-      id: 'approach',
-      stepNum: 5,
-      name: 'Approach',
-      category: 'EXECUTION APPROACH',
-      question: 'How would you like our engineering team to execute?',
-      hint: 'Determines sprint pacing, staging gates, and iteration velocity.',
-      type: 'single',
-      options: [
-        {
-          id: 'mvp',
-          title: 'Lean MVP first',
-          desc: 'Rapid core release with phased post-launch sprints',
-          icon: '🏃',
-          multiplier: 0.7
-        },
-        {
-          id: 'balanced',
-          title: 'Balanced build',
-          desc: 'Full-feature release with rigorous QA & documentation',
-          icon: '⚖️',
-          multiplier: 1.0
-        },
-        {
-          id: 'premium',
-          title: 'Premium full-scale',
-          desc: 'Zero-compromise polish, pentesting & white-glove onboarding',
-          icon: '👑',
-          multiplier: 1.15
-        }
-      ]
-    },
-    {
-      id: 'contact',
-      stepNum: 6,
-      name: 'Contact',
-      category: 'DELIVERY COORDINATES',
-      question: 'Where should we dispatch your custom consultation blueprint?',
-      hint: 'Our engineering director will review your scope within 2 business hours.',
-      type: 'form'
-    }
-  ];
-
-  // Estimator Application State
-  let currentEstStep = 0;
-  const estSelections = {
-    capability: null,
-    scale: null,
-    features: [],
-    timeline: null,
-    approach: null,
-    contact: null
-  };
-  let currentComplexityVal = 0;
-  let gaugeAnimId = null;
-
-  // DOM Elements
-  const estStepperList = document.getElementById('estimatorStepperList');
-  const stepperTrackProgress = document.getElementById('stepperTrackProgress');
-  const qStepCounter = document.getElementById('estimatorStepCounter');
-  const qStepCategory = document.getElementById('estimatorStepCategory');
-  const qProgressBarFill = document.getElementById('qProgressBarFill');
-  const qSlideContainer = document.getElementById('qSlideContainer');
-  const estBackBtn = document.getElementById('estimatorPrevBtn');
-  const estNextBtn = document.getElementById('estimatorNextBtn');
-  const bpGaugeFillRing = document.getElementById('bpGaugeFillRing');
-  const bpComplexityNum = document.getElementById('bpComplexityNum');
-  const bpWeeksVal = document.getElementById('bpWeeksVal');
-  const bpStatusPill = document.getElementById('bpStatusPill');
-
-  const bpValCapability = document.getElementById('bpValCapability');
-  const bpValScale = document.getElementById('bpValScale');
-  const bpValFeatures = document.getElementById('bpValFeatures');
-  const bpValTimeline = document.getElementById('bpValTimeline');
-  const bpValApproach = document.getElementById('bpValApproach');
-
-  const bpRowCapability = document.getElementById('bpRowCapability');
-  const bpRowScale = document.getElementById('bpRowScale');
-  const bpRowFeatures = document.getElementById('bpRowFeatures');
-  const bpRowTimeline = document.getElementById('bpRowTimeline');
-  const bpRowApproach = document.getElementById('bpRowApproach');
-
-  // Gauge Circumference: 2 * Math.PI * 48 ~ 301.59
-  const GAUGE_CIRCUMFERENCE = 301.59;
-
-  // 1. Calculate Scope Metrics
-  function calculateScopeMetrics() {
-    const cap = estSelections.capability;
-    const scale = estSelections.scale;
-    const feats = estSelections.features || [];
-    const tl = estSelections.timeline;
-    const app = estSelections.approach;
-
-    // Complexity: min(100, capability + scale + 4 * featuresCount)
-    let complexity = 0;
-    if (cap) {
-      complexity = cap.complexity + (scale ? scale.complexity : 0) + (feats.length * 4);
-      complexity = Math.min(100, complexity);
-    }
-
-    // Weeks calculation
-    let weeksMin = 0;
-    let weeksMax = 0;
-    let weeksStr = '-';
-    if (cap) {
-      const baseWeeks = cap.weeks + (scale ? scale.weeks : 0) + feats.length;
-      const mult = app ? app.multiplier : 1.0;
-      weeksMin = Math.round(baseWeeks * mult);
-      weeksMax = weeksMin + Math.max(2, Math.ceil(weeksMin * 0.3));
-      weeksStr = `${weeksMin}-${weeksMax} weeks`;
-    }
-
-    // Timeline fit status
-    let statusText = 'Select a capability';
-    let statusClass = 'status-neutral';
-
-    if (!cap) {
-      statusText = 'Select a capability';
-      statusClass = 'status-neutral';
-    } else if (!tl) {
-      statusText = 'Pick a launch timeline';
-      statusClass = 'status-neutral';
-    } else {
-      if (weeksMin <= tl.maxWeeks) {
-        statusText = 'On track';
-        statusClass = 'status-green';
-      } else if (weeksMin <= tl.maxWeeks + 4) {
-        statusText = 'Tight: phase the launch';
-        statusClass = 'status-gold';
-      } else {
-        statusText = 'Needs phased delivery';
-        statusClass = 'status-orange';
-      }
-    }
-
-    return {
-      complexity,
-      weeksMin,
-      weeksMax,
-      weeksStr,
-      statusText,
-      statusClass
-    };
-  }
-
-  // 2. Animate Complexity Gauge & Number
-  function updateComplexityGauge(targetVal) {
-    if (!bpGaugeFillRing || !bpComplexityNum) return;
-
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targetOffset = GAUGE_CIRCUMFERENCE * (1 - targetVal / 100);
-
-    bpGaugeFillRing.style.strokeDashoffset = targetOffset;
-
-    if (prefersReducedMotion) {
-      bpComplexityNum.textContent = targetVal;
-      currentComplexityVal = targetVal;
-      return;
-    }
-
-    const startVal = currentComplexityVal;
-    const startTime = performance.now();
-    const duration = 900; // 0.9s
-
-    if (gaugeAnimId) cancelAnimationFrame(gaugeAnimId);
-
-    function step(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      const ease = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(startVal + (targetVal - startVal) * ease);
-
-      bpComplexityNum.textContent = current;
-
-      if (progress < 1) {
-        gaugeAnimId = requestAnimationFrame(step);
-      } else {
-        bpComplexityNum.textContent = targetVal;
-        currentComplexityVal = targetVal;
-      }
-    }
-
-    gaugeAnimId = requestAnimationFrame(step);
-  }
-
-  // 3. Update Live Blueprint Panel
-  function updateLiveBlueprint(flashFieldId = null) {
-    const metrics = calculateScopeMetrics();
-
-    // Update gauge
-    updateComplexityGauge(metrics.complexity);
-
-    // Update estimated window
-    if (bpWeeksVal) {
-      bpWeeksVal.textContent = metrics.weeksStr;
-    }
-
-    // Update status pill
-    if (bpStatusPill) {
-      bpStatusPill.textContent = metrics.statusText;
-      bpStatusPill.className = `status-pill ${metrics.statusClass}`;
-    }
-
-    // Update Spec Rows
-    const cap = estSelections.capability;
-    const scale = estSelections.scale;
-    const feats = estSelections.features;
-    const tl = estSelections.timeline;
-    const app = estSelections.approach;
-
-    if (bpValCapability) {
-      bpValCapability.textContent = cap ? cap.title : 'Pending';
-      bpValCapability.className = `spec-val ${cap ? '' : 'pending'}`;
-    }
-
-    if (bpValScale) {
-      bpValScale.textContent = scale ? scale.title : 'Pending';
-      bpValScale.className = `spec-val ${scale ? '' : 'pending'}`;
-    }
-
-    if (bpValFeatures) {
-      if (feats && feats.length > 0) {
-        const shortNames = feats.map(f => f.title.split(' ')[0]).join(', ');
-        bpValFeatures.textContent = `${feats.length}: ${shortNames}`;
-        bpValFeatures.className = 'spec-val';
-      } else if (currentEstStep > 2) {
-        bpValFeatures.textContent = 'None selected (0)';
-        bpValFeatures.className = 'spec-val';
-      } else {
-        bpValFeatures.textContent = 'Pending';
-        bpValFeatures.className = 'spec-val pending';
-      }
-    }
-
-    if (bpValTimeline) {
-      bpValTimeline.textContent = tl ? tl.title : 'Pending';
-      bpValTimeline.className = `spec-val ${tl ? '' : 'pending'}`;
-    }
-
-    if (bpValApproach) {
-      bpValApproach.textContent = app ? app.title : 'Pending';
-      bpValApproach.className = `spec-val ${app ? '' : 'pending'}`;
-    }
-
-    // Brief gold flash highlight on updated row
-    if (flashFieldId) {
-      const rowEl = document.getElementById(flashFieldId);
-      if (rowEl) {
-        rowEl.classList.remove('row-flash');
-        void rowEl.offsetWidth; // Trigger reflow
-        rowEl.classList.add('row-flash');
-      }
-    }
-  }
-
-  // 4. Update Stepper Nav (Zone 1)
-  function renderStepperNav() {
-    if (!estStepperList) return;
-
-    estStepperList.innerHTML = estimatorStepsData.map((step, idx) => {
-      let statusClass = 'pending';
-      let iconContent = `${idx + 1}`;
-
-      if (idx < currentEstStep) {
-        statusClass = 'completed';
-        iconContent = `&#10003;`;
-      } else if (idx === currentEstStep) {
-        statusClass = 'active';
-      }
-
-      return `
-        <li>
-          <button type="button" class="stepper-item-btn ${statusClass}" data-step-index="${idx}" ${idx < currentEstStep ? '' : 'disabled'}>
-            <span class="step-circle" aria-hidden="true">${iconContent}</span>
-            <span class="step-name">${step.name}</span>
-          </button>
-        </li>
-      `;
-    }).join('');
-
-    // Attach click listeners to completed steps to jump back
-    estStepperList.querySelectorAll('.stepper-item-btn.completed').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetStep = parseInt(btn.getAttribute('data-step-index'), 10);
-        if (!isNaN(targetStep) && targetStep < currentEstStep) {
-          currentEstStep = targetStep;
-          renderEstimatorStep(currentEstStep);
-          if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-            AudioEngine.playBeep(780, 'sine', 0.04, 0.015);
-          }
-        }
-      });
-    });
-
-    // Update connector track height
-    if (stepperTrackProgress) {
-      const progressPercent = (currentEstStep / (estimatorStepsData.length - 1)) * 100;
-      stepperTrackProgress.style.height = `${progressPercent}%`;
-    }
-  }
-
-  // 5. Render Question Step (Zone 2)
-  function renderEstimatorStep(stepIdx) {
-    if (stepIdx < 0 || stepIdx >= estimatorStepsData.length) return;
-
-    const stepData = estimatorStepsData[stepIdx];
-
-    // Header counters & progress bar
-    if (qStepCounter) qStepCounter.textContent = `STEP ${stepIdx + 1} OF ${estimatorStepsData.length}`;
-    if (qStepCategory) qStepCategory.textContent = stepData.category;
-    if (qProgressBarFill) {
-      const pct = ((stepIdx + 1) / estimatorStepsData.length) * 100;
-      qProgressBarFill.style.width = `${pct}%`;
-    }
-
-    // Update Stepper Nav
-    renderStepperNav();
-
-    // Slide transition on container
-    if (qSlideContainer) {
-      qSlideContainer.classList.remove('slide-in-right');
-      void qSlideContainer.offsetWidth;
-      qSlideContainer.classList.add('slide-in-right');
-
-      if (stepData.type === 'form') {
-        // Step 6: Contact Delivery Coordinates Form
-        qSlideContainer.innerHTML = `
-          <h3 class="estimator-step-question">${stepData.question}</h3>
-          <p class="q-hint-text">${stepData.hint}</p>
-          <form class="est-contact-form" id="estContactForm" novalidate>
-            <div class="est-field-group">
-              <label class="est-field-label" for="estNameInput">YOUR NAME *</label>
-              <input type="text" id="estNameInput" class="est-input" required placeholder="e.g. Alexander Vance" value="${estSelections.contact ? estSelections.contact.name : ''}">
-            </div>
-            <div class="est-field-group">
-              <label class="est-field-label" for="estPhoneInput">MOBILE / WHATSAPP NUMBER *</label>
-              <input type="tel" id="estPhoneInput" class="est-input" required placeholder="+91 / International with country code" value="${estSelections.contact ? estSelections.contact.phone : ''}">
-            </div>
-            <div class="est-field-group">
-              <label class="est-field-label" for="estEmailInput">WORK EMAIL ADDRESS *</label>
-              <input type="email" id="estEmailInput" class="est-input" required placeholder="alex@company.com" value="${estSelections.contact ? estSelections.contact.email : ''}">
-            </div>
-          </form>
-        `;
-      } else {
-        // Steps 1 to 5: Options Cards Grid
-        const optionsHtml = stepData.options.map((opt) => {
-          let isSelected = false;
-          if (stepData.type === 'multi') {
-            isSelected = estSelections.features.some(f => f.id === opt.id);
-          } else {
-            isSelected = estSelections[stepData.id] && estSelections[stepData.id].id === opt.id;
-          }
-
-          return `
-            <button type="button" 
-                    class="est-option-card ${isSelected ? 'selected' : ''}" 
-                    role="${stepData.type === 'multi' ? 'checkbox' : 'radio'}" 
-                    aria-checked="${isSelected}" 
-                    data-opt-id="${opt.id}">
-              <div class="opt-icon-tile" aria-hidden="true">${opt.icon}</div>
-              <div class="opt-text-wrap">
-                <span class="opt-title">${opt.title}</span>
-                <span class="opt-desc">${opt.desc}</span>
-              </div>
-              <div class="opt-check-circle" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </button>
-          `;
-        }).join('');
-
-        qSlideContainer.innerHTML = `
-          <h3 class="estimator-step-question">${stepData.question}</h3>
-          <p class="q-hint-text">${stepData.hint}</p>
-          <div class="estimator-options-grid" role="${stepData.type === 'multi' ? 'group' : 'radiogroup'}" aria-label="${stepData.question}">
-            ${optionsHtml}
-          </div>
-        `;
-
-        // Card Click Listeners
-        qSlideContainer.querySelectorAll('.est-option-card').forEach((card) => {
-          card.addEventListener('click', () => {
-            const optId = card.getAttribute('data-opt-id');
-            const optObj = stepData.options.find(o => o.id === optId);
-            if (!optObj) return;
-
-            if (stepData.type === 'multi') {
-              // Multi-select (Features)
-              const existingIdx = estSelections.features.findIndex(f => f.id === optId);
-              if (existingIdx > -1) {
-                estSelections.features.splice(existingIdx, 1);
-                card.classList.remove('selected');
-                card.setAttribute('aria-checked', 'false');
-              } else {
-                estSelections.features.push(optObj);
-                card.classList.add('selected');
-                card.setAttribute('aria-checked', 'true');
-              }
-              updateLiveBlueprint('bpRowFeatures');
-            } else {
-              // Single choice
-              estSelections[stepData.id] = optObj;
-              qSlideContainer.querySelectorAll('.est-option-card').forEach(c => {
-                c.classList.remove('selected');
-                c.setAttribute('aria-checked', 'false');
-              });
-              card.classList.add('selected');
-              card.setAttribute('aria-checked', 'true');
-
-              // Flash matching row in Live Blueprint
-              const flashMap = {
-                capability: 'bpRowCapability',
-                scale: 'bpRowScale',
-                timeline: 'bpRowTimeline',
-                approach: 'bpRowApproach'
-              };
-              updateLiveBlueprint(flashMap[stepData.id]);
-            }
-
-            // Audio feedback
-            if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-              AudioEngine.playBeep(880, 'sine', 0.045, 0.015);
-            }
-
-            // Update Next button enabled state
-            checkNextButtonState();
-          });
-        });
-      }
-    }
-
-    // Back & Next Buttons State
-    if (estBackBtn) {
-      estBackBtn.style.display = stepIdx > 0 ? 'inline-flex' : 'none';
-    }
-
-    if (estNextBtn) {
-      estNextBtn.textContent = stepIdx === estimatorStepsData.length - 1 ? 'GET MY BLUEPRINT →' : 'NEXT STEP →';
-    }
-
-    checkNextButtonState();
-  }
-
-  // 6. Check whether Next Step Button is enabled
-  function checkNextButtonState() {
-    if (!estNextBtn) return;
-    const step = estimatorStepsData[currentEstStep];
-
-    if (step.type === 'single') {
-      const isSelected = !!estSelections[step.id];
-      estNextBtn.disabled = !isSelected;
-    } else if (step.type === 'multi') {
-      // Features step is optional, next step always enabled
-      estNextBtn.disabled = false;
-    } else if (step.type === 'form') {
-      // Contact step is enabled for user to trigger validation
-      estNextBtn.disabled = false;
-    }
-  }
-
-  // 7. Navigation Listeners (Back & Next)
-  if (estNextBtn) {
-    estNextBtn.addEventListener('click', () => {
-      const step = estimatorStepsData[currentEstStep];
-
-      if (step.type === 'form') {
-        // Step 6: Validate Contact Form
-        const nameInput = document.getElementById('estNameInput');
-        const phoneInput = document.getElementById('estPhoneInput');
-        const emailInput = document.getElementById('estEmailInput');
-
-        const nameVal = nameInput ? nameInput.value.trim() : '';
-        const phoneVal = phoneInput ? phoneInput.value.trim() : '';
-        const emailVal = emailInput ? emailInput.value.trim() : '';
-
-        if (!nameVal || !phoneVal || !emailVal || !emailVal.includes('@')) {
-          if (!nameVal && nameInput) nameInput.focus();
-          else if (!phoneVal && phoneInput) phoneInput.focus();
-          else if (emailInput) emailInput.focus();
-
-          if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-            AudioEngine.playBeep(320, 'sine', 0.12, 0.03);
-          }
-          return;
-        }
-
-        estSelections.contact = {
-          name: nameVal,
-          phone: phoneVal,
-          email: emailVal
-        };
-
-        const metrics = calculateScopeMetrics();
-        if (typeof window.riyadviSendLeadEmail === 'function') {
-          window.riyadviSendLeadEmail({
-            source: 'Interactive Project Estimator',
-            name: nameVal,
-            phone: phoneVal,
-            email: emailVal,
-            capability: estSelections.capability ? estSelections.capability.title : 'Not selected',
-            scale: estSelections.scale ? estSelections.scale.title : 'Not selected',
-            features: (estSelections.features || []).map(f => f.title).join(', ') || 'None',
-            timeline: estSelections.timeline ? estSelections.timeline.title : 'Not selected',
-            approach: estSelections.approach ? estSelections.approach.title : 'Not selected',
-            estimated_complexity: `${metrics.complexity}%`,
-            estimated_window: metrics.weeksStr,
-            _subject: `New Project Estimate Blueprint: ${nameVal} (${estSelections.capability ? estSelections.capability.title : 'Scope'})`
-          }).catch(() => {});
-        }
-
-        // Sound confirmation
-        if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-          AudioEngine.playBeep(780, 'sine', 0.08, 0.02);
-          setTimeout(() => AudioEngine.playBeep(1040, 'sine', 0.15, 0.03), 80);
-        }
-
-        // Render Success State in Zone 2
-        renderEstimatorSuccessState();
-        return;
-      }
-
-      // Steps 1 to 5: Advance to next step
-      if (currentEstStep < estimatorStepsData.length - 1) {
-        currentEstStep++;
-        renderEstimatorStep(currentEstStep);
-        if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-          AudioEngine.playBeep(820, 'sine', 0.04, 0.015);
-        }
-      }
-    });
-  }
-
-  if (estBackBtn) {
-    estBackBtn.addEventListener('click', () => {
-      if (currentEstStep > 0) {
-        currentEstStep--;
-        renderEstimatorStep(currentEstStep);
-        if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-          AudioEngine.playBeep(640, 'sine', 0.04, 0.012);
-        }
-      }
-    });
-  }
-
-  // 8. Render Success State on Submit
-  function renderEstimatorSuccessState() {
-    if (!qSlideContainer) return;
-
-    const firstName = estSelections.contact && estSelections.contact.name
-      ? estSelections.contact.name.split(' ')[0]
-      : 'Partner';
-    const capabilityTitle = estSelections.capability
-      ? estSelections.capability.title
-      : 'Digital Architecture';
-    const email = estSelections.contact ? estSelections.contact.email : 'your email';
-    const metrics = calculateScopeMetrics();
-
-    // Hide bottom action footer during success state
-    const footerBar = document.getElementById('estimatorFooterBar');
-    if (footerBar) footerBar.style.display = 'none';
-
-    if (qStepCounter) qStepCounter.textContent = 'BLUEPRINT DISPATCHED';
-    if (qStepCategory) qStepCategory.textContent = 'SCOPE SPECIFICATION READY';
-    if (qProgressBarFill) qProgressBarFill.style.width = '100%';
-
-    qSlideContainer.innerHTML = `
-      <div class="est-success-state">
-        <div class="est-success-check-badge" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6fd3a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </div>
-        <h3 class="est-success-title">Your blueprint is on its way</h3>
-        <p class="est-success-text">
-          Thank you, <strong>${firstName}</strong>! We've generated your tailored scope analysis for <strong>${capabilityTitle}</strong> (${metrics.weeksStr}). Our engineering directors are reviewing your requirements and will reach out to <strong>${email}</strong> within 2 business hours.
-        </p>
-        <button type="button" class="btn-est-reset" id="estResetBtn">START OVER</button>
-      </div>
-    `;
-
-    const resetBtn = document.getElementById('estResetBtn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        resetEstimatorConsole();
-      });
-    }
-  }
-
-  // 9. Reset Estimator Console
-  function resetEstimatorConsole() {
-    currentEstStep = 0;
-    estSelections.capability = null;
-    estSelections.scale = null;
-    estSelections.features = [];
-    estSelections.timeline = null;
-    estSelections.approach = null;
-    estSelections.contact = null;
-
-    const footerBar = document.getElementById('estimatorFooterBar');
-    if (footerBar) footerBar.style.display = 'flex';
-
-    updateLiveBlueprint();
-    renderEstimatorStep(0);
-
-    if (typeof AudioEngine !== 'undefined' && AudioEngine.playBeep) {
-      AudioEngine.playBeep(720, 'sine', 0.05, 0.02);
-    }
-  }
-
-  // Initialize Estimator Console on DOM ready
-  updateLiveBlueprint();
-  renderEstimatorStep(0);
+  // Project estimator logic is loaded from estimator.js.
 
   // =========================================================================
   // 12. Lead Capture Form with UTM Tracking & WhatsApp Sync
@@ -3700,8 +2926,11 @@ void main(void) {
     setTimeout(triggerStudioFlicker, 600);
   }
 
-  // Also re-trigger whenever user clicks any Awards navigation link
-  document.querySelectorAll('a[href="#awards"]').forEach(link => {
+  // Also re-trigger whenever user clicks any Awards navigation link or starts on /awards
+  if (awardsSection && awardsSection.getBoundingClientRect().top < (window.innerHeight || 900)) {
+    setTimeout(() => triggerStudioFlicker(true), 220);
+  }
+  document.querySelectorAll('a[href="#awards"], a[href="/awards"]').forEach(link => {
     link.addEventListener('click', () => {
       setTimeout(() => triggerStudioFlicker(true), 250);
     });
@@ -3905,13 +3134,6 @@ void main(void) {
       '#guardian .guardian-hero-cta',
       '#guardian .guardian-funnel-header .guardian-funnel-title',
       '#guardian .guardian-funnel-header .guardian-funnel-lead',
-      '#guardian .guardian-consult-card',
-
-      // Portfolio Section
-      '#portfolio .center-header .sub-badge',
-      '#portfolio .center-header .section-title',
-      '#portfolio .center-header .section-subtitle',
-      '#portfolio .portfolio-legend-row',
 
       // Global Presence (integrated inside Estimator)
       '#global-presence .center-header .sub-badge',
@@ -3934,6 +3156,12 @@ void main(void) {
 
     // Registry of card groups: multiple cards that stagger when scrolled into view
     const groupConfigs = [
+      // Home Below-Fold Marketing Solution Spotlight (Fade-Up Stagger via ScrollRevealEngine)
+      {
+        container: '#homeOverview',
+        items: '.home-mkt-visual, .home-mkt-title, .home-mkt-lead, .home-mkt-stat, .home-mkt-feature, .home-mkt-actions',
+        staggerMs: 120
+      },
       // About timeline milestone rows
       {
         container: '#about .timeline-01-items',
@@ -3987,12 +3215,6 @@ void main(void) {
         container: '#guardian .guardian-funnel-grid',
         items: '.guardian-funnel-card',
         staggerMs: 130
-      },
-      // Portfolio Case Study Rows
-      {
-        container: '#portfolioStoryContainer',
-        items: '.story-row-card',
-        staggerMs: 140
       },
       // Global Presence Map Markers
       {
@@ -4080,7 +3302,7 @@ void main(void) {
             // Avoid repeatedly restarting animations unnecessarily
             // Only reset when element has scrolled well away (buffer of 150px below, 350px above)
             const rect = entry.boundingClientRect;
-            if (rect.top > windowH + 150) {
+            if (rect.top > windowH + 10) {
               el.classList.remove('is-revealed', 'is-settled');
               if (el.classList.contains('story-row-card')) {
                 el.classList.remove('row-entered');
@@ -4149,7 +3371,7 @@ void main(void) {
     }
 
     function scanNewElements() {
-      // Re-scan for dynamically rendered items (e.g. portfolio cards)
+      // Re-scan for dynamically rendered items
       groupConfigs.forEach(({ container, items, staggerMs }) => {
         const contEl = document.querySelector(container);
         if (!contEl) return;
@@ -4194,7 +3416,7 @@ void main(void) {
       tag: '01 // CORE',
       name: 'Web Development',
       oneLiner: 'We build high-performance, responsive, and scalable websites that deliver exceptional digital experiences.',
-      image: 'assets/bento_web_dev.gif'
+      image: '/assets/bento_web_dev.gif'
     },
     {
       id: 'custom',
@@ -4204,7 +3426,7 @@ void main(void) {
       tag: '02 // ENTERPRISE',
       name: 'Custom Software Development',
       oneLiner: 'We transform complex business requirements into powerful, tailor-made software solutions.',
-      image: 'assets/bento_custom_software.gif'
+      image: '/assets/bento_custom_software.gif'
     },
     {
       id: 'mobile',
@@ -4214,7 +3436,7 @@ void main(void) {
       tag: '03 // MOBILE',
       name: 'Mobile App Development',
       oneLiner: 'We create feature-rich mobile applications that connect businesses with customers.',
-      image: 'assets/bento_mobile_dev.gif'
+      image: '/assets/bento_mobile_dev.gif'
     },
     {
       id: 'ecommerce',
@@ -4224,7 +3446,7 @@ void main(void) {
       tag: '04 // COMMERCE',
       name: 'E-Commerce Solutions',
       oneLiner: 'We develop powerful e-commerce platforms that turn visitors into customers.',
-      image: 'assets/bento_ecommerce.gif'
+      image: '/assets/bento_ecommerce.gif'
     },
     {
       id: 'gamedev',
@@ -4234,7 +3456,7 @@ void main(void) {
       tag: '05 // GAMING',
       name: 'Game Development',
       oneLiner: 'We bring creative ideas to life through immersive, interactive, and engaging gaming experiences.',
-      image: 'assets/bento_game_dev.gif'
+      image: '/assets/bento_game_dev.gif'
     },
     {
       id: 'arvr',
@@ -4244,7 +3466,7 @@ void main(void) {
       tag: '06 // IMMERSIVE',
       name: 'AR/VR Development',
       oneLiner: 'We create immersive Augmented Reality and Virtual Reality experiences that blend digital content with the physical world.',
-      image: 'assets/bento_ar_vr.gif'
+      image: '/assets/bento_ar_vr.gif'
     },
     {
       id: 'design',
@@ -4254,7 +3476,7 @@ void main(void) {
       tag: '07 // EXPERIENCE',
       name: 'UI/UX Design',
       oneLiner: 'We design meaningful digital experiences that combine visual creativity with effortless functionality.',
-      image: 'assets/bento_ui_ux.gif'
+      image: '/assets/bento_ui_ux.gif'
     },
     {
       id: '3d',
@@ -4264,7 +3486,7 @@ void main(void) {
       tag: '08 // VISUALIZATION',
       name: '3D Modeling',
       oneLiner: 'We transform concepts and ideas into detailed, realistic, and visually compelling 3D models.',
-      image: 'assets/bento_3d_webgl.gif'
+      image: '/assets/bento_3d_webgl.gif'
     },
     {
       id: 'marketing',
@@ -4274,7 +3496,7 @@ void main(void) {
       tag: '09 // GROWTH',
       name: 'Digital Marketing',
       oneLiner: 'We help businesses strengthen their online presence, reach the right audience, and achieve measurable growth.',
-      image: 'assets/bento_marketing.gif'
+      image: '/assets/bento_marketing.gif'
     }
   ];
 

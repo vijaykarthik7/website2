@@ -3,7 +3,7 @@
  * Features:
  * - Bilingual support (English / Tamil)
  * - Page-aware context greetings & quick chips
- * - Step-by-step meeting booking (Name -> Phone -> Service -> Date/Time Slot) -> Gmail delivery
+ * - Step-by-step meeting booking (Name -> Phone -> Service -> Date/Time Slot) -> email delivery
  * - Interactive in-chat Cost Estimator with direct meeting handoff
  * - Web Speech API voice input & proactive session-guarded nudge
  * - Exposes window.riyadviSendLeadEmail for site-wide form integrations
@@ -11,12 +11,12 @@
 (function () {
   'use strict';
 
-  const MEETING_RECIPIENT = 'vijaykarthikeyanu77@gmail.com';
-  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${MEETING_RECIPIENT}`;
+  const OFFICIAL_EMAIL = 'info@riyadvisoftwaretechnologies.com';
+  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`;
   const PHONE_DISPLAY = '+91 8072487427';
   const PHONE_TEL = 'tel:+918072487427';
   const WHATSAPP_BASE = 'https://wa.me/918072487427';
-  const EMAIL = 'info@riyadvisoftwaretechnologies.com';
+  const EMAIL = OFFICIAL_EMAIL;
 
   const STORAGE_KEY = 'riyadvi_chatbot_history_v2';
   const MEETING_STATE_KEY = 'riyadvi_chatbot_meeting_v2';
@@ -207,6 +207,19 @@
     return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
+  const ROUTE_MAP = {
+    '#home': '/',
+    '#about': '/about',
+    '#awards': '/awards',
+    '#services': '/services',
+    '#industries': '/industries',
+    '#guardian': '/guardian',
+    '#estimator': '/estimator',
+    '#careers': '/careers',
+    '#faq': '/faq',
+    '#contact': '/contact'
+  };
+
   function scrollToSection(hash, closeChatOnMobile) {
     const target = document.querySelector(hash);
     if (target) {
@@ -219,7 +232,7 @@
         toggleChat(false);
       }
     } else {
-      window.location.href = `/index.html${hash}`;
+      window.location.href = ROUTE_MAP[hash] || `/${hash}`;
     }
   }
 
@@ -256,7 +269,7 @@
       `Preferred Slot: ${slot || 'Flexible'}`,
       `Page: ${window.location.href}`
     ].join('\n');
-    return `mailto:${MEETING_RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function buildWhatsappMeetingHref(name, phone, service, slot) {
@@ -719,7 +732,7 @@
 
   async function finalizeMeetingDispatch(name, phone, service, slot) {
     const typing = createTypingIndicator();
-    const summaryHtml = buildSummaryHtml(name, phone, service, slot, MEETING_RECIPIENT);
+    const summaryHtml = buildSummaryHtml(name, phone, service, slot, OFFICIAL_EMAIL);
     const mailtoHref = buildMailtoHref(name, phone, service, slot);
     const waHref = buildWhatsappMeetingHref(name, phone, service, slot);
     const gcalHref = buildGoogleCalendarUrl(name, phone, service, slot);
@@ -735,14 +748,14 @@
         _subject: `New Meeting Request: ${name} (${service})`
       });
       typing.remove();
-      pushBotMessage(t().sentSuccess(MEETING_RECIPIENT, summaryHtml), [
+      pushBotMessage(t().sentSuccess(OFFICIAL_EMAIL, summaryHtml), [
         { label: 'Add to Google Calendar ↗', type: 'link', href: gcalHref },
         { label: 'Chat on WhatsApp ↗', type: 'link', href: waHref },
         { label: t().btnBookMeeting, type: 'start-meeting' }
       ]);
     } catch (_) {
       typing.remove();
-      pushBotMessage(t().sentFallback(MEETING_RECIPIENT, summaryHtml), [
+      pushBotMessage(t().sentFallback(OFFICIAL_EMAIL, summaryHtml), [
         { label: 'Send via Email App ↗', type: 'link', href: mailtoHref },
         { label: 'Add to Google Calendar ↗', type: 'link', href: gcalHref },
         { label: 'Send via WhatsApp ↗', type: 'link', href: waHref }

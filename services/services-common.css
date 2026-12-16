@@ -32,9 +32,9 @@
   --svc-border-medium: rgba(240, 199, 94, 0.24);
 
   /* Typography Stacks */
-  --svc-font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --svc-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --svc-font-mono: 'Space Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --svc-font-heading: Arial, Helvetica, sans-serif;
+  --svc-font-body: Arial, Helvetica, sans-serif;
+  --svc-font-mono: Arial, Helvetica, sans-serif;
 
   /* Layout Constants */
   --svc-nav-height: 74px;
@@ -2744,3 +2744,12 @@ img.logo-emblem {
 body.svc-page-body { background-color: #050508; color: #FFFFFF; margin: 0; padding: 0; overflow-x: hidden; font-family: var(--svc-font-body, Plus Jakarta Sans, sans-serif); }
 .svc-terminal-msg { color: #27c93f; font-weight: 600; }
 .svc-terminal-timestamp { color: #727280; font-family: var(--svc-font-mono, Space Mono, monospace); }
+
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-style: normal !important;
+}

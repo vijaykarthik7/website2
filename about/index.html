@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>About Us | Riyadvi Software Technologies</title>
+  <meta name="description" content="Discover the story, milestones, and six-step engineering methodology of Riyadvi Software Technologies — from Chennai to global enterprise delivery.">
+  <meta name="keywords"
+    content="Riyadvi Software Technologies, Riyadvi Guardian, Web Development Chennai, Custom Software India, Digital Growth Partner, Mobile App Development, AR VR 3D Modeling">
+  <link rel="icon" type="image/png" href="/assets/riyadvilogo.png">
+  <link rel="canonical" href="https://riyadvisoftwaretechnologies.com/about">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- DNS Prefetch & Preconnect -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+  <link rel="dns-prefetch" href="//unpkg.com">
+  <link rel="dns-prefetch" href="//prod.spline.design">
+
+  <!-- Priority Image Preload -->
+  <link rel="preload" as="image" href="/assets/riyadvilogo.png" type="image/png">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="About Us | Riyadvi Software Technologies">
+  <meta property="og:description" content="Discover the story, milestones, and six-step engineering methodology of Riyadvi Software Technologies — from Chennai to global enterprise delivery.">
+  <meta property="og:image" content="/assets/riyadvilogo.png">
+  <meta property="og:url" content="https://riyadvisoftwaretechnologies.com/about">
+  <meta property="og:type" content="website">
+
+  <!-- Modern Geometric Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css?v=11.6">
+  
+  <link rel="stylesheet" href="/chatbot.css?v=2.0">
+  <link rel="stylesheet" href="/company-sections.css?v=1.3">
+
+  <!-- JSON-LD Organization Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Riyadvi Software Technologies Pvt. Ltd.",
+    "alternateName": "Riyadvi",
+    "url": "https://riyadvisoftwaretechnologies.com/",
+    "logo": "https://riyadvisoftwaretechnologies.com/assets/riyadvilogo.png",
+    "description": "Digital Technology & Business Growth Partner providing Web Development, Mobile Apps, Digital Marketing, and the Riyadvi Guardian Growth System.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "17, Aarti Arcade, Dr. Radha Krishnan Salai, Mylapore",
+      "addressLocality": "Chennai",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "600004",
+      "addressCountry": "IN"
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+918072487427",
+        "contactType": "customer service",
+        "availableLanguage": ["English", "Tamil"]
+      }
+    ],
+    "award": [
+      "Star of Excellence Award 2024 - National Integrity Cultural Academy",
+      "DesignRush Top Web Development Company 2025",
+      "TechBehemoths Global Awards 2025 (ReactJS, WordPress, SMM)"
+    ]
+  }
+  </script>
+</head>
+<body class="theme-dark multipage-body" data-page="about">
+  <!-- Section 4: Preloader (1-2s Premium Riyadvi Particle & Emblem Sequence) -->
+  <div class="preloader" id="riyadviPreloader">
+    <canvas class="preloader-canvas" id="preloaderCanvas"></canvas>
+    <div class="preloader-content">
+      <div class="preloader-logo-wrap">
+        <img src="/assets/riyadvilogo.png" alt="Riyadvi Software Technologies" class="preloader-logo-img">
+        <div class="preloader-sheen"></div>
+      </div>
+      <div class="preloader-title">Riyadvi Software Technologies</div>
+      <div class="preloader-subtitle">Digital Technology & Business Growth Partner</div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 34: Custom Gold Cursor (Desktop Only) -->
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+  <div class="custom-cursor-ring" id="cursorRing">
+    <span class="custom-cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Ambient Light FX -->
+  <div class="ambient-glow" id="ambientGlow"></div>
+  <div class="subtle-grid-bg"></div>
+
+  <!-- Section 5: Premium Floating Navigation Bar -->
+  <header class="navbar" id="topNavbar">
+    <div class="nav-container">
+      <a href="/" class="logo" id="brandLogo" aria-label="Riyadvi Software Technologies">
+        <img src="/assets/riyadvilogo.png" alt="Riyadvi Logo" class="logo-emblem">
+        <div class="logo-brand-block">
+          <span class="logo-text">RIYADVI</span>
+          <span class="logo-subtext">Software Technologies</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="/" class="nav-link" data-nav="home">Home</a>
+        <a href="/about" class="nav-link active" data-nav="about">About Us</a>
+        <a href="/awards" class="nav-link" data-nav="awards">Awards</a>
+        <div class="nav-dropdown-wrapper" id="navServicesDropdown">
+          <a href="/services" class="nav-link nav-has-dropdown" data-nav="services" id="navServicesLink">
+            Services
+            <svg class="nav-dropdown-caret" width="9" height="5" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+          <div class="nav-dropdown-panel" aria-label="Services Menu">
+            <div class="nav-dropdown-header">
+              <span class="dropdown-header-tag">DISCOVER CAPABILITIES</span>
+              <span class="dropdown-header-count">9 SERVICES</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="/services/design2/web-development" class="nav-dropdown-card">
+                <span class="dropdown-card-num">01</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Web Development</span>
+                  <span class="dropdown-card-desc">Modern web apps, portals & headless platforms</span>
+                </div>
+              </a>
+              <a href="/services/design2/custom-software-development" class="nav-dropdown-card">
+                <span class="dropdown-card-num">02</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Custom Software</span>
+                  <span class="dropdown-card-desc">Tailored enterprise systems, APIs & workflows</span>
+                </div>
+              </a>
+              <a href="/services/design2/mobile-app-development" class="nav-dropdown-card">
+                <span class="dropdown-card-num">03</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Mobile App Development</span>
+                  <span class="dropdown-card-desc">High-performance iOS, Android & cross-platform</span>
+                </div>
+              </a>
+              <a href="/services/design2/ecommerce-solutions" class="nav-dropdown-card">
+                <span class="dropdown-card-num">04</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">E-Commerce Solutions</span>
+                  <span class="dropdown-card-desc">High-conversion storefronts & global payments</span>
+                </div>
+              </a>
+              <a href="/services/design2/game-development" class="nav-dropdown-card">
+                <span class="dropdown-card-num">05</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Game Development</span>
+                  <span class="dropdown-card-desc">Engaging 2D/3D games, mechanics & simulations</span>
+                </div>
+              </a>
+              <a href="/services/design2/ar-vr-development" class="nav-dropdown-card">
+                <span class="dropdown-card-num">06</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">AR/VR Development</span>
+                  <span class="dropdown-card-desc">Immersive spatial computing & interactive reality</span>
+                </div>
+              </a>
+              <a href="/services/design2/ui-ux-design" class="nav-dropdown-card">
+                <span class="dropdown-card-num">07</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">UI/UX Design</span>
+                  <span class="dropdown-card-desc">Human-centered interfaces & design systems</span>
+                </div>
+              </a>
+              <a href="/services/design2/3d-modeling" class="nav-dropdown-card">
+                <span class="dropdown-card-num">08</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">3D Modeling</span>
+                  <span class="dropdown-card-desc">Photorealistic assets, shaders & interactive 3D</span>
+                </div>
+              </a>
+              <a href="/services/design2/digital-marketing" class="nav-dropdown-card">
+                <span class="dropdown-card-num">09</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Digital Marketing</span>
+                  <span class="dropdown-card-desc">Data-driven growth, SEO & performance campaigns</span>
+                </div>
+              </a>
+            </div>
+            <div class="nav-dropdown-footer">
+              <a href="/services" class="dropdown-view-all-link">
+                <span>Explore 3D Services Coverflow</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="/industries" class="nav-link" data-nav="industries">Industries</a>
+        <a href="/guardian" class="nav-link" data-nav="guardian">Riyadvi Guardian</a>
+        <a href="/estimator" class="nav-link" data-nav="estimator">Estimator</a>
+        <a href="/contact" class="nav-link" data-nav="contact">Contact</a>
+        <div class="nav-dropdown-wrapper" id="navCompanyDropdown">
+          <a href="/careers" class="nav-link nav-has-dropdown" data-nav="careers" data-nav-group="careers,faq" id="navCompanyLink">
+            Company
+            <svg class="nav-dropdown-caret" width="9" height="5" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+          <div class="nav-dropdown-panel company-dropdown-panel" aria-label="Company Menu">
+            <div class="nav-dropdown-header">
+              <span class="dropdown-header-tag">GET TO KNOW RIYADVI</span>
+              <span class="dropdown-header-count">2 LINKS</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="/careers" class="nav-dropdown-card">
+                <span class="dropdown-card-num">01</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Careers</span>
+                  <span class="dropdown-card-desc">Explore opportunities with Riyadvi</span>
+                </div>
+              </a>
+              <a href="/faq" class="nav-dropdown-card">
+                <span class="dropdown-card-num">02</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">FAQ</span>
+                  <span class="dropdown-card-desc">Answers to common project questions</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/contact" class="btn-talk" id="navTalkBtn">Let's Talk</a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Animated Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <nav class="mobile-nav-links">
+      <a href="/" class="mobile-nav-link">Home</a>
+      <a href="/about" class="mobile-nav-link">About Us</a>
+      <a href="/awards" class="mobile-nav-link">Awards</a>
+      <a href="/services" class="mobile-nav-link">Services</a>
+      <a href="/industries" class="mobile-nav-link">Industries</a>
+      <a href="/guardian" class="mobile-nav-link">Riyadvi Guardian</a>
+      <a href="/careers" class="mobile-nav-link">Careers</a>
+      <a href="/faq" class="mobile-nav-link">FAQ</a>
+      <a href="/estimator" class="mobile-nav-link">Estimator</a>
+      <a href="/contact" class="mobile-nav-link">Contact</a>
+    </nav>
+  </div>
+
+  <main>
+    <div class="video-hero-stage" id="videoHeroStage">
+      <canvas id="videoHeroCanvas" class="video-hero-canvas"></canvas>
+      <div class="video-hero-ambient" id="videoHeroAmbient"></div>
+    </div>
+
+    <section class="section-about section-timeline-01" id="about">
+      <div class="timeline-01-container">
+
+        <!-- Architectural Header Box (border-x & border-b) -->
+        <div class="timeline-01-header-box">
+          <div class="timeline-01-header-content">
+            <span class="timeline-01-badge">Timeline</span>
+            <div class="timeline-01-titles">
+              <h2 class="timeline-01-title">A Story Of Growth<br>We Build <span class="hero-serif-accent">Digital
+                  Advantage.</span></h2>
+              <p class="timeline-01-desc">Experience our journey over the years, highlighting the milestones that moved us
+                from a Chennai software studio to an international digital solutions partner.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Timeline Track Box (border-x) -->
+        <div class="timeline-01-track-box" id="timeline01Track">
+          <!-- Continuous Straight Vertical Line Axis -->
+          <div class="timeline-01-axis">
+            <div class="timeline-01-axis-line"></div>
+            <div class="timeline-01-axis-fill" id="straightLineFill"></div>
+          </div>
+
+          <div class="timeline-01-items">
+
+            <!-- Milestone 1: 2021 Company Foundation -->
+            <div class="timeline-01-row" data-node="1">
+              <div class="timeline-01-node-pin pin-1"></div>
+              <div class="timeline-01-content-side">
+                <div class="timeline-01-meta-pills">
+                  <span class="timeline-01-year-badge">2021</span>
+                  <span class="timeline-01-tag-badge">FOUNDING</span>
+                </div>
+                <h3 class="timeline-01-item-title">Company Foundation</h3>
+                <p class="timeline-01-item-desc">Launched with an innovative vision and technology solutions aimed at solving
+                  complex business challenges. We began by offering bespoke website development and digital strategy consulting.</p>
+              </div>
+              <div class="timeline-01-image-side">
+                <div class="timeline-01-img-card">
+                  <img src="/assets/timeline_studio_chennai.jpg?v=6.0" alt="Riyadvi Innovation Studio — Chennai"
+                    class="timeline-01-img" loading="lazy">
+                  <div class="timeline-01-img-overlay">
+                    <span class="timeline-01-img-caption">Riyadvi Innovation Studio — Chennai</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Milestone 2: 2022 Market Expansion -->
+            <div class="timeline-01-row row-even" data-node="2">
+              <div class="timeline-01-node-pin pin-2"></div>
+              <div class="timeline-01-content-side">
+                <div class="timeline-01-meta-pills">
+                  <span class="timeline-01-year-badge">2022</span>
+                  <span class="timeline-01-tag-badge">MARKET EXPANSION</span>
+                </div>
+                <h3 class="timeline-01-item-title">Market Expansion</h3>
+                <p class="timeline-01-item-desc">Expanded our offerings to include mobile app development and digital marketing,
+                  providing holistic digital solutions to clients across industries and building strong brand partnerships.</p>
+              </div>
+              <div class="timeline-01-image-side">
+                <div class="timeline-01-img-card">
+                  <img src="/assets/timeline_market_expansion.jpg" alt="Market Expansion — Mobile Apps & Digital Growth"
+                    class="timeline-01-img" loading="lazy">
+                  <div class="timeline-01-img-overlay">
+                    <span class="timeline-01-img-caption">Market Expansion &amp; Growth</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Milestone 3: 2023 International Expansion -->
+            <div class="timeline-01-row" data-node="3">
+              <div class="timeline-01-node-pin pin-3"></div>
+              <div class="timeline-01-content-side">
+                <div class="timeline-01-meta-pills">
+                  <span class="timeline-01-year-badge">2023</span>
+                  <span class="timeline-01-tag-badge">INTERNATIONAL MARKETS</span>
+                </div>
+                <h3 class="timeline-01-item-title">Expansion to International Markets</h3>
+                <p class="timeline-01-item-desc">Expanded our client base to include markets in Australia, establishing a
+                  stronger presence in the APAC region through market analysis, localization, and international partnerships.</p>
+              </div>
+              <div class="timeline-01-image-side">
+                <div class="timeline-01-img-card">
+                  <img src="/assets/timeline_international_markets.jpg" alt="Expansion to International Markets — Global Footprint"
+                    class="timeline-01-img" loading="lazy">
+                  <div class="timeline-01-img-overlay">
+                    <span class="timeline-01-img-caption">International Markets &amp; Global Footprint</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Milestone 4: 2024 Business Solutions Expand to Digital Marketing -->
+            <div class="timeline-01-row row-even" data-node="4">
+              <div class="timeline-01-node-pin pin-4"></div>
+              <div class="timeline-01-content-side">
+                <div class="timeline-01-meta-pills">
+                  <span class="timeline-01-year-badge">2024</span>
+                  <span class="timeline-01-tag-badge">DIGITAL MARKETING</span>
+                </div>
+                <h3 class="timeline-01-item-title">Business Solutions Expand to Digital Marketing</h3>
+                <p class="timeline-01-item-desc">Expanded our business solutions into data-driven digital marketing, SEO, performance campaigns, and automated growth funnels — helping partner brands scale visibility, qualified pipeline, and measurable ROI.</p>
+              </div>
+              <div class="timeline-01-image-side">
+                <div class="timeline-01-img-card">
+                  <img src="/assets/timeline_digital_marketing.jpg" alt="Business Solutions Expand to Digital Marketing — 2024" class="timeline-01-img" loading="lazy">
+                  <div class="timeline-01-img-overlay">
+                    <span class="timeline-01-img-caption">Business Solutions &amp; Digital Marketing &mdash; 2024</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Architectural Footer Spacer with Continuous Axis -->
+        <div class="timeline-01-footer-spacer">
+          <div class="timeline-01-axis-spacer-line"></div>
+        </div>
+
+        <!-- 6-Step Systematic Methodology (Integrated inside architectural frame) -->
+        <div class="timeline-01-process-box" id="timelineProcessBox">
+          <!-- Process Journey Connector Line & Glowing Terminal Hub -->
+          <div class="timeline-01-process-connector">
+            <div class="timeline-01-connector-stem"></div>
+            <div class="timeline-01-node-pin process-terminal-pin" id="processTerminalPin"
+              title="Engineering Methodology Gateway"></div>
+            <div class="timeline-01-connector-lead"></div>
+          </div>
+
+          <div class="timeline-01-process-header">
+            <span class="timeline-01-badge">SYSTEMATIC METHODOLOGY</span>
+            <h3 class="timeline-01-process-title">The 6-Step Riyadvi Engineering Process</h3>
+          </div>
+          <div class="process-steps-grid">
+            <div class="process-step-card">
+              <div class="step-num">STEP 01</div>
+              <div class="step-name">DISCOVER</div>
+            </div>
+            <div class="process-step-card">
+              <div class="step-num">STEP 02</div>
+              <div class="step-name">STRATEGIZE</div>
+            </div>
+            <div class="process-step-card">
+              <div class="step-num">STEP 03</div>
+              <div class="step-name">DESIGN</div>
+            </div>
+            <div class="process-step-card">
+              <div class="step-num">STEP 04</div>
+              <div class="step-name">BUILD</div>
+            </div>
+            <div class="process-step-card">
+              <div class="step-num">STEP 05</div>
+              <div class="step-name">LAUNCH</div>
+            </div>
+            <div class="process-step-card">
+              <div class="step-num">STEP 06</div>
+              <div class="step-name">GROW</div>
+            </div>
+          </div>
+          <!-- Process Journey Completion Terminal -->
+          <div class="timeline-01-process-footer">
+            <div class="timeline-01-connector-lead"></div>
+            <div class="timeline-01-node-pin process-terminal-pin active" title="Continuous Growth Engine"></div>
+            <span class="process-complete-badge">CONTINUOUS SYSTEM EVOLUTION</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+      <div class="footer-minimal-wrap">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <img src="/assets/riyadvilogo.png" alt="Riyadvi Logo" class="logo-emblem">
+            <span class="logo-text">RIYADVI</span>
+          </a>
+          <p class="footer-tagline">
+            Digital Technology &amp; Business Growth Partner
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Quick Links">
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/industries">Industries</a>
+          <a href="/guardian">Guardian</a>
+          <a href="/careers">Careers</a>
+          <a href="/faq">FAQ</a>
+          <a href="/estimator">Estimator</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Riyadvi Software Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/about">Privacy Policy</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/about">Terms</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="https://techbehemoths.com/awards-2025/certificates/6a58f7e3-4772-4971-823c-5b6350c91308"
+            target="_blank" rel="noopener noreferrer">Award Certificate</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="https://techbehemoths.com/company/riyadvi-software-technologies-private-limited" target="_blank"
+            rel="noopener" data-techbehemoths-verification>TechBehemoths Verified</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="https://www.designrush.com" target="_blank" rel="noopener">DesignRush Partner</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger Animation Engine -->
+  <script src="/assets/gsap.min.js"></script>
+  <script src="/assets/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Inertial Scroll -->
+  <script src="/assets/lenis.min.js"></script>
+  <script src="/script.js?v=10.5"></script>
+  
+  <script src="/chatbot.js?v=2.2"></script>
+</body>
+
+</html>
