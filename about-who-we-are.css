@@ -1,0 +1,442 @@
+/* ==========================================================================
+   ABOUT US — WHO WE ARE HERO INTRODUCTION (#whoWeAre)
+   Asymmetric editorial composition with 3 interconnected 3D metallic rings
+   ========================================================================== */
+
+#whoWeAre.wwa-section {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 68% 58% at 74% 38%, rgba(212, 175, 55, 0.05) 0%, rgba(5, 5, 8, 0.56) 55%, rgba(5, 5, 8, 0.78) 100%),
+    linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.58) 54%, rgba(5, 5, 8, 0.78) 100%);
+  padding-bottom: clamp(56px, 7vw, 92px);
+  color: #d4cfc4;
+  overflow: hidden;
+}
+
+#whoWeAre .wwa-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+/* ==========================================================================
+   BAND 1: ASYMMETRIC EDITORIAL INTRO + 3D RINGS STAGE
+   ========================================================================== */
+#whoWeAre .wwa-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  margin-bottom: clamp(56px, 7vw, 88px);
+}
+
+#whoWeAre .wwa-intro-col {
+  position: relative;
+  z-index: 2;
+}
+
+#whoWeAre .wwa-eyebrow {
+  margin-bottom: 18px;
+}
+
+#whoWeAre .wwa-heading {
+  margin: 0 0 24px;
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.85vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
+}
+
+#whoWeAre .wwa-heading-line {
+  display: block;
+}
+
+#whoWeAre .wwa-heading .hero-serif-accent {
+  -webkit-text-fill-color: transparent;
+}
+
+#whoWeAre .wwa-copy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 58ch;
+}
+
+#whoWeAre .wwa-lead {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-size: clamp(15.5px, 1.24vw, 17.5px);
+  font-weight: 500;
+  line-height: 1.66;
+  color: #f0ece2;
+}
+
+#whoWeAre .wwa-sublead {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-size: clamp(14px, 1.1vw, 15.25px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: #b5b0a5;
+}
+
+/* ==========================================================================
+   3D INTERCONNECTED METALLIC RINGS VISUAL
+   ========================================================================== */
+#whoWeAre .wwa-rings-stage {
+  position: relative;
+  height: clamp(320px, 34vw, 430px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  user-select: none;
+}
+
+#whoWeAre .wwa-rings-cluster {
+  position: relative;
+  width: clamp(260px, 26vw, 340px);
+  height: clamp(260px, 26vw, 340px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#whoWeAre .wwa-ring-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#whoWeAre .wwa-ring-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+#whoWeAre .wwa-ring-wrap--tech .wwa-ring-svg {
+  width: 96%;
+  height: 96%;
+}
+
+#whoWeAre .wwa-ring-wrap--creative .wwa-ring-svg {
+  width: 82%;
+  height: 82%;
+}
+
+#whoWeAre .wwa-ring-wrap--growth .wwa-ring-svg {
+  width: 68%;
+  height: 68%;
+}
+
+/* Traveling subtle golden light pulse along each connected ring */
+#whoWeAre .wwa-ring-spark {
+  stroke-dasharray: 54 440;
+  stroke-linecap: round;
+  animation: wwaLightOrbit 8.5s linear infinite;
+  opacity: 0.45;
+  transition: opacity 0.6s ease;
+}
+
+#whoWeAre .wwa-ring-wrap--creative .wwa-ring-spark {
+  animation-duration: 10.5s;
+  animation-direction: reverse;
+}
+
+#whoWeAre .wwa-ring-wrap--growth .wwa-ring-spark {
+  animation-duration: 7.4s;
+}
+
+#whoWeAre.is-rings-united .wwa-ring-spark {
+  opacity: 0.92;
+}
+
+@keyframes wwaLightOrbit {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -494;
+  }
+}
+
+/* Subtle metallic core emblem uniting the 3 disciplines */
+#whoWeAre .wwa-core-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.75);
+  background: radial-gradient(circle at 35% 32%, #2b2416 0%, #0d0c10 74%);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  opacity: 0.4;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, border-color 0.7s ease;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#whoWeAre .wwa-core-hub::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff9db 0%, #f4d36b 55%, #d4af37 100%);
+}
+
+#whoWeAre.is-rings-united .wwa-core-hub {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  border-color: rgba(244, 211, 107, 0.85);
+}
+
+/* Minimal orbital discipline tags tucked subtly around stage edges */
+#whoWeAre .wwa-orbit-tag {
+  position: absolute;
+  font-family: 'Space Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(229, 200, 135, 0.78);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#whoWeAre .wwa-orbit-tag--tech {
+  top: 6%;
+  left: 6%;
+}
+
+#whoWeAre .wwa-orbit-tag--creative {
+  top: 14%;
+  right: 2%;
+}
+
+#whoWeAre .wwa-orbit-tag--growth {
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ==========================================================================
+   BAND 2: INTEGRATED THREE CORE PILLARS (Staggered Editorial Architecture)
+   ========================================================================== */
+#whoWeAre .wwa-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+  margin-bottom: clamp(56px, 7vw, 96px);
+}
+
+#whoWeAre .wwa-pillar {
+  position: relative;
+  padding-top: 22px;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+#whoWeAre .wwa-pillar::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, #F4D36B 0%, #D4AF37 100%);
+}
+
+/* Asymmetric diagonal editorial stagger on desktop */
+#whoWeAre .wwa-pillar--creative {
+  margin-top: 38px;
+}
+
+#whoWeAre .wwa-pillar--growth {
+  margin-top: 76px;
+}
+
+#whoWeAre .wwa-pillar-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright, #F4D36B);
+}
+
+#whoWeAre .wwa-pillar-num {
+  color: rgba(212, 175, 55, 0.68);
+}
+
+#whoWeAre .wwa-pillar-title {
+  margin: 0 0 10px;
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(19px, 1.55vw, 22px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+#whoWeAre .wwa-pillar-desc {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: #b5b0a5;
+}
+
+/* ==========================================================================
+   CLOSING STATEMENT & SEAMLESS TRANSITION STEM INTO TIMELINE
+   ========================================================================== */
+#whoWeAre .wwa-closing {
+  position: relative;
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto;
+  padding-top: 36px;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+#whoWeAre .wwa-closing-title {
+  margin: 0 0 10px;
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff9db 0%, #f4d36b 48%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#whoWeAre .wwa-closing-desc {
+  margin: 0 auto;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-size: clamp(14px, 1.15vw, 15.5px);
+  line-height: 1.62;
+  color: #d4cfc4;
+}
+
+#whoWeAre .wwa-timeline-lead {
+  width: 1px;
+  height: 44px;
+  margin: 28px auto -56px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.55) 0%, rgba(212, 175, 55, 0) 100%);
+}
+
+/* ==========================================================================
+   SEQUENTIAL SCROLL & HEADING REVEALS (Zero Click Required)
+   ========================================================================== */
+#whoWeAre.wwa-animate-ready .wwa-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--wwa-delay, 0ms),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--wwa-delay, 0ms);
+}
+
+#whoWeAre.wwa-animate-ready .wwa-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET (<= 960px) & MOBILE (<= 640px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  #whoWeAre .wwa-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-bottom: 48px;
+  }
+
+  #whoWeAre .wwa-rings-stage {
+    height: 310px;
+  }
+
+  #whoWeAre .wwa-rings-cluster {
+    width: 260px;
+    height: 260px;
+  }
+
+  #whoWeAre .wwa-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 48px;
+  }
+
+  #whoWeAre .wwa-pillar--creative,
+  #whoWeAre .wwa-pillar--growth {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  #whoWeAre.wwa-section {
+    padding-bottom: 44px;
+  }
+
+  #whoWeAre .wwa-heading {
+    font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+    margin-bottom: 18px;
+  }
+
+  #whoWeAre .wwa-rings-stage {
+    height: 264px;
+  }
+
+  #whoWeAre .wwa-rings-cluster {
+    width: 224px;
+    height: 224px;
+  }
+
+  #whoWeAre .wwa-orbit-tag {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+  }
+
+  #whoWeAre .wwa-closing {
+    text-align: left;
+    padding-top: 28px;
+  }
+
+  #whoWeAre .wwa-timeline-lead {
+    margin-bottom: -44px;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #whoWeAre.wwa-animate-ready .wwa-reveal,
+  #whoWeAre .wwa-ring-spark,
+  #whoWeAre .wwa-core-hub {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #whoWeAre .wwa-core-hub {
+    transform: translate(-50%, -50%) !important;
+  }
+}

@@ -1616,38 +1616,115 @@ body.d2-body .d2-manifesto-body,
 
 /* Responsive queries */
 @media (max-width: 1024px) {
+  .d2-manifesto-grid > *,
+  .d2-svc-hero-grid > *,
+  .d2-reality-grid > *,
+  .d2-tech-grid > *,
+  .d2-capabilities-layout > *,
+  .d2-article-layout > *,
+  .d2-process-step > *,
+  .d2-footer-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
   .d2-manifesto-grid,
   .d2-svc-hero-grid,
   .d2-reality-grid,
   .d2-tech-grid,
   .d2-article-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
   .d2-disciplines-composer {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .d2-capabilities-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .d2-reality-left {
     position: static;
   }
   .d2-process-step {
-    grid-template-columns: 60px 1fr;
+    grid-template-columns: 60px minmax(0, 1fr);
     gap: 16px;
   }
   .d2-step-deliverables {
     grid-column: span 2;
   }
   .d2-footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
+  .d2-container,
+  .service-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .d2-navbar {
+    height: 64px;
+  }
+  .d2-subnav {
+    top: 64px;
+  }
+  .d2-subnav-inner {
+    gap: 14px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .d2-subnav-title {
+    max-width: 132px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .d2-section {
-    padding: 70px 0;
+    padding: 64px 0;
+  }
+  .d2-svc-hero {
+    padding: 44px 0 56px;
+    min-height: auto;
+  }
+  .d2-svc-hero-grid,
+  .d2-reality-grid,
+  .d2-tech-grid,
+  .d2-cap-details-grid,
+  .d2-footer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .d2-reality-section,
+  .d2-process-section,
+  .d2-cta-section {
+    padding: 64px 0 !important;
+  }
+  .d2-process-step {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 22px 18px !important;
+    gap: 12px !important;
+  }
+  .d2-step-deliverables {
+    grid-column: auto !important;
+  }
+  .d2-badge {
+    white-space: normal;
+    max-width: 100%;
+    line-height: 1.45;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+  }
+  .d2-hero-canvas-box > div:first-child {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px !important;
+  }
+  .d2-article-card {
+    width: min(300px, calc(100vw - 36px)) !important;
+    padding: 22px 18px !important;
+  }
+  .d2-footer {
+    padding-bottom: 84px !important;
   }
   .d2-nav-links {
     display: none;
@@ -1657,12 +1734,6 @@ body.d2-body .d2-manifesto-body,
   }
   .d2-disciplines-mobile {
     display: flex;
-  }
-  .d2-cap-details-grid {
-    grid-template-columns: 1fr;
-  }
-  .d2-footer-grid {
-    grid-template-columns: 1fr;
   }
 }
 

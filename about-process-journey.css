@@ -1,0 +1,381 @@
+/* ==========================================================================
+   ABOUT US — THE 6-STEP RIYADVI ENGINEERING PROCESS (#timelineProcessBox)
+   Transparent over the animated hero stage, matching site fonts & sizing.
+   ========================================================================== */
+
+#timelineProcessBox.rp-section {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #d6d2c8;
+  border: none !important;
+  box-shadow: none !important;
+  padding: clamp(48px, 4.5vw, 68px) 0 clamp(56px, 5vw, 80px);
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+}
+
+#timelineProcessBox .rp-canvas {
+  position: relative;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 1440 / 1640;
+}
+
+/* Header in upper-left space above the snake loop (aligned with x=100 return axis) */
+#timelineProcessBox .rp-header {
+  position: absolute;
+  left: 6.9444%; /* x = 100 on 1440 */
+  top: 3.4%;
+  width: min(680px, 52%);
+  text-align: left;
+  z-index: 3;
+}
+
+#timelineProcessBox .rp-eyebrow {
+  margin: 0 0 14px;
+}
+
+#timelineProcessBox .rp-heading {
+  margin: 0;
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 2.8vw, 2.55rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+#timelineProcessBox .rp-heading .hero-serif-accent {
+  -webkit-text-fill-color: transparent;
+}
+
+/* Decorative Continuous S-Curve SVG */
+#timelineProcessBox .rp-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#timelineProcessBox .rp-path-progress {
+  transition: stroke-dashoffset 0.9s ease-in-out;
+}
+
+#timelineProcessBox .rp-path-progress.is-scrubbing {
+  transition: none !important;
+}
+
+#timelineProcessBox .rp-vertical-progress {
+  display: none;
+}
+
+/* Ordered List of 6 Interactive Step Buttons */
+#timelineProcessBox .rp-steps-list {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 4;
+}
+
+#timelineProcessBox .rp-step-item {
+  position: static;
+}
+
+#timelineProcessBox .rp-step-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  position: absolute;
+  top: calc(var(--rp-y) - 22px);
+  width: calc(min(360px, 25vw) + clamp(32px, 4.1667vw, 60px) + 44px);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(32px, 4.1667vw, 60px);
+  color: inherit;
+  box-shadow: none;
+}
+
+/* Left-side nodes (01, 03, 05 at x=560 -> 38.8889%): copy sits 60px left of node */
+#timelineProcessBox .rp-step-item[data-side='left'] .rp-step-btn {
+  right: calc(61.1111% - 22px);
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* Right-side nodes (02, 04, 06 at x=880 -> 61.1111%): copy sits 60px right of node */
+#timelineProcessBox .rp-step-item[data-side='right'] .rp-step-btn {
+  left: calc(61.1111% - 22px);
+  flex-direction: row;
+  text-align: left;
+}
+
+#timelineProcessBox .rp-step-btn:focus-visible {
+  outline: 2px solid var(--gold-bright, #F4D36B);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+/* 44px Node Circle States (Official Site Gold Palette) */
+#timelineProcessBox .rp-node {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold-primary, #D4AF37);
+  background-color: var(--bg-deep, #050505);
+  box-sizing: border-box;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+#timelineProcessBox .rp-node-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: background-color 0.35s ease, transform 0.35s ease;
+}
+
+/* Before active: hollow circle with a bright gold center dot */
+#timelineProcessBox .rp-step-btn.is-passed .rp-node {
+  border-color: var(--gold-bright, #F4D36B);
+}
+
+#timelineProcessBox .rp-step-btn.is-passed .rp-node-core {
+  background-color: var(--gold-bright, #F4D36B);
+}
+
+/* Active step: filled metallic gold disc with a dark center dot */
+#timelineProcessBox .rp-step-btn[aria-pressed='true'] .rp-node {
+  background: linear-gradient(135deg, #F4D36B 0%, #D4AF37 100%);
+  border-color: #FFF9DB;
+  box-shadow: 0 0 20px rgba(244, 211, 107, 0.55);
+  transform: scale(1.18);
+}
+
+#timelineProcessBox .rp-step-btn[aria-pressed='true'] .rp-node-core {
+  background-color: #050505;
+  transform: scale(1.1);
+}
+
+#timelineProcessBox .rp-step-btn:hover:not([aria-pressed='true']) .rp-node {
+  transform: scale(1.06);
+  border-color: var(--gold-bright, #F4D36B);
+}
+
+/* Step Typography (Site Gold & Neutral Hierarchy) */
+#timelineProcessBox .rp-step-copy {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+  margin-top: -2px;
+}
+
+#timelineProcessBox .rp-step-num {
+  display: block;
+  margin-bottom: 4px;
+  font-family: 'Space Mono', var(--font-heading), monospace;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: var(--gold-champagne, #E8C875);
+}
+
+#timelineProcessBox .rp-step-name {
+  display: block;
+  margin: 0 0 6px;
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  transition: color 0.35s ease;
+}
+
+#timelineProcessBox .rp-step-btn[aria-pressed='true'] .rp-step-name {
+  background: linear-gradient(135deg, #FFF9DB 0%, #F4D36B 48%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#timelineProcessBox .rp-step-summary {
+  display: block;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-weight: 500;
+  font-size: clamp(13.5px, 1vw, 15px);
+  line-height: 1.45;
+  color: var(--text-secondary, #A8A8A8);
+}
+
+#timelineProcessBox .rp-step-details {
+  display: none;
+  margin-top: 10px;
+}
+
+#timelineProcessBox .rp-step-btn[aria-pressed='true'] .rp-step-details {
+  display: block;
+}
+
+#timelineProcessBox .rp-step-desc {
+  display: block;
+  margin-bottom: 7px;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #E2E2E8;
+}
+
+#timelineProcessBox .rp-step-deliverable {
+  display: block;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--gold-bright, #F4D36B);
+}
+
+/* ==========================================================================
+   TABLET & MOBILE VERTICAL TIMELINE (<= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  #timelineProcessBox.rp-section {
+    padding: 56px 24px 64px;
+  }
+
+  #timelineProcessBox .rp-canvas {
+    aspect-ratio: auto;
+    max-width: 680px;
+  }
+
+  #timelineProcessBox .rp-header {
+    position: static;
+    width: auto;
+    margin-bottom: 44px;
+  }
+
+  #timelineProcessBox .rp-heading {
+    font-size: clamp(1.6rem, 4.8vw, 2.15rem);
+  }
+
+  #timelineProcessBox .rp-svg {
+    display: none;
+  }
+
+  #timelineProcessBox .rp-steps-list {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* Continuous straight gold vertical line down the left through the 44px nodes */
+  #timelineProcessBox .rp-steps-list::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 12px;
+    bottom: 12px;
+    width: 2.5px;
+    transform: translateX(-50%);
+    background-color: rgba(212, 175, 55, 0.28);
+    border-radius: 999px;
+  }
+
+  #timelineProcessBox .rp-vertical-progress {
+    display: block;
+    position: absolute;
+    left: 22px;
+    top: 12px;
+    bottom: 12px;
+    width: 2.5px;
+    transform: translateX(-50%) scaleY(var(--rp-v-progress, 0.05));
+    transform-origin: top center;
+    background: linear-gradient(180deg, #D4AF37 0%, #F4D36B 100%);
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #timelineProcessBox .rp-step-item {
+    position: relative;
+    z-index: 2;
+  }
+
+  #timelineProcessBox .rp-step-btn,
+  #timelineProcessBox .rp-step-item[data-side='left'] .rp-step-btn,
+  #timelineProcessBox .rp-step-item[data-side='right'] .rp-step-btn {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    flex-direction: row;
+    text-align: left;
+    gap: 22px;
+    align-items: flex-start;
+  }
+
+  #timelineProcessBox .rp-step-copy {
+    max-width: 560px;
+    margin-top: -2px;
+  }
+
+  #timelineProcessBox .rp-step-name {
+    font-size: clamp(22px, 4.5vw, 28px);
+  }
+}
+
+@media (max-width: 480px) {
+  #timelineProcessBox.rp-section {
+    padding: 44px 18px 56px;
+  }
+
+  #timelineProcessBox .rp-heading {
+    font-size: 26px;
+  }
+
+  #timelineProcessBox .rp-step-btn,
+  #timelineProcessBox .rp-step-item[data-side='left'] .rp-step-btn,
+  #timelineProcessBox .rp-step-item[data-side='right'] .rp-step-btn {
+    gap: 16px;
+  }
+
+  #timelineProcessBox .rp-step-name {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #timelineProcessBox .rp-path-progress,
+  #timelineProcessBox .rp-node,
+  #timelineProcessBox .rp-node-core,
+  #timelineProcessBox .rp-step-name {
+    transition: none !important;
+  }
+}

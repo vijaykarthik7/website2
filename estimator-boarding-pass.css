@@ -1,0 +1,878 @@
+/* ==========================================================================
+   PHONE BOARDING PASS PROJECT ESTIMATOR
+   Translucent dark card container + purpose heading + 65/35 Boarding Pass
+   ========================================================================== */
+
+/* Translucent Black Card behind the whole estimator over animated backdrop */
+.bp-est-card {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 36px) clamp(20px, 3.2vw, 42px);
+  border-radius: 28px;
+  background: rgba(10, 10, 14, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 200, 135, 0.22);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(229, 200, 135, 0.14);
+  font-family: 'Space Grotesk', sans-serif;
+  color: #f5f2ea;
+  box-sizing: border-box;
+}
+
+/* Purpose Heading at Top of Card */
+.bp-card-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(229, 200, 135, 0.16);
+}
+
+.bp-intro-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 200, 135, 0.35);
+  background: rgba(229, 200, 135, 0.1);
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e5c887;
+}
+
+.bp-intro-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(24px, 2.7vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f5f2ea;
+}
+
+.bp-intro-desc {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #b5b0a5;
+  max-width: 78ch;
+}
+
+/* Two-Column Desktop Layout (~65% Left / ~35% Right) inside Card */
+.bp-est-shell {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  background: transparent;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #f5f2ea;
+}
+
+/* ==========================================================================
+   LEFT COLUMN (~65%): QUESTIONS, COMPACT OPTION CHIPS, PILL NAVIGATION
+   ========================================================================== */
+.bp-est-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: transparent;
+}
+
+.bp-step-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp-step-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e5c887;
+}
+
+.bp-step-progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(229, 200, 135, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bp-step-progress-fill {
+  height: 100%;
+  width: 20%;
+  background: #e5c887;
+  border-radius: 999px;
+  transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bp-question-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: none;
+  overflow: visible;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bp-question-stage.is-entering {
+  animation: bpStepEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes bpStepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bp-question-stage .estimator-step-question {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #f5f2ea;
+  margin: 0;
+}
+
+.bp-question-stage .q-hint-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #b5b0a5;
+  margin: 0 0 4px 0;
+  max-width: 60ch;
+}
+
+.bp-subq-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e5c887;
+  margin: 6px 0 0;
+}
+
+.bp-subq-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f5f2ea;
+  margin: 0 0 2px;
+}
+
+/* Sleek Option Pill Grid (matches reference flex/multi-pill layout, all visible on desktop) */
+.bp-question-stage .estimator-options-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 2px 0 0;
+}
+
+.bp-question-stage .est-option-card {
+  flex: 1 1 calc(24% - 10px);
+  min-width: 155px;
+  min-height: 64px;
+  border-radius: 20px;
+  background-color: rgba(21, 18, 12, 0.82);
+  background-image: none;
+  border: 1px solid #3d341d;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  cursor: pointer;
+  color: #f5f2ea;
+  font-family: 'Space Grotesk', sans-serif;
+  outline: none;
+  user-select: none;
+  box-shadow: none;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.bp-question-stage .estimator-options-grid.is-with-desc .est-option-card {
+  flex: 1 1 calc(48% - 10px);
+  min-width: 220px;
+}
+
+.bp-question-stage .est-option-card:hover {
+  border-color: rgba(229, 200, 135, 0.72);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(229, 200, 135, 0.14);
+}
+
+.bp-question-stage .est-option-card:focus-visible {
+  outline: 2px solid #e5c887;
+  outline-offset: 2px;
+}
+
+.bp-question-stage .est-option-card.selected {
+  background-color: #e5c887;
+  background-image: none;
+  border-color: #e5c887;
+  color: #14110a;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(229, 200, 135, 0.28), 0 0 24px rgba(229, 200, 135, 0.22);
+}
+
+.bp-question-stage .opt-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f5f2ea;
+  margin: 0;
+}
+
+.bp-question-stage .est-option-card.selected .opt-title {
+  color: #14110a;
+  font-weight: 700;
+}
+
+.bp-question-stage .opt-desc {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #b5b0a5;
+  display: block;
+}
+
+.bp-question-stage .est-option-card.selected .opt-desc {
+  color: rgba(20, 17, 10, 0.8);
+}
+
+/* Text Fields Inside Steps */
+.bp-question-stage .est-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bp-question-stage .est-field-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e5c887;
+}
+
+.bp-question-stage .est-input {
+  min-height: 48px;
+  background: rgba(21, 18, 12, 0.86);
+  border: 1px solid #3d341d;
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: #f5f2ea;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bp-question-stage .est-input::placeholder {
+  color: #847d70;
+}
+
+.bp-question-stage .est-input:focus-visible {
+  border-color: #e5c887;
+  box-shadow: 0 0 0 2px rgba(229, 200, 135, 0.25);
+}
+
+/* Pill Navigation Buttons */
+.bp-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.bp-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease,
+    opacity 0.28s ease;
+}
+
+.bp-btn-pill:focus-visible {
+  outline: 2px solid #e5c887;
+  outline-offset: 3px;
+}
+
+.bp-btn-back {
+  background: rgba(21, 18, 12, 0.82);
+  border: 1px solid #3d341d;
+  color: #f5f2ea;
+}
+
+.bp-btn-back:hover:not(:disabled) {
+  border-color: #e5c887;
+  transform: translateY(-2px);
+}
+
+.bp-btn-primary {
+  background: #e5c887;
+  border: 1px solid #e5c887;
+  color: #14110a;
+  box-shadow: 0 8px 24px rgba(229, 200, 135, 0.24);
+  margin-left: auto;
+}
+
+.bp-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(229, 200, 135, 0.38);
+}
+
+.bp-btn-primary:disabled {
+  background: rgba(45, 39, 28, 0.85);
+  border-color: #3d341d;
+  color: #b5b0a5;
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.bp-btn-back:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.bp-nav-spacer {
+  flex: 1;
+}
+
+/* Result Summary Card inside Step 6 */
+.bp-result-summary {
+  background: rgba(21, 18, 12, 0.82);
+  border: 1px solid #3d341d;
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bp-result-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(229, 200, 135, 0.22);
+}
+
+.bp-metric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bp-metric-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e5c887;
+}
+
+.bp-metric-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f5f2ea;
+  line-height: 1.3;
+}
+
+.bp-next-steps-list {
+  margin: 4px 0 0 18px;
+  padding: 0;
+  color: #b5b0a5;
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bp-result-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.bp-result-form .bp-form-full {
+  grid-column: 1 / -1;
+}
+
+.bp-result-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.bp-result-actions .bp-btn-primary {
+  margin-left: 0;
+}
+
+.bp-form-error {
+  grid-column: 1 / -1;
+  color: #ff9d6e;
+  font-size: 13px;
+  margin: 0;
+}
+
+.bp-success-box {
+  background: rgba(21, 18, 12, 0.88);
+  border: 1px solid #e5c887;
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN (~35%): STRAIGHT 320px SMARTPHONE & GOLD BOARDING PASS
+   ========================================================================== */
+.bp-est-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.bp-phone-scale-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.bp-phone {
+  --bp-glow: 0;
+  width: 320px;
+  border-radius: 56px;
+  border: 3px solid #8d8168;
+  background: #0a0908;
+  padding: 10px;
+  position: relative;
+  box-sizing: border-box;
+  transform: none;
+  flex-shrink: 0;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 calc(20px + var(--bp-glow) * 52px) rgba(229, 200, 135, calc(0.10 + var(--bp-glow) * 0.36));
+  transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Side Hardware Buttons: 3 Left (Mute, Vol+, Vol-), 1 Right (Power) */
+.bp-side-btn {
+  position: absolute;
+  background: #8d8168;
+  pointer-events: none;
+}
+
+.bp-side-mute {
+  left: -6px;
+  top: 112px;
+  width: 3px;
+  height: 22px;
+  border-radius: 3px 0 0 3px;
+}
+
+.bp-side-vol-up {
+  left: -6px;
+  top: 152px;
+  width: 3px;
+  height: 46px;
+  border-radius: 3px 0 0 3px;
+}
+
+.bp-side-vol-down {
+  left: -6px;
+  top: 210px;
+  width: 3px;
+  height: 46px;
+  border-radius: 3px 0 0 3px;
+}
+
+.bp-side-power {
+  right: -6px;
+  top: 170px;
+  width: 3px;
+  height: 66px;
+  border-radius: 0 3px 3px 0;
+}
+
+/* Black Inner Bezel / Screen */
+.bp-phone-screen {
+  background: #0d0c0a;
+  border-radius: 44px;
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Black Pill Camera Cutout */
+.bp-camera-island {
+  width: 94px;
+  height: 24px;
+  border-radius: 999px;
+  background: #030303;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bp-camera-lens {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #374b75 0%, #090d16 70%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Gold Boarding Pass Card (#e5c887, radius 28px, dark text #14110a) */
+.bp-pass-card {
+  background: #e5c887;
+  border-radius: 28px;
+  color: #14110a;
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.bp-pass-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bp-pass-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(20, 17, 10, 0.72);
+}
+
+.bp-route-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.bp-route-end {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #14110a;
+}
+
+.bp-route-bar {
+  position: relative;
+  height: 3px;
+  background: rgba(20, 17, 10, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bp-route-fill {
+  height: 100%;
+  width: 0%;
+  background: #14110a;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dashed Tear Lines */
+.bp-tear-line {
+  position: relative;
+  border-top: 1.5px dashed rgba(20, 17, 10, 0.32);
+  margin: 2px -2px;
+}
+
+.bp-tear-line::before,
+.bp-tear-line::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0d0c0a;
+}
+
+.bp-tear-line::before {
+  left: -18px;
+}
+
+.bp-tear-line::after {
+  right: -18px;
+}
+
+/* 5 Stacked Boarding Pass Rows (Label above Value, matching reference) */
+.bp-pass-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp-pass-row {
+  width: 100%;
+  border-radius: 14px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  text-align: left;
+  font-family: 'Space Grotesk', sans-serif;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.25s ease;
+}
+
+.bp-pass-row.is-empty {
+  border: 1px dashed rgba(20, 17, 10, 0.28);
+  background: rgba(20, 17, 10, 0.03);
+  color: rgba(20, 17, 10, 0.58);
+  cursor: default;
+}
+
+.bp-pass-row.is-current {
+  border: 1.5px dashed #14110a;
+  background: rgba(20, 17, 10, 0.06);
+  color: #14110a;
+  cursor: default;
+}
+
+.bp-pass-row.is-answered {
+  border: 1px solid #14110a;
+  background: #14110a;
+  color: #e5c887;
+  cursor: pointer;
+}
+
+.bp-pass-row.is-answered:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(20, 17, 10, 0.25);
+}
+
+.bp-pass-row:focus-visible {
+  outline: 2px solid #14110a;
+  outline-offset: 2px;
+}
+
+.bp-row-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.bp-row-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bp-pass-row.is-current .bp-row-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Stamp & CSS Barcode */
+.bp-pass-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding-top: 2px;
+}
+
+.bp-stamp {
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #14110a;
+  border: 1.5px dashed rgba(20, 17, 10, 0.72);
+  border-radius: 8px;
+  padding: 6px 16px;
+  transition:
+    transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.bp-stamp.is-approved {
+  border: 2px solid #14110a;
+  background: rgba(20, 17, 10, 0.08);
+  transform: rotate(-9deg) scale(1.15);
+}
+
+.bp-barcode {
+  width: 100%;
+  height: 32px;
+  border-radius: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #14110a 0 2px,
+    transparent 2px 5px,
+    #14110a 5px 6px,
+    transparent 6px 8px,
+    #14110a 8px 12px,
+    transparent 12px 15px,
+    #14110a 15px 17px,
+    transparent 17px 21px,
+    #14110a 21px 22px,
+    transparent 22px 26px,
+    #14110a 26px 29px,
+    transparent 29px 32px
+  );
+  opacity: 0.9;
+}
+
+/* Home Indicator Bar */
+.bp-home-bar {
+  width: 112px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(245, 242, 234, 0.44);
+  margin: 2px auto 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE & ACCESSIBILITY
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .bp-est-shell {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    gap: 32px;
+  }
+
+  .bp-question-stage .est-option-card {
+    flex: 1 1 calc(48% - 10px);
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bp-question-stage .est-option-card,
+  .bp-question-stage .estimator-options-grid.is-with-desc .est-option-card {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .bp-result-form,
+  .bp-result-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bp-nav-bar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .bp-phone-scale-box {
+    height: 585px;
+    align-items: flex-start;
+  }
+
+  .bp-phone {
+    transform: scale(0.88);
+    transform-origin: top center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-question-stage.is-entering,
+  .bp-question-stage .est-option-card,
+  .bp-btn-pill,
+  .bp-phone,
+  .bp-route-fill,
+  .bp-pass-row,
+  .bp-stamp,
+  .bp-step-progress-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}

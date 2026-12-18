@@ -1939,6 +1939,9 @@ html.svc-scroll-ready .svc-fade-up.is-revealed.is-settled {
     flex-direction: column;
     align-items: flex-start;
   }
+  .svc-footer {
+    padding-bottom: 84px;
+  }
 }
 
 

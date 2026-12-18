@@ -373,8 +373,8 @@
     }
   ];
 
-  const HOLD_ZONE = 0.18;
-  const OUTSIDE_SCALE = 1 - HOLD_ZONE * 2; // 0.64
+  const HOLD_ZONE = 0.24;
+  const OUTSIDE_SCALE = 1 - HOLD_ZONE * 2; // 0.52
 
   function buildArrowIcon() {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"></path></svg>';
@@ -494,8 +494,8 @@
     const totalScenes = AWARDS_DATA.length + 2; // Intro + N awards + Outro
     const maxStep = totalScenes - 1; // 3 for 2 awards
 
-    // Scale outer section height with number of awards (520vh for 4 scenes / 3 steps)
-    const sectionHeightVh = 100 + maxStep * 140;
+    // Scale outer section height generously so scrolling through awards feels unhurried
+    const sectionHeightVh = 100 + maxStep * 260;
     section.style.height = `${sectionHeightVh}vh`;
 
     renderScenes(scenesEl, AWARDS_DATA);
@@ -639,9 +639,10 @@
       const progress = Math.max(0, Math.min(1, rawProgress));
       const pos = progress * maxStep;
 
-      const zApproach = isMobile ? 1250 : 2600;
-      const zLeave = isMobile ? 420 : 850;
-      const maxRot = isMobile ? 6 : 14;
+      const zApproach = isMobile ? 960 : 2600;
+      const zLeave = isMobile ? 160 : 850;
+      const approachFadeRate = isMobile ? 1.55 : 1.45;
+      const leaveFadeRate = isMobile ? 2.15 : 1.8;
 
       // Pick nearest scene as active interactive scene while visible
       let nearestIdx = Math.round(pos);
@@ -662,18 +663,16 @@
         let opacity = 1;
         if (d < 0) {
           z = d * zApproach;
-          opacity = 1 + d * 1.15;
+          opacity = 1 + d * approachFadeRate;
         } else if (d > 0) {
           z = d * zLeave;
-          opacity = 1 - d * 1.5;
+          opacity = 1 - d * leaveFadeRate;
         }
 
         const clampedOpacity = Math.max(0, Math.min(1, opacity));
-        // Odd scenes (1-based: 1,3,... OR 0-based: k%2===1): alternate +14deg / -14deg cleanly
-        const rotSign = k % 2 === 0 ? -1 : 1;
-        const rotZ = d * rotSign * maxRot;
 
-        el.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px) rotateZ(${rotZ.toFixed(3)}deg)`;
+        // Straight fly-through along Z-axis (no sideways rotateZ tilt)
+        el.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px)`;
         el.style.opacity = clampedOpacity.toFixed(4);
         el.style.visibility = clampedOpacity <= 0 ? 'hidden' : 'visible';
 
@@ -712,7 +711,7 @@
         trigger: section,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: true,
+        scrub: 0.45,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           applyProgress(self.progress);

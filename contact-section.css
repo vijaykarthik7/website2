@@ -1803,7 +1803,7 @@
   }
 
   .contact-universe {
-    padding: 24px 14px 50px;
+    padding: 24px 14px 64px;
   }
 
   .console-panel {
@@ -1816,9 +1816,19 @@
     border-radius: 16px;
   }
 
+  .card-value-box,
+  .card-value-line {
+    min-width: 0;
+    gap: 8px;
+  }
+
   .card-val-link,
   .card-val-text {
-    font-size: 13.5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 12.8px;
+    line-height: 1.4;
   }
 
   .boarding-pass {

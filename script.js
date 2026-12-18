@@ -64,11 +64,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   let lenis = null;
   if (typeof Lenis !== 'undefined') {
+    const isAwardsFlythrough = document.body.classList.contains('awards-flythrough-page');
     lenis = new Lenis({
-      duration: 1.2,
+      duration: isAwardsFlythrough ? 1.55 : 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: isAwardsFlythrough ? 0.72 : 1,
+      touchMultiplier: isAwardsFlythrough ? 1.05 : 1.5,
     });
 
     if (typeof ScrollTrigger !== 'undefined' && typeof gsap !== 'undefined') {
@@ -1955,61 +1957,84 @@ document.addEventListener('DOMContentLoaded', () => {
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
     gsap.registerPlugin(ScrollTrigger);
+    const guardianMm = gsap.matchMedia();
 
-    const shieldBounds = guardianShieldSymbol.getBoundingClientRect();
-    const shieldCenterX = shieldBounds.left + shieldBounds.width / 2;
-    const shieldCenterY = shieldBounds.top + shieldBounds.height / 2;
-    const cardOrigins = guardianGrowthCards.map((card) => {
-      const bounds = card.getBoundingClientRect();
-      return {
-        x: shieldCenterX - (bounds.left + bounds.width / 2),
-        y: shieldCenterY - (bounds.top + bounds.height / 2)
-      };
-    });
+    guardianMm.add('(min-width: 1025px)', () => {
+      const shieldBounds = guardianShieldSymbol.getBoundingClientRect();
+      const shieldCenterX = shieldBounds.left + shieldBounds.width / 2;
+      const shieldCenterY = shieldBounds.top + shieldBounds.height / 2;
+      const cardOrigins = guardianGrowthCards.map((card) => {
+        const bounds = card.getBoundingClientRect();
+        return {
+          x: shieldCenterX - (bounds.left + bounds.width / 2),
+          y: shieldCenterY - (bounds.top + bounds.height / 2)
+        };
+      });
 
-    const guardianLineLengths = guardianGrowthLinks.map((line) => line.getTotalLength());
-    guardianGrowthLinks.forEach((line, index) => {
-      gsap.set(line, {
-        strokeDasharray: `${guardianLineLengths[index]} ${guardianLineLengths[index]}`,
-        strokeDashoffset: guardianLineLengths[index]
+      const guardianLineLengths = guardianGrowthLinks.map((line) => line.getTotalLength());
+      guardianGrowthLinks.forEach((line, index) => {
+        gsap.set(line, {
+          strokeDasharray: `${guardianLineLengths[index]} ${guardianLineLengths[index]}`,
+          strokeDashoffset: guardianLineLengths[index]
+        });
+      });
+      gsap.set(guardianGrowthSignals, { autoAlpha: 0 });
+
+      const guardianReveal = gsap.timeline({
+        scrollTrigger: {
+          trigger: guardianGrowthVisual,
+          start: 'top 60%',
+          end: 'bottom 20%',
+          toggleActions: 'play reverse play reverse'
+        }
+      });
+
+      guardianGrowthCards.forEach((card, index) => {
+        const startAt = index * 0.65;
+        guardianReveal.to(guardianGrowthLinks[index], {
+          strokeDashoffset: 0,
+          duration: 1.5,
+          ease: 'power2.out'
+        }, startAt);
+        guardianReveal.to(guardianGrowthSignals[index], {
+          autoAlpha: 1,
+          duration: 0.25,
+          ease: 'none'
+        }, startAt + 0.1);
+        guardianReveal.fromTo(card, {
+          x: cardOrigins[index].x,
+          y: cardOrigins[index].y,
+          scale: 0.78,
+          autoAlpha: 0
+        }, {
+          x: 0,
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 1.5,
+          ease: 'power2.out'
+        }, startAt);
       });
     });
-    gsap.set(guardianGrowthSignals, { autoAlpha: 0 });
 
-    const guardianReveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: guardianGrowthVisual,
-        start: 'top 60%',
-        end: 'bottom 20%',
-        toggleActions: 'play reverse play reverse'
-      }
-    });
-
-    guardianGrowthCards.forEach((card, index) => {
-      const startAt = index * 0.65;
-      guardianReveal.to(guardianGrowthLinks[index], {
-        strokeDashoffset: 0,
-        duration: 1.5,
-        ease: 'power2.out'
-      }, startAt);
-      guardianReveal.to(guardianGrowthSignals[index], {
-        autoAlpha: 1,
-        duration: 0.25,
-        ease: 'none'
-      }, startAt + 0.1);
-      guardianReveal.fromTo(card, {
-        x: cardOrigins[index].x,
-        y: cardOrigins[index].y,
-        scale: 0.78,
+    // Clean stacked 2-col grid reveal on tablet/mobile without overlapping the shield
+    guardianMm.add('(max-width: 1024px)', () => {
+      gsap.set(guardianGrowthCards, { clearProps: 'x,y,scale,opacity,visibility' });
+      gsap.fromTo(guardianGrowthCards, {
+        y: 18,
         autoAlpha: 0
       }, {
-        x: 0,
         y: 0,
-        scale: 1,
         autoAlpha: 1,
-        duration: 1.5,
-        ease: 'power2.out'
-      }, startAt);
+        duration: 0.5,
+        stagger: 0.08,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.guardian-growth-steps',
+          start: 'top 88%',
+          once: true
+        }
+      });
     });
   }
 
@@ -3105,6 +3130,7 @@ void main(void) {
       '#about .timeline-01-desc',
       '#about .timeline-01-process-header',
       '#about .timeline-01-process-footer',
+      '#about .about-achieved-header',
 
       // Awards Section
       '#awards .center-header .sub-badge',
@@ -3173,6 +3199,12 @@ void main(void) {
         container: '#about .process-steps-grid',
         items: '.process-step-card',
         staggerMs: 100
+      },
+      // About What We Achieved milestone stats
+      {
+        container: '#about .about-achieved-grid',
+        items: '.about-achieved-card',
+        staggerMs: 110
       },
       // Awards credibility cards
       {

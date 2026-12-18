@@ -480,12 +480,12 @@
   ];
 
   const ESTIMATOR_STEPS = [
-    { id: 'service', name: 'What You Need', category: 'WHAT YOU NEED', question: 'What would you like us to help you with?' },
-    { id: 'details', name: 'Project Details', category: 'PROJECT DETAILS' },
-    { id: 'features', name: 'What It Should Do', category: 'WHAT IT SHOULD DO', question: 'What would you like your project to include?' },
-    { id: 'timeline', name: 'When You Need It', category: 'WHEN YOU NEED IT' },
-    { id: 'budget', name: 'Your Budget', category: 'YOUR BUDGET' },
-    { id: 'estimate', name: 'Your Estimate', category: 'YOUR ESTIMATE' }
+    { id: 'service', name: 'Service', category: 'WHAT YOU NEED', question: 'What do you want to build?' },
+    { id: 'details', name: 'Details', category: 'PROJECT DETAILS', question: 'Where is your idea right now?' },
+    { id: 'features', name: 'Features', category: 'WHAT IT SHOULD DO', question: 'What should it be able to do?' },
+    { id: 'timeline', name: 'Timeline', category: 'WHEN YOU NEED IT', question: 'When do you want to launch?' },
+    { id: 'budget', name: 'Budget', category: 'YOUR BUDGET', question: 'What budget feels comfortable?' },
+    { id: 'estimate', name: 'Pass Ready', category: 'CLEARED FOR LAUNCH', question: 'You are cleared for launch' }
   ];
 
   const PREFERRED_BUDGET_OPTIONS = ['below25', 'from25to50', 'from50to100', 'from100to300', 'above300', 'undecided'];
@@ -535,18 +535,18 @@
   const backButton = document.getElementById('estimatorPrevBtn');
   const nextButton = document.getElementById('estimatorNextBtn');
   const footerBar = document.getElementById('estimatorFooterBar');
-  const gaugeRing = document.getElementById('bpGaugeFillRing');
-  const gaugeLabel = document.getElementById('bpComplexityNum');
-  const completionLabel = document.getElementById('bpWeeksVal');
-  const statusPill = document.getElementById('bpStatusPill');
+  const bpPhone = document.getElementById('bpPhone');
+  const bpRouteFill = document.getElementById('bpRouteFill');
+  const bpPassRows = document.getElementById('bpPassRows');
+  const bpStamp = document.getElementById('bpStamp');
   const valueService = document.getElementById('bpValCapability');
   const valueDetails = document.getElementById('bpValScale');
   const valueFeatures = document.getElementById('bpValFeatures');
   const valueTimeline = document.getElementById('bpValTimeline');
   const valueBudget = document.getElementById('bpValApproach');
-  const valueCost = document.getElementById('bpValCost');
-  const circumference = 301.59;
   let currentStep = 0;
+  let subStage = 'default'; // 'details-type' | 'details-size' | 'budget-marketing' | 'budget-advertising' | 'default'
+  let featuresVisited = false;
   let estimateReference = createEstimateReference();
 
   function escapeHtml(value) {
@@ -590,24 +590,18 @@
     const selected = new Set(selectedIds || []);
     const role = multiple ? 'checkbox' : 'radio';
     const groupRole = multiple ? 'group' : 'radiogroup';
+    const showDesc = group === 'project-size' || group === 'timeline';
     return `
-      <div class="estimator-options-grid" role="${groupRole}" aria-label="${escapeHtml(group)}">
+      <div class="estimator-options-grid${showDesc ? ' is-with-desc' : ''}" role="${groupRole}" aria-label="${escapeHtml(group)}">
         ${options.map(option => {
           const isSelected = selected.has(option.id);
           return `
             <button type="button" class="est-option-card ${isSelected ? 'selected' : ''}"
               role="${role}" aria-checked="${isSelected}" data-estimator-group="${escapeHtml(group)}"
-              data-option-id="${escapeHtml(option.id)}">
-              <span class="opt-icon-tile" aria-hidden="true">${escapeHtml(option.icon || '✦')}</span>
-              <span class="opt-text-wrap">
-                <span class="opt-title">${escapeHtml(option.title)}</span>
-                ${option.desc ? `<span class="opt-desc">${escapeHtml(option.desc)}</span>` : ''}
-              </span>
-              <span class="opt-check-circle" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+              data-option-id="${escapeHtml(option.id)}"
+              ${option.desc && !showDesc ? `title="${escapeHtml(option.desc)}"` : ''}>
+              <span class="opt-title">${escapeHtml(option.title)}</span>
+              ${showDesc && option.desc ? `<span class="opt-desc">${escapeHtml(option.desc)}</span>` : ''}
             </button>
           `;
         }).join('')}
@@ -708,87 +702,79 @@
     return parts.join(' · ') || 'Not Selected Yet';
   }
 
-  function updateGauge() {
-    if (!gaugeRing || !gaugeLabel) return;
-    const band = state.projectSize && state.projectSize.band;
-    const progressByBand = { Simple: 0.25, Medium: 0.5, Advanced: 0.75, Large: 1 };
-    const progress = progressByBand[band] || 0;
-    gaugeRing.style.strokeDashoffset = circumference * (1 - progress);
-    gaugeLabel.textContent = band || '—';
+  function formatFeaturesPassLabel() {
+    if (state.features.length > 2) return `${state.features.length} selected`;
+    if (state.features.length > 0) {
+      return state.features.map(feature => feature.title).join(', ');
+    }
+    if (featuresVisited && currentStep > 2) return 'Standard scope';
+    return '';
   }
 
-  function flashSummaryRow(id) {
-    const row = document.getElementById(id);
-    if (!row) return;
-    row.classList.remove('row-flash');
-    void row.offsetWidth;
-    row.classList.add('row-flash');
+  function formatDetailsPassLabel() {
+    if (!state.capability) return '';
+    if (!getService()) {
+      const opt = GUIDANCE_OPTIONS.find(option => option.id === state.guidanceAnswer);
+      return opt ? opt.title : '';
+    }
+    if (!state.projectType || !state.projectSize) return '';
+    return `${state.projectType.title} · ${state.projectSize.title}`;
   }
 
-  function setSummaryValue(element, value, pending) {
-    if (!element) return;
-    element.textContent = value;
-    element.classList.toggle('pending', Boolean(pending));
-  }
-
-  function updateLiveBlueprint(flashId) {
+  function updateLiveBlueprint() {
     const service = getService();
-    const serviceTitle = service ? service.name
-      : state.capability && state.capability.id === 'not-sure' ? 'I’m Not Sure Yet' : 'Choose what you need';
-    setSummaryValue(valueService, serviceTitle, !service && !(state.capability && state.capability.id === 'not-sure'));
-    setSummaryValue(valueDetails, getDetailsSummary(), !state.projectType && !state.projectSize);
+    const serviceLabel = service ? service.name
+      : (state.capability && state.capability.id === 'not-sure' ? 'I’m Not Sure Yet' : '');
+    const detailsLabel = formatDetailsPassLabel();
+    const featuresLabel = formatFeaturesPassLabel();
+    const timelineLabel = state.timeline ? state.timeline.title : '';
+    const hasBudget = service && service.id === 'digital-marketing'
+      ? Boolean(state.marketingBudget && state.advertisingBudget)
+      : Boolean(state.budget);
+    const budgetLabel = hasBudget ? getBudgetSummary() : '';
 
-    const featureCount = state.features.length;
-    setSummaryValue(valueFeatures, featureCount ? `${featureCount} selected` : currentStep > 2 ? 'No features selected' : 'Not Selected Yet',
-      !featureCount && currentStep <= 2);
-    setSummaryValue(valueTimeline, state.timeline ? state.timeline.title : 'Not Selected Yet', !state.timeline);
-    setSummaryValue(valueBudget, getBudgetSummary(), service && service.id === 'digital-marketing'
-      ? !state.marketingBudget && !state.advertisingBudget
-      : !state.budget);
+    const rowValues = [serviceLabel, detailsLabel, featuresLabel, timelineLabel, budgetLabel];
+    const rowValueEls = [valueService, valueDetails, valueFeatures, valueTimeline, valueBudget];
 
-    const cost = getApprovedCost();
-    if (valueCost) valueCost.textContent = cost === ESTIMATED_COST_FALLBACK ? 'Personalised quote' : cost;
-    if (completionLabel) {
-      const duration = getApprovedDuration();
-      completionLabel.textContent = duration === COMPLETION_FALLBACK ? 'To be confirmed' : duration;
-    }
-    updateGauge();
+    let printedCount = 0;
+    if (bpPassRows) {
+      const buttons = bpPassRows.querySelectorAll('.bp-pass-row');
+      buttons.forEach((btn, idx) => {
+        const valEl = rowValueEls[idx];
+        const answer = rowValues[idx];
+        const isAnswered = Boolean(answer);
+        const isCurrent = !isAnswered && idx === currentStep;
 
-    if (statusPill) {
-      statusPill.className = 'status-pill status-neutral';
-      statusPill.textContent = !state.capability ? 'Choose what you need'
-        : state.capability.id === 'not-sure' && !state.guidanceAnswer ? 'Let’s find the right service'
-          : currentStep === 5 ? 'Project overview ready'
-            : 'Overview updates as you answer';
-    }
+        if (isAnswered) printedCount += 1;
 
-    if (flashId) flashSummaryRow(flashId);
-  }
+        btn.classList.toggle('is-answered', isAnswered);
+        btn.classList.toggle('is-current', isCurrent);
+        btn.classList.toggle('is-empty', !isAnswered && !isCurrent);
+        btn.disabled = !isAnswered || state.submitted;
 
-  function renderStepper() {
-    if (!stepperList) return;
-    stepperList.innerHTML = estimatorStepsData.map((step, index) => {
-      const status = index < currentStep ? 'completed' : index === currentStep ? 'active' : 'pending';
-      const icon = index < currentStep ? '&#10003;' : String(index + 1);
-      return `
-        <li>
-          <button type="button" class="stepper-item-btn ${status}" data-step-index="${index}"
-            ${index < currentStep ? '' : 'disabled'} ${index === currentStep ? 'aria-current="step"' : ''}>
-            <span class="step-circle" aria-hidden="true">${icon}</span>
-            <span class="step-name">${escapeHtml(step.name)}</span>
-          </button>
-        </li>
-      `;
-    }).join('');
-
-    stepperList.querySelectorAll('.stepper-item-btn.completed').forEach(button => {
-      button.addEventListener('click', () => {
-        currentStep = Number(button.dataset.stepIndex);
-        renderEstimatorStep(currentStep);
+        if (valEl) {
+          valEl.textContent = isAnswered ? answer : (isCurrent ? 'printing...' : '— — —');
+        }
+        const labelEl = btn.querySelector('.bp-row-label');
+        const rowTitle = labelEl ? labelEl.textContent : `Step ${idx + 1}`;
+        btn.setAttribute(
+          'aria-label',
+          isAnswered ? `Edit ${rowTitle}: ${answer}` : `${rowTitle}: ${isCurrent ? 'printing' : 'empty'}`
+        );
       });
-    });
+    }
 
-    if (trackProgress) trackProgress.style.height = `${(currentStep / (estimatorStepsData.length - 1)) * 100}%`;
+    if (bpRouteFill) {
+      bpRouteFill.style.width = `${Math.min(100, printedCount * 20)}%`;
+    }
+    if (bpPhone) {
+      bpPhone.style.setProperty('--bp-glow', (printedCount / 5).toFixed(2));
+    }
+    if (bpStamp) {
+      const isCompleted = currentStep === 5;
+      bpStamp.classList.toggle('is-approved', isCompleted);
+      bpStamp.textContent = isCompleted ? 'APPROVED' : `${printedCount} OF 5 PRINTED`;
+    }
   }
 
   function getGuidanceRecommendation() {
@@ -806,29 +792,34 @@
         : '<div class="q-hint-text" role="status">We recommend talking with our team before choosing a service. You can continue with a general project overview and request a detailed quote at the end.</div>'
       : '';
     return `
-      <h3 class="estimator-step-question">What would you like to achieve?</h3>
-      <p class="q-hint-text">Choose the result that sounds closest to your idea. We’ll suggest a service you can accept or change.</p>
+      <h2 class="estimator-step-question">Where is your idea right now?</h2>
+      <p class="q-hint-text">Choose the option that describes what you want to achieve. We’ll suggest a fitting service.</p>
       ${renderOptionCards('guidance', guidanceCards, selectedIds, false)}
       ${note}
-      ${state.guidanceAnswer ? '<button type="button" class="btn-est-back" data-estimator-action="change-service">Choose a different service</button>' : ''}
+      ${state.guidanceAnswer ? '<button type="button" class="bp-btn-pill bp-btn-back" data-estimator-action="change-service">Choose a different service</button>' : ''}
     `;
   }
 
-  function renderProjectDetailsStep(service) {
+  function renderProjectTypePage(service) {
     const projectTypes = service.projectTypes.map((title, index) => makeOption(title, '', `type-${index}`, service.icon));
     const typeOtherSelected = state.projectType && state.projectType.title === 'Something else';
     const customTypeField = typeOtherSelected ? renderTextField('estProjectTypeOther', 'TELL US A LITTLE MORE', state.projectTypeOther,
       'Describe the kind of project you have in mind.') : '';
-    const sizeOptions = service.sizeOptions.map(option => ({ ...option, icon: '◈' }));
     return `
-      <h3 class="estimator-step-question">${escapeHtml(service.projectTypeQuestion)}</h3>
-      <p class="q-hint-text">Choose the option that best describes your idea.</p>
+      <h2 class="estimator-step-question">${escapeHtml(service.projectTypeQuestion)}</h2>
+      <p class="q-hint-text">Choose the option that best describes your ${escapeHtml(service.name)} goal.</p>
       ${renderOptionCards('project-type', projectTypes, state.projectType ? [state.projectType.id] : [], false)}
       ${customTypeField}
-      <h3 class="estimator-step-question">${escapeHtml(service.sizeQuestion)}</h3>
-      <p class="q-hint-text">This helps us understand what you have in mind. You can choose “I’m Not Sure” if you would like help.</p>
+      ${state.guidanceAnswer ? '<button type="button" class="bp-btn-pill bp-btn-back" data-estimator-action="change-service">Choose a different service</button>' : ''}
+    `;
+  }
+
+  function renderProjectSizePage(service) {
+    const sizeOptions = service.sizeOptions.map(option => ({ ...option, icon: '◈' }));
+    return `
+      <h2 class="estimator-step-question">${escapeHtml(service.sizeQuestion)}</h2>
+      <p class="q-hint-text">This helps us estimate scope and timeframe. You can choose “I’m Not Sure” if you want help.</p>
       ${renderOptionCards('project-size', sizeOptions, state.projectSize ? [state.projectSize.id] : [], false)}
-      ${state.guidanceAnswer ? '<button type="button" class="btn-est-back" data-estimator-action="change-service">Choose a different service</button>' : ''}
     `;
   }
 
@@ -837,8 +828,8 @@
     const selected = state.features.map(feature => feature.id);
     const hasOther = state.features.some(feature => feature.id === 'other');
     return `
-      <h3 class="estimator-step-question">What would you like your project to include?</h3>
-      <p class="q-hint-text">Choose the things you would like us to help with. You can select more than one option.</p>
+      <h2 class="estimator-step-question">What should it be able to do?</h2>
+      <p class="q-hint-text">Choose what you would like your project to include. You can select more than one option.</p>
       ${renderOptionCards('features', options, selected, true)}
       <div class="est-field-group" id="estOtherFeatureGroup" style="display:${hasOther ? 'flex' : 'none'};">
         <label class="est-field-label" for="estAdditionalFeatureInput">ANYTHING ELSE TO INCLUDE?</label>
@@ -852,38 +843,41 @@
     const isMarketing = service && service.id === 'digital-marketing';
     const options = (isMarketing ? service.timelineOptions : STANDARD_TIMELINES)
       .map((option, index) => ({ ...option, icon: ['⏱️', '📅', '🗓️', '📆', '🎯', '✦'][index % 6] }));
-    const question = isMarketing ? service.timelineQuestion : 'When would you like your project to be ready?';
     const hint = isMarketing
-      ? 'Choose how long you would like to promote your business. This is your preference, not a confirmed campaign duration.'
-      : 'Choose a time that works best for you. We will help you understand what is realistically possible. Your preferred timeline is not a confirmed delivery date.';
+      ? service.timelineQuestion + ' This is your preference, not a confirmed campaign duration.'
+      : 'Choose a launch window that works best for you. We will help confirm what is realistically possible.';
     const warning = getTimelineNotice();
     return `
-      <h3 class="estimator-step-question">${escapeHtml(question)}</h3>
+      <h2 class="estimator-step-question">When do you want to launch?</h2>
       <p class="q-hint-text">${escapeHtml(hint)}</p>
       ${renderOptionCards('timeline', options, state.timeline ? [state.timeline.id] : [], false)}
       ${warning ? `<p class="q-hint-text" role="status">${escapeHtml(warning)}</p>` : ''}
     `;
   }
 
-  function renderBudgetStep(service) {
+  function renderBudgetStep(service, stage) {
     if (service && service.id === 'digital-marketing') {
+      if (stage === 'budget-advertising') {
+        const adOptions = getBudgetOptions(service, 'advertising');
+        return `
+          <h2 class="estimator-step-question">What advertising budget feels comfortable?</h2>
+          <p class="q-hint-text">Advertising money is paid directly to advertising platforms and is separate from our monthly marketing service charges.</p>
+          ${renderOptionCards('budget-advertising', adOptions, state.advertisingBudget ? [state.advertisingBudget.id] : [], false)}
+        `;
+      }
       const marketingOptions = getBudgetOptions(service, 'marketing');
-      const adOptions = getBudgetOptions(service, 'advertising');
       return `
-        <h3 class="estimator-step-question">What budget are you considering?</h3>
-        <p class="q-hint-text">These are your preferences only, not company pricing. Advertising money is paid to advertising platforms and is separate from our marketing service charges.</p>
-        <h4 class="est-field-label">PREFERRED MONTHLY MARKETING SERVICE BUDGET</h4>
+        <h2 class="estimator-step-question">What monthly marketing budget feels comfortable?</h2>
+        <p class="q-hint-text">Choose your preferred monthly marketing service budget range. Next we’ll ask about your ad spend.</p>
         ${renderOptionCards('budget-marketing', marketingOptions, state.marketingBudget ? [state.marketingBudget.id] : [], false)}
-        <h4 class="est-field-label">PREFERRED ADVERTISING BUDGET</h4>
-        ${renderOptionCards('budget-advertising', adOptions, state.advertisingBudget ? [state.advertisingBudget.id] : [], false)}
       `;
     }
 
     const options = getBudgetOptions(service, 'project');
-    const question = service ? service.budgetQuestion : 'What budget would you prefer for your idea?';
+    const hint = service ? `${service.budgetQuestion} This is your planning preference, not a final quote.` : 'This is your planning preference, not a price or quote from our team.';
     return `
-      <h3 class="estimator-step-question">${escapeHtml(question)}</h3>
-      <p class="q-hint-text">This is your planning preference, not a price or quote from our team. It's completely fine if you haven't decided yet.</p>
+      <h2 class="estimator-step-question">What budget feels comfortable?</h2>
+      <p class="q-hint-text">${escapeHtml(hint)}</p>
       ${renderOptionCards('budget', options, state.budget ? [state.budget.id] : [], false)}
     `;
   }
@@ -939,96 +933,133 @@
 
     const estimateContact = state.submitted
       ? `
-        <div class="est-success-state" role="status">
-          <h3 class="est-success-title">Your Project Request Has Been Received!</h3>
-          <p class="est-success-text">Thank you for sharing your idea with Riyadvi. Our team will review your requirements and contact you to discuss the next steps.</p>
-          <button type="button" class="btn-est-reset" data-estimator-action="reset">Start Again</button>
+        <div class="bp-success-box" role="status">
+          <h3 class="bp-subq-title">Your Project Request Has Been Received!</h3>
+          <p class="q-hint-text">Thank you for sharing your project requirements with Riyadvi. Our team has received your boarding pass and will contact you shortly to take your project to the next level.</p>
+          <button type="button" class="bp-btn-pill bp-btn-primary" data-estimator-action="reset">Start again</button>
         </div>
       `
       : `
-        <h3 class="estimator-step-question">Would You Like to Discuss Your Project?</h3>
-        <p class="q-hint-text">Our team can help you refine your idea, answer your questions and prepare a detailed proposal. You can review your estimate without sharing contact details.</p>
-        <form class="est-contact-form" id="estContactForm" novalidate>
+        <div class="bp-subq-label">CONFIRM &amp; SEND TO OUR TEAM</div>
+        <p class="q-hint-text">Share your details below and our dedicated team will contact you shortly to review your requirements and take your project to the next level.</p>
+        <form class="bp-result-form" id="estContactForm" novalidate>
           ${renderTextField('estNameInput', 'YOUR NAME *', state.contact.name, 'Your name')}
           ${renderTextField('estEmailInput', 'EMAIL ADDRESS *', state.contact.email, 'you@example.com', 'email')}
           ${renderTextField('estPhoneInput', 'PHONE NUMBER', state.contact.phone, 'Your phone number', 'tel')}
           ${renderTextField('estCompanyInput', 'COMPANY NAME (OPTIONAL)', state.contact.company, 'Your company')}
-          <p class="q-hint-text" id="estFormError" role="alert" style="display:none;"></p>
-          <button type="submit" class="btn-est-next" id="estDiscussButton">DISCUSS MY PROJECT &rarr;</button>
+          <p class="bp-form-error" id="estFormError" role="alert" style="display:none;"></p>
+          <div class="bp-result-actions">
+            <button type="submit" class="bp-btn-pill bp-btn-primary" id="estDiscussButton">Board my project</button>
+            <button type="button" class="bp-btn-pill bp-btn-back" data-estimator-action="reset">Start again</button>
+          </div>
         </form>
-        <button type="button" class="btn-est-reset" data-estimator-action="reset">Start Again</button>
       `;
 
     return `
-      <h3 class="estimator-step-question">Here's What Your Project Could Look Like</h3>
-      <p class="q-hint-text">Based on your answers, we've prepared an initial overview to help you understand your project and what comes next.</p>
-      <div class="blueprint-spec-list">
-        <div class="spec-row"><span class="spec-label">WHAT YOU NEED</span><span class="spec-val">${escapeHtml(overview.serviceName)}</span></div>
-        <div class="spec-row"><span class="spec-label">PROJECT DETAILS</span><span class="spec-val">${escapeHtml(overview.businessRequirements)}</span></div>
-        <div class="spec-row"><span class="spec-label">PROJECT SIZE</span><span class="spec-val">${escapeHtml(overview.size)}</span></div>
-        <div class="spec-row"><span class="spec-label">PREFERRED TIMELINE</span><span class="spec-val">${escapeHtml(overview.timeline)}</span></div>
-        <div class="spec-row"><span class="spec-label">YOUR BUDGET</span><span class="spec-val">${escapeHtml(overview.budget)}</span></div>
+      <h2 class="estimator-step-question">You are cleared for launch</h2>
+      <p class="q-hint-text">Your boarding pass is stamped and ready. Review your estimate summary below or board your project with our team.</p>
+      <div class="bp-result-summary">
+        <div class="bp-result-metrics">
+          <div class="bp-metric-box">
+            <span class="bp-metric-label">ESTIMATED COST</span>
+            <span class="bp-metric-val">${escapeHtml(estimatedCost)}</span>
+          </div>
+          <div class="bp-metric-box">
+            <span class="bp-metric-label">EXPECTED COMPLETION TIME</span>
+            <span class="bp-metric-val">${escapeHtml(expectedDuration)}</span>
+          </div>
+        </div>
+        <div class="bp-metric-box">
+          <span class="bp-metric-label">SELECTED FEATURES</span>
+          <span class="q-hint-text">${escapeHtml(featuresText)}</span>
+        </div>
+        ${timelineNotice ? `<p class="q-hint-text" role="status">${escapeHtml(timelineNotice)}</p>` : ''}
+        <div class="bp-metric-box">
+          <span class="bp-metric-label">RECOMMENDED NEXT STEPS</span>
+          <ol class="bp-next-steps-list">${nextStepsHtml}</ol>
+        </div>
       </div>
-      <p class="q-hint-text"><strong>Selected features:</strong> ${escapeHtml(featuresText)}</p>
-      <p class="q-hint-text"><strong>Expected Completion Time:</strong> ${escapeHtml(expectedDuration)}</p>
-      ${timelineNotice ? `<p class="q-hint-text" role="status">${escapeHtml(timelineNotice)}</p>` : ''}
-      <p class="q-hint-text"><strong>Estimated Cost:</strong> ${escapeHtml(estimatedCost)}</p>
-      <h4 class="est-field-label">RECOMMENDED NEXT STEPS</h4>
-      <ol class="q-hint-text">${nextStepsHtml}</ol>
-      <p class="q-hint-text">This is an initial estimate based on your selections. The final cost and delivery time will be confirmed after discussing your requirements with our team.</p>
       ${estimateContact}
     `;
   }
 
-  function renderEstimatorStep(stepIndex) {
+  function renderEstimatorStep(stepIndex, requestedSubStage) {
     if (stepIndex < 0 || stepIndex >= estimatorStepsData.length || !slideContainer) return;
     currentStep = stepIndex;
-    const step = estimatorStepsData[stepIndex];
-    if (stepCounter) stepCounter.textContent = `STEP ${stepIndex + 1} OF ${estimatorStepsData.length}`;
-    if (stepCategory) stepCategory.textContent = step.category;
-    if (progressBar) progressBar.style.width = `${((stepIndex + 1) / estimatorStepsData.length) * 100}%`;
+    const service = getService();
+    if (requestedSubStage) {
+      subStage = requestedSubStage;
+    } else if (stepIndex === 1) {
+      subStage = service ? 'details-type' : 'default';
+    } else if (stepIndex === 4) {
+      subStage = service && service.id === 'digital-marketing' ? 'budget-marketing' : 'default';
+    } else {
+      subStage = 'default';
+    }
 
-    renderStepper();
-    slideContainer.classList.remove('slide-in-right');
+    if (stepIndex >= 2) featuresVisited = true;
+    if (stepCounter) {
+      let partSuffix = '';
+      if (stepIndex === 1 && service) {
+        partSuffix = subStage === 'details-size' ? ' · PART 2 OF 2' : ' · PART 1 OF 2';
+      } else if (stepIndex === 4 && service && service.id === 'digital-marketing') {
+        partSuffix = subStage === 'budget-advertising' ? ' · PART 2 OF 2' : ' · PART 1 OF 2';
+      }
+      stepCounter.textContent = stepIndex === 5
+        ? 'BOOK YOUR LAUNCH · APPROVED PASS'
+        : `BOOK YOUR LAUNCH · STEP ${stepIndex + 1} OF 5${partSuffix}`;
+    }
+    if (progressBar) {
+      const pct = stepIndex === 5 ? 100 : ((stepIndex + 1) / 5) * 100;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    slideContainer.classList.remove('is-entering');
     void slideContainer.offsetWidth;
-    slideContainer.classList.add('slide-in-right');
+    slideContainer.classList.add('is-entering');
 
     if (stepIndex === 0) {
-      const serviceOptions = SERVICE_CONFIGS.map(service => ({
-        id: service.id,
-        title: service.name,
-        desc: service.description,
-        icon: service.icon
+      const serviceOptions = SERVICE_CONFIGS.map(item => ({
+        id: item.id,
+        title: item.name,
+        desc: item.description,
+        icon: item.icon
       }));
       serviceOptions.push(makeOption('I’m Not Sure Yet', 'I have an idea but need help choosing the right service.', 'not-sure', '?'));
       slideContainer.innerHTML = `
-        <h3 class="estimator-step-question">${escapeHtml(step.question)}</h3>
+        <h2 class="estimator-step-question">What do you want to build?</h2>
         <p class="q-hint-text">Choose the service that best matches your idea. If you're not sure which one to choose, we can help you decide.</p>
         ${renderOptionCards('service', serviceOptions, state.capability ? [state.capability.id] : [], false)}
       `;
     } else if (stepIndex === 1) {
-      const service = getService();
-      slideContainer.innerHTML = service ? renderProjectDetailsStep(service) : renderGuidanceStep();
+      if (!service) {
+        slideContainer.innerHTML = renderGuidanceStep();
+      } else {
+        slideContainer.innerHTML = subStage === 'details-size'
+          ? renderProjectSizePage(service)
+          : renderProjectTypePage(service);
+      }
     } else if (stepIndex === 2) {
-      slideContainer.innerHTML = renderFeaturesStep(getService());
+      slideContainer.innerHTML = renderFeaturesStep(service);
     } else if (stepIndex === 3) {
-      slideContainer.innerHTML = renderTimelineStep(getService());
+      slideContainer.innerHTML = renderTimelineStep(service);
     } else if (stepIndex === 4) {
-      slideContainer.innerHTML = renderBudgetStep(getService());
+      slideContainer.innerHTML = renderBudgetStep(service, subStage);
     } else {
       slideContainer.innerHTML = renderEstimateStep();
       bindEstimateForm();
     }
 
+    const isFinalBudgetScreen = stepIndex === 4 && (!service || service.id !== 'digital-marketing' || subStage === 'budget-advertising');
     if (backButton) {
-      backButton.style.display = stepIndex > 0 ? 'inline-flex' : 'none';
-      backButton.disabled = state.submitted;
+      backButton.style.display = stepIndex === 5 ? 'none' : 'inline-flex';
+      backButton.disabled = stepIndex === 0 || state.submitted;
     }
     if (nextButton) {
       nextButton.style.display = stepIndex === 5 ? 'none' : 'inline-flex';
-      nextButton.textContent = stepIndex === 4 ? 'VIEW MY ESTIMATE →' : 'CONTINUE →';
-      nextButton.disabled = !canContinue();
+      nextButton.textContent = isFinalBudgetScreen ? 'Print my pass' : 'Continue';
     }
+    updateNextButton();
     updateLiveBlueprint();
   }
 
@@ -1036,14 +1067,17 @@
     if (currentStep === 0) return Boolean(state.capability);
     if (currentStep === 1) {
       if (!getService()) return Boolean(state.guidanceAnswer);
-      return Boolean(state.projectType && state.projectSize);
+      return subStage === 'details-size' ? Boolean(state.projectSize) : Boolean(state.projectType);
     }
     if (currentStep === 3) return Boolean(state.timeline);
     if (currentStep === 4) {
       const service = getService();
-      return service && service.id === 'digital-marketing'
-        ? Boolean(state.marketingBudget && state.advertisingBudget)
-        : Boolean(state.budget);
+      if (service && service.id === 'digital-marketing') {
+        return subStage === 'budget-advertising'
+          ? Boolean(state.advertisingBudget)
+          : Boolean(state.marketingBudget);
+      }
+      return Boolean(state.budget);
     }
     return currentStep === 2;
   }
@@ -1085,7 +1119,8 @@
   }
 
   function updateNextButton() {
-    if (nextButton && currentStep !== 5) nextButton.disabled = !canContinue();
+    const ready = canContinue();
+    if (nextButton && currentStep !== 5) nextButton.disabled = !ready;
   }
 
   function handleOptionClick(card) {
@@ -1193,9 +1228,7 @@
       const field = document.createElement('div');
       field.innerHTML = renderTextField('estProjectTypeOther', 'TELL US A LITTLE MORE', state.projectTypeOther,
         'Describe the kind of project you have in mind.');
-      const sizeHeading = Array.from(slideContainer.querySelectorAll('.estimator-step-question'))
-        .find(heading => heading.textContent === (getService() && getService().sizeQuestion));
-      if (sizeHeading) sizeHeading.before(field.firstElementChild);
+      slideContainer.appendChild(field.firstElementChild);
     }
   }
 
@@ -1214,6 +1247,7 @@
     state.contact = { name: '', email: '', phone: '', company: '' };
     state.submitted = false;
     state.submitting = false;
+    featuresVisited = false;
     estimateReference = createEstimateReference();
     if (footerBar) footerBar.style.display = 'flex';
     renderEstimatorStep(0);
@@ -1221,20 +1255,31 @@
 
   function handleNext() {
     if (!canContinue()) return;
+    const service = getService();
 
-    if (currentStep === 1 && !getService()) {
+    if (currentStep === 1 && !service) {
       const recommendation = getGuidanceRecommendation();
       if (recommendation) {
         state.capability = recommendation;
         clearDependentSelections();
-        renderEstimatorStep(1);
+        renderEstimatorStep(1, 'details-type');
         return;
       }
-      currentStep = 2;
-    } else {
-      currentStep += 1;
+      renderEstimatorStep(2);
+      return;
     }
-    renderEstimatorStep(currentStep);
+
+    if (currentStep === 1 && service && subStage === 'details-type') {
+      renderEstimatorStep(1, 'details-size');
+      return;
+    }
+
+    if (currentStep === 4 && service && service.id === 'digital-marketing' && subStage === 'budget-marketing') {
+      renderEstimatorStep(4, 'budget-advertising');
+      return;
+    }
+
+    renderEstimatorStep(currentStep + 1);
   }
 
   function renderSuccessMessage() {
@@ -1296,7 +1341,7 @@
       selected_service: overview.serviceName,
       selected_project_type: state.projectType ? state.projectType.title : 'Not selected',
       project_size: state.projectSize ? state.projectSize.title : 'Not selected',
-      selected_features: overview.features,
+      selected_features: overview.features.length ? overview.features.join(', ') : 'None selected',
       additional_requirements: [
         state.projectTypeOther.trim(),
         otherFeatureSelected ? state.otherFeature.trim() : ''
@@ -1309,19 +1354,26 @@
       estimated_cost: overview.cost,
       customer_name: name,
       email_address: email,
-      phone_number: phone,
-      company_name: company,
-      submitted_at: new Date().toISOString(),
+      phone_number: phone || 'Not provided',
+      company_name: company || 'Not provided',
+      submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
       enquiry_status: 'New',
       _replyto: email,
       _subject: `[${estimateReference}] Project request: ${overview.serviceName}`
     };
 
     try {
-      if (typeof window.riyadviSendLeadEmail !== 'function') {
-        throw new Error('The project request service is unavailable.');
+      let response;
+      if (typeof window.riyadviSendLeadEmail === 'function') {
+        response = await window.riyadviSendLeadEmail(payload);
+      } else {
+        const res = await fetch('https://formsubmit.co/ajax/info@riyadvisoftwaretechnologies.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _template: 'table', _captcha: 'false', ...payload })
+        });
+        response = await res.json().catch(() => ({}));
       }
-      const response = await window.riyadviSendLeadEmail(payload);
       if (!response || (response.success !== true && response.success !== 'true')) {
         throw new Error('The project request service did not confirm receipt.');
       }
@@ -1391,10 +1443,34 @@
     });
   }
 
+  if (bpPassRows) {
+    bpPassRows.addEventListener('click', event => {
+      const rowBtn = event.target.closest('.bp-pass-row.is-answered');
+      if (!rowBtn || state.submitted) return;
+      const targetStep = Number(rowBtn.dataset.bpStep);
+      if (Number.isInteger(targetStep) && targetStep >= 0 && targetStep <= 4) {
+        renderEstimatorStep(targetStep);
+      }
+    });
+  }
+
   if (nextButton) nextButton.addEventListener('click', handleNext);
   if (backButton) {
     backButton.addEventListener('click', () => {
       if (state.submitted || currentStep === 0) return;
+      const service = getService();
+      if (currentStep === 1 && service && subStage === 'details-size') {
+        renderEstimatorStep(1, 'details-type');
+        return;
+      }
+      if (currentStep === 2 && service) {
+        renderEstimatorStep(1, 'details-size');
+        return;
+      }
+      if (currentStep === 4 && service && service.id === 'digital-marketing' && subStage === 'budget-advertising') {
+        renderEstimatorStep(4, 'budget-marketing');
+        return;
+      }
       renderEstimatorStep(currentStep - 1);
     });
   }
