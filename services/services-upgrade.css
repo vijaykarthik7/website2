@@ -1,0 +1,951 @@
+/* ==========================================================================
+   SERVICES PAGE UPGRADE — ENTERPRISE CAPABILITIES INDEX
+   Preserves existing black-and-gold theme, #rocketScrollStage backdrop,
+   and .d2-disciplines-composer rounded glass shell with refined #D9A62E gold.
+   ========================================================================== */
+
+:root {
+  --svc-gold: #D9A62E;
+  --svc-gold-soft: rgba(217, 166, 46, 0.12);
+  --svc-gold-border: rgba(217, 166, 46, 0.28);
+  --svc-gold-border-strong: rgba(217, 166, 46, 0.56);
+  --svc-surface: rgba(12, 11, 16, 0.80);
+  --svc-surface-inner: rgba(16, 15, 22, 0.78);
+  --svc-text-primary: #F5F2EA;
+  --svc-text-secondary: #C6C1B7;
+  --svc-text-muted: #989389;
+}
+
+/* Main Services Wrapper Refinement */
+.d2-services-universe .d2-disciplines-section {
+  padding: 24px 0 76px;
+  background: transparent;
+  scroll-margin-top: 84px;
+}
+
+.d2-services-universe .d2-disciplines-header {
+  margin: 0 auto 32px;
+  max-width: 820px;
+  text-align: center;
+}
+
+.d2-services-universe .d2-badge {
+  color: #E7C268;
+  background: rgba(217, 166, 46, 0.09);
+  border-color: var(--svc-gold-border);
+  margin-bottom: 18px;
+}
+
+.d2-services-universe .d2-badge-dot {
+  background: var(--svc-gold);
+  box-shadow: 0 0 8px rgba(217, 166, 46, 0.6);
+}
+
+.d2-services-universe .d2-disciplines-headline {
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.d2-services-universe .d2-disciplines-lead {
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-size: clamp(15px, 1.12vw, 16.5px);
+  line-height: 1.62;
+  color: var(--svc-text-secondary);
+  max-width: 64ch;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   PRESERVED 2-COLUMN SERVICE SELECTOR COMPOSER
+   ========================================================================== */
+.d2-services-universe .d2-disciplines-composer {
+  display: grid;
+  grid-template-columns: minmax(340px, 415px) minmax(0, 1fr);
+  gap: 24px;
+  background: var(--svc-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(217, 166, 46, 0.24);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(217, 166, 46, 0.14);
+  align-items: stretch;
+}
+
+/* Left Clickable Service Navigation (10 uniform single-line rows) */
+.d2-services-universe .d2-disciplines-menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  height: 100%;
+}
+
+.d2-services-universe .d2-discipline-tab {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1 1 auto;
+  min-height: 46px;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--svc-text-secondary);
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  width: 100%;
+}
+
+.d2-services-universe .d2-discipline-tab:hover {
+  background: rgba(217, 166, 46, 0.06);
+  border-color: rgba(217, 166, 46, 0.18);
+  color: #FFFFFF;
+  transform: none;
+}
+
+.d2-services-universe .d2-discipline-tab:focus-visible {
+  outline: 2px solid var(--svc-gold);
+  outline-offset: 2px;
+}
+
+.d2-services-universe .d2-discipline-tab.active {
+  background: linear-gradient(90deg, rgba(217, 166, 46, 0.14) 0%, rgba(26, 22, 18, 0.92) 100%);
+  border-color: var(--svc-gold-border-strong);
+  color: #FFFFFF;
+  box-shadow: inset 3px 0 0 var(--svc-gold);
+}
+
+.d2-services-universe .d2-discipline-tab .d2-tab-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--svc-text-muted);
+  margin-right: 0;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.d2-services-universe .d2-discipline-tab.active .d2-tab-num {
+  color: var(--svc-gold);
+}
+
+.d2-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: rgba(217, 166, 46, 0.65);
+  flex-shrink: 0;
+  transition: color 0.22s ease;
+}
+
+.d2-discipline-tab.active .d2-tab-icon,
+.d2-discipline-tab:hover .d2-tab-icon {
+  color: var(--svc-gold);
+}
+
+.d2-tab-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.d2-services-universe .d2-discipline-tab .d2-tab-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.d2-services-universe .d2-discipline-tab .d2-tab-arrow {
+  color: var(--svc-gold);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  flex-shrink: 0;
+}
+
+.d2-services-universe .d2-discipline-tab.active .d2-tab-arrow,
+.d2-services-universe .d2-discipline-tab:hover .d2-tab-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Right Dynamic Detail Panel */
+.d2-services-universe .d2-stage-display {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: radial-gradient(circle at 85% 12%, rgba(217, 166, 46, 0.08) 0%, rgba(14, 13, 19, 0.90) 62%);
+  border: 1px solid rgba(217, 166, 46, 0.22);
+  border-radius: 14px;
+  padding: clamp(22px, 2.5vw, 32px);
+  box-shadow: inset 0 1px 0 rgba(217, 166, 46, 0.12);
+  min-height: 490px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+.d2-services-universe .d2-stage-display.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.svc-stage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(217, 166, 46, 0.14);
+}
+
+.svc-stage-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.svc-stage-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--svc-gold);
+}
+
+.svc-stage-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--svc-gold-border);
+  background: rgba(217, 166, 46, 0.08);
+  color: var(--svc-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.svc-stage-icon-box svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.d2-services-universe .d2-stage-headline {
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.d2-services-universe .d2-stage-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.48;
+  color: #E7C268;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.d2-services-universe .d2-stage-body {
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-size: 14.75px;
+  line-height: 1.66;
+  color: var(--svc-text-secondary);
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* Two-Column Breakdown: What We Build & Engineering Approach */
+.svc-stage-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(217, 166, 46, 0.14);
+}
+
+.svc-stage-block {
+  min-width: 0;
+}
+
+.svc-stage-block--approach {
+  padding-left: 24px;
+  border-left: 1px solid rgba(217, 166, 46, 0.14);
+}
+
+.svc-block-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--svc-gold);
+}
+
+.svc-block-label svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.svc-build-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.svc-build-list li {
+  position: relative;
+  padding-left: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.75px;
+  line-height: 1.48;
+  color: #EAE6DC;
+}
+
+.svc-build-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--svc-gold);
+}
+
+.svc-approach-text {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.75px;
+  line-height: 1.62;
+  color: var(--svc-text-secondary);
+}
+
+/* Technologies Row inside Active Service Panel */
+.svc-stage-tech {
+  padding-top: 16px;
+  border-top: 1px solid rgba(217, 166, 46, 0.14);
+}
+
+.svc-tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.svc-tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(217, 166, 46, 0.2);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #F0ECE2;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.svc-tech-chip:hover {
+  border-color: var(--svc-gold);
+  background: rgba(217, 166, 46, 0.09);
+}
+
+.svc-tech-chip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--svc-gold);
+}
+
+.svc-tech-chip svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* CTA Row */
+.d2-services-universe .d2-stage-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(217, 166, 46, 0.14);
+}
+
+.svc-stage-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.d2-services-universe .d2-btn-primary {
+  background: linear-gradient(135deg, #E8C05A 0%, #D9A62E 58%, #B9861B 100%);
+  color: #09080C;
+  border: 1px solid rgba(247, 224, 152, 0.52);
+  box-shadow: 0 4px 20px rgba(217, 166, 46, 0.24);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 11px 22px;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.d2-services-universe .d2-btn-primary:hover {
+  background: linear-gradient(135deg, #F3D174 0%, #E0B240 60%, #C99524 100%);
+  box-shadow: 0 8px 26px rgba(217, 166, 46, 0.36);
+}
+
+.svc-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #E7C268;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(217, 166, 46, 0.22);
+  background: rgba(217, 166, 46, 0.05);
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.svc-secondary-link[hidden] {
+  display: none !important;
+}
+
+.svc-secondary-link:hover {
+  border-color: var(--svc-gold);
+  background: rgba(217, 166, 46, 0.14);
+  color: #FFFFFF;
+}
+
+.svc-stage-note {
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--svc-text-muted);
+}
+
+/* Hide legacy duplicate mobile cards (upgraded composer handles mobile cleanly) */
+.d2-services-universe .d2-disciplines-mobile-stack {
+  display: none !important;
+}
+
+/* ==========================================================================
+   ADDITIONAL BANDS: A. APPROACH · B. TECHNOLOGIES · C. WHY CHOOSE US
+   ========================================================================== */
+.svc-extra-band {
+  position: relative;
+  padding: clamp(56px, 6.5vw, 88px) 0;
+  border-top: 1px solid rgba(217, 166, 46, 0.14);
+  background: linear-gradient(180deg, rgba(8, 7, 11, 0.62) 0%, rgba(11, 10, 15, 0.72) 100%);
+  scroll-margin-top: 84px;
+}
+
+.svc-band-header {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.svc-band-title {
+  font-family: 'Space Grotesk', var(--font-heading), sans-serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0 0 12px;
+}
+
+.svc-band-lead {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(14.5px, 1.12vw, 16px);
+  line-height: 1.65;
+  color: var(--svc-text-secondary);
+  margin: 0;
+}
+
+/* A. Our Development Approach (5 Connected Steps — Hairline Minimalism) */
+.svc-approach-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 28px;
+}
+
+.svc-approach-grid::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(217, 166, 46, 0.18) 0%, rgba(217, 166, 46, 0.52) 50%, rgba(217, 166, 46, 0.18) 100%);
+  z-index: 0;
+}
+
+.svc-approach-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.svc-approach-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0D0C11;
+  border: 1px solid var(--svc-gold-border-strong);
+  color: var(--svc-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -28px;
+  box-shadow: 0 0 0 6px rgba(9, 8, 12, 0.86);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.svc-approach-step:hover .svc-approach-node {
+  transform: translateY(-2px);
+  background: rgba(217, 166, 46, 0.14);
+  border-color: var(--svc-gold);
+}
+
+.svc-approach-node svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svc-approach-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--svc-gold);
+}
+
+.svc-approach-step h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.svc-approach-step p {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.75px;
+  line-height: 1.6;
+  color: var(--svc-text-secondary);
+}
+
+/* B. Technologies & Innovation (Grouped Actual Brand Vector Logos) */
+.svc-tech-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.svc-tech-group {
+  border-radius: 14px;
+  background: rgba(14, 13, 19, 0.72);
+  border: 1px solid rgba(217, 166, 46, 0.18);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.svc-tech-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(217, 166, 46, 0.12);
+}
+
+.svc-tech-group-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.svc-tech-group-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svc-gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.svc-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.svc-logo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+.svc-logo-item:hover {
+  border-color: rgba(217, 166, 46, 0.44);
+  background: rgba(217, 166, 46, 0.06);
+  transform: translateY(-2px);
+}
+
+.svc-logo-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.svc-logo-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.svc-logo-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #EAE6DC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* C. Why Choose Our Services (Clean Minimal 5-Pillar Grid — No Clutter) */
+.svc-why-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.svc-why-item {
+  padding-top: 20px;
+  border-top: 1px solid rgba(217, 166, 46, 0.22);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s ease;
+}
+
+.svc-why-item::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 36px;
+  height: 2px;
+  background: var(--svc-gold);
+}
+
+.svc-why-item:hover {
+  border-top-color: rgba(217, 166, 46, 0.5);
+}
+
+.svc-why-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--svc-gold-border);
+  background: rgba(217, 166, 46, 0.08);
+  color: var(--svc-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svc-why-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svc-why-item h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #FFFFFF;
+}
+
+.svc-why-item p {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--svc-text-secondary);
+}
+
+/* Scroll Fade-Up Reveal */
+.svc-reveal-ready .svc-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--svc-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--svc-delay, 0ms);
+}
+
+.svc-reveal-ready .svc-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bottom Consultation CTA Section polish */
+.d2-services-universe .d2-cta-box {
+  border-color: rgba(217, 166, 46, 0.28);
+  background: rgba(14, 13, 19, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET (<= 1120px) & MOBILE (<= 980px / <= 640px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .d2-services-universe .d2-disciplines-composer {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  /* Compact horizontal scrollable selector on mobile & tablet */
+  .d2-services-universe .d2-disciplines-menu {
+    flex-direction: row;
+    justify-content: flex-start;
+    height: auto;
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+    gap: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 166, 46, 0.4) transparent;
+  }
+
+  .d2-services-universe .d2-discipline-tab {
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(217, 166, 46, 0.16);
+    scroll-snap-align: start;
+    font-size: 13px;
+  }
+
+  .d2-services-universe .d2-discipline-tab.active {
+    box-shadow: none;
+    border-color: var(--svc-gold);
+    background: rgba(217, 166, 46, 0.16);
+  }
+
+  .d2-services-universe .d2-discipline-tab .d2-tab-arrow {
+    display: none;
+  }
+
+  .svc-approach-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-top: 0;
+  }
+
+  .svc-approach-grid::before {
+    display: none;
+  }
+
+  .svc-approach-node {
+    margin-top: 0;
+    box-shadow: none;
+  }
+
+  .svc-why-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .d2-services-universe .d2-stage-display {
+    min-height: auto;
+    padding: 22px 18px;
+  }
+
+  .svc-stage-columns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .svc-stage-block--approach {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: none;
+    border-top: 1px solid rgba(217, 166, 46, 0.14);
+  }
+
+  .svc-tech-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .svc-approach-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .svc-approach-step {
+    padding-left: 58px;
+    min-height: 44px;
+  }
+
+  .svc-approach-node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+  }
+
+  .svc-logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-why-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .d2-services-universe .d2-disciplines-composer {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .svc-stage-head {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .svc-stage-cta-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .svc-secondary-link {
+    justify-content: center;
+  }
+
+  .svc-tech-group {
+    padding: 18px;
+  }
+
+  .svc-logo-name {
+    font-size: 12.25px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .d2-services-universe .d2-stage-display,
+  .d2-services-universe .d2-discipline-tab,
+  .svc-reveal-ready .svc-reveal {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

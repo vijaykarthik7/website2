@@ -841,8 +841,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const earthTrajectoryLabel = document.getElementById('earthTrajectoryLabel');
 
   const guardianSectionEl = document.getElementById('guardian');
+  const guardianFinalCtaEl = document.getElementById('guardianFinalCta');
+  const industryCtaEndEl = document.getElementById('industryCta');
   const earthStartEl = industriesSectionEl || guardianSectionEl;
-  const earthEndEl = guardianSectionEl || industriesSectionEl;
+  const earthEndEl = guardianFinalCtaEl || guardianSectionEl || industryCtaEndEl || industriesSectionEl;
 
   if (earthCanvas && earthStartEl) {
     const eCtx = earthCanvas.getContext('2d');

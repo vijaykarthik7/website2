@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Services | Riyadvi Software Technologies</title>
-  <meta name="description" content="Explore Riyadvi’s nine engineering and design disciplines — web, custom software, mobile apps, e-commerce, game dev, AR/VR, UI/UX, 3D modeling, and digital marketing.">
+  <meta name="description" content="Explore Riyadvi’s ten enterprise IT service categories — web development, custom software, mobile apps, e-commerce, game development, AI & ML, cloud & DevOps, UI/UX design, data analytics & BI, and software testing & QA.">
   <meta name="keywords"
     content="Riyadvi Software Technologies, Riyadvi Guardian, Web Development Chennai, Custom Software India, Digital Growth Partner, Mobile App Development, AR VR 3D Modeling">
   <link rel="icon" type="image/png" href="/assets/riyadvilogo.png">
@@ -25,7 +25,7 @@
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="Services | Riyadvi Software Technologies">
-  <meta property="og:description" content="Explore Riyadvi’s nine engineering and design disciplines — web, custom software, mobile apps, e-commerce, game dev, AR/VR, UI/UX, 3D modeling, and digital marketing.">
+  <meta property="og:description" content="Explore Riyadvi’s ten enterprise IT service categories — web development, custom software, mobile apps, e-commerce, game development, AI & ML, cloud & DevOps, UI/UX design, data analytics & BI, and software testing & QA.">
   <meta property="og:image" content="/assets/riyadvilogo.png">
   <meta property="og:url" content="https://riyadvisoftwaretechnologies.com/services">
   <meta property="og:type" content="website">
@@ -40,6 +40,7 @@
 
   <link rel="stylesheet" href="/styles.css?v=11.7">
   <link rel="stylesheet" href="/services/design2/services-design2.css?v=10.1">
+  <link rel="stylesheet" href="/services/services-upgrade.css?v=1.3">
   
   <link rel="stylesheet" href="/chatbot.css?v=2.0">
   <link rel="stylesheet" href="/company-sections.css?v=1.3">
@@ -282,7 +283,7 @@
     <section class="section-capabilities d2-services-universe" id="services">
 
       <!-- ==========================================================================
-           PART 1: NINE DISCIPLINES INTERACTIVE COMPOSER
+           PART 1: TEN SERVICES INTERACTIVE SELECTOR
            ========================================================================== -->
       <div class="d2-disciplines-section" id="disciplines">
         <div class="d2-container">
@@ -291,202 +292,150 @@
               <span class="d2-badge-dot"></span>
               SERVICES &middot; CAPABILITY INDEX
             </span>
-            <h2 class="d2-disciplines-headline">Explore <span
-                class="hero-serif-accent svc-amber-serif">Our Services</span></h2>
+            <h1 class="d2-disciplines-headline">Technology Solutions That <span
+                class="hero-serif-accent svc-amber-serif">Move Businesses Forward.</span></h1>
             <p class="d2-disciplines-lead">
-              Select a discipline below to examine our engineering philosophy, business problem framing, delivery
-              architectures, and research perspectives.
+              We combine innovative technologies, engineering expertise, and strategic thinking to build digital solutions that
+              solve real-world business challenges.
             </p>
           </div>
 
-          <!-- Desktop 2-Part Interactive Composer -->
+          <!-- Preserved 2-Column Interactive Service Selector -->
           <div class="d2-disciplines-composer">
-            <!-- Left Menu -->
-            <div class="d2-disciplines-menu" role="tablist" aria-label="Service disciplines list">
-              <button class="d2-discipline-tab active" data-index="0" role="tab" aria-selected="true">
-                <span class="d2-tab-num">01</span>
-                <span class="d2-tab-name">Web Development</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="1" role="tab" aria-selected="false">
-                <span class="d2-tab-num">02</span>
-                <span class="d2-tab-name">Custom Software Development</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="2" role="tab" aria-selected="false">
-                <span class="d2-tab-num">03</span>
-                <span class="d2-tab-name">Mobile App Development</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="3" role="tab" aria-selected="false">
-                <span class="d2-tab-num">04</span>
-                <span class="d2-tab-name">E-Commerce Solutions</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="4" role="tab" aria-selected="false">
-                <span class="d2-tab-num">05</span>
-                <span class="d2-tab-name">Game Development</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="5" role="tab" aria-selected="false">
-                <span class="d2-tab-num">06</span>
-                <span class="d2-tab-name">AR/VR Development</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="6" role="tab" aria-selected="false">
-                <span class="d2-tab-num">07</span>
-                <span class="d2-tab-name">UI/UX Design</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="7" role="tab" aria-selected="false">
-                <span class="d2-tab-num">08</span>
-                <span class="d2-tab-name">3D Modeling</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-              <button class="d2-discipline-tab" data-index="8" role="tab" aria-selected="false">
-                <span class="d2-tab-num">09</span>
-                <span class="d2-tab-name">Digital Marketing</span>
-                <span class="d2-tab-arrow">&rarr;</span>
-              </button>
-            </div>
+            <!-- Left Clickable Service Navigation (populated with 01–10 by services-upgrade.js) -->
+            <div class="d2-disciplines-menu" id="svcMenu" role="tablist" aria-label="Service categories"></div>
 
-            <!-- Right Display Stage -->
-            <div class="d2-stage-display" id="d2StageDisplay">
-              <h3 class="d2-stage-headline d2-stage-title" id="d2StageTitle">Web Development</h3>
+            <!-- Right Dynamic Service Detail Panel -->
+            <div class="d2-stage-display" id="d2StageDisplay" role="tabpanel" aria-live="polite">
+              <div class="svc-stage-head">
+                <div class="svc-stage-head-left">
+                  <span class="svc-stage-kicker" id="svcStageKicker">SERVICE 01 OF 10</span>
+                  <h2 class="d2-stage-headline d2-stage-title" id="d2StageTitle">Web Development</h2>
+                </div>
+                <span class="svc-stage-icon-box" id="svcStageIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                    <path d="M2 12h20"/>
+                  </svg>
+                </span>
+              </div>
 
               <p class="d2-stage-quote" id="d2StageQuote">
-                &ldquo;Digital experiences built to do more than look good.&rdquo;
+                &ldquo;High-speed web platforms engineered for conversion, clarity, and scale.&rdquo;
               </p>
 
               <p class="d2-stage-body d2-stage-desc" id="d2StageBody">
-                Connecting information architecture, edge rendering, and sub-second execution into web applications that
-                serve as high-performing digital flagships.
+                We design and build resilient websites, customer portals, and full-stack web applications that represent your brand credibly while handling real operational traffic. Every platform is structured for fast loading, clean SEO semantics, and effortless team updates.
               </p>
 
-              <div class="d2-stage-meta">
-                <div class="d2-meta-col">
-                  <span class="d2-meta-label">DELIVERY ARCHITECTURES</span>
-                  <ul class="d2-meta-list" id="d2StageArchitectures">
-                    <li>Headless Storefronts &amp; Edge Middleware</li>
-                    <li>Next.js App Router &amp; React Server Components</li>
-                    <li>Sub-second LCP Performance Tuning</li>
-                    <li>Enterprise API &amp; Microservice Orchestration</li>
-                  </ul>
+              <div class="svc-stage-columns">
+                <div class="svc-stage-block">
+                  <h3 class="svc-block-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                      <polyline points="2 17 12 22 22 17"/>
+                      <polyline points="2 12 12 17 22 12"/>
+                    </svg>
+                    <span>What We Build</span>
+                  </h3>
+                  <ul class="svc-build-list" id="d2StageArchitectures"></ul>
                 </div>
-                <div class="d2-meta-col">
-                  <span class="d2-meta-label">BUSINESS PROBLEM FRAMING</span>
-                  <p style="font-size: 13.5px; color: var(--d2-text-secondary); line-height: 1.55;" id="d2StageProblem">
-                    When slow page speed, brittle legacy CMS systems, or poor core web vitals hinder enterprise pipeline
-                    conversion and brand authority.
-                  </p>
+                <div class="svc-stage-block svc-stage-block--approach">
+                  <h3 class="svc-block-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                    </svg>
+                    <span>Our Engineering Approach</span>
+                  </h3>
+                  <p class="svc-approach-text" id="d2StageProblem"></p>
                 </div>
+              </div>
+
+              <div class="svc-stage-tech">
+                <h3 class="svc-block-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  <span>Technologies We Work With</span>
+                </h3>
+                <div class="svc-tech-chips" id="svcStageTechChips"></div>
               </div>
 
               <div class="d2-stage-action">
-                <a href="/services/web-development" class="d2-btn d2-btn-primary d2-stage-link" id="d2StageLink">
-                  <span>Explore Web Development</span>
-                  <span class="d2-btn-arrow">&rarr;</span>
-                </a>
-                <span style="font-size: 12.5px; color: var(--d2-text-muted);">
-                  Detailed Architecture &middot; Case Studies &middot; Tech Stack
-                </span>
+                <div class="svc-stage-cta-group">
+                  <a href="/contact?service=web-development" class="d2-btn d2-btn-primary d2-stage-link" id="d2StageLink">
+                    <span>Consult on Web Development</span>
+                    <span class="d2-btn-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a href="/services/web-development" class="svc-secondary-link" id="svcStageDetailLink">
+                    <span>Full Web Development Page</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+                <span class="svc-stage-note">Tailored Scope &middot; Transparent Milestones</span>
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          <!-- Mobile Stacked Cards (Visible only on mobile) -->
-          <div class="d2-disciplines-mobile-stack">
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Web Development</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Digital experiences built
-                to do more than look good.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">Connecting information architecture, edge
-                rendering, and sub-second execution into web applications.</p>
-              <a href="/services/web-development" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore Web Development &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Custom Software Development
-              </h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Software that follows the
-                way your business actually works.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">Resilient distributed systems engineered
-                around proprietary operational workflows.</p>
-              <a href="/services/custom-software-development" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore Custom Software &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Mobile App Development</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Useful experiences
-                designed for the devices people carry every day.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">Native iOS and Android platforms engineered
-                for tactile responsiveness and offline resilience.</p>
-              <a href="/services/mobile-app-development" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore Mobile Apps &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">E-Commerce Solutions</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Connected shopping
-                experiences from discovery to delivery.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">Headless storefronts, zero-friction
-                checkouts, and real-time inventory management.</p>
-              <a href="/services/ecommerce-solutions" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore E-Commerce &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Game Development</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Interactive worlds shaped
-                by imagination, mechanics, and engineering.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">2D/3D gameplay mechanics, real-time physics
-                engines, and multiplayer networks.</p>
-              <a href="/services/game-development" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore Game Development &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">AR/VR Development</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Digital experiences that
-                move beyond the boundaries of a screen.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">Mixed-reality environments, spatial
-                computing, and digital twins for professional training.</p>
-              <a href="/services/ar-vr-development" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore AR/VR &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">UI/UX Design</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Thoughtful interactions
-                that make complex experiences feel natural.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">User research, atomic design systems, and
-                interaction design that clarifies complexity.</p>
-              <a href="/services/ui-ux-design" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore UI/UX Design &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">3D Modeling</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Giving ideas form,
-                dimension, and a sense of reality.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">Hard-surface modeling, PBR texturing, and
-                optimized geometry for real-time WebGL.</p>
-              <a href="/services/3d-modeling" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore 3D Modeling &rarr;</a>
-            </div>
-
-            <div class="d2-discipline-mobile-card">
-              <h3 style="font-family: var(--d2-font-serif); font-size: 24px; color: #FFF;">Digital Marketing</h3>
-              <p style="font-size: 14.5px; font-style: italic; color: var(--d2-gold);">&ldquo;Connecting meaningful
-                messages with the people they are meant to reach.&rdquo;</p>
-              <p style="font-size: 14px; color: var(--d2-text-secondary);">Technical SEO, Generative Engine
-                Optimization, and attribution-driven performance campaigns.</p>
-              <a href="/services/digital-marketing" class="d2-btn d2-btn-primary"
-                style="width: 100%; font-size: 13px;">Explore Digital Marketing &rarr;</a>
-            </div>
+      <!-- ==========================================================================
+           PART 2A: OUR DEVELOPMENT APPROACH
+           ========================================================================== -->
+      <div class="svc-extra-band" id="developmentApproach">
+        <div class="d2-container">
+          <div class="svc-band-header svc-reveal">
+            <span class="d2-badge">
+              <span class="d2-badge-dot"></span>
+              PROCESS &middot; DELIVERY MODEL
+            </span>
+            <h2 class="svc-band-title">Our Development <span class="hero-serif-accent svc-amber-serif">Approach</span></h2>
+            <p class="svc-band-lead">
+              A structured five-stage lifecycle that keeps technical execution predictable, transparent, and anchored to measurable business outcomes.
+            </p>
           </div>
+          <div class="svc-approach-grid" id="svcApproachGrid"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           PART 2B: TECHNOLOGIES & INNOVATION
+           ========================================================================== -->
+      <div class="svc-extra-band" id="technologies">
+        <div class="d2-container">
+          <div class="svc-band-header svc-reveal">
+            <span class="d2-badge">
+              <span class="d2-badge-dot"></span>
+              STACK &middot; MODERN TOOLING
+            </span>
+            <h2 class="svc-band-title">Technologies &amp; <span class="hero-serif-accent svc-amber-serif">Innovation</span></h2>
+            <p class="svc-band-lead">
+              Proven frameworks, cloud infrastructure, data platforms, and AI tooling selected for maintainability, security, and long-term performance.
+            </p>
+          </div>
+          <div class="svc-tech-groups" id="svcTechGroups"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           PART 2C: WHY CHOOSE OUR SERVICES
+           ========================================================================== -->
+      <div class="svc-extra-band" id="whyChooseUs">
+        <div class="d2-container">
+          <div class="svc-band-header svc-reveal">
+            <span class="d2-badge">
+              <span class="d2-badge-dot"></span>
+              PARTNERSHIP &middot; STANDARDS
+            </span>
+            <h2 class="svc-band-title">Why Choose <span class="hero-serif-accent svc-amber-serif">Our Services</span></h2>
+            <p class="svc-band-lead">
+              Engineering principles built around business clarity, dependable architecture, open communication, and continuous post-launch support.
+            </p>
+          </div>
+          <div class="svc-why-grid" id="svcWhyGrid"></div>
         </div>
       </div>
 
@@ -569,7 +518,7 @@
   <!-- Lenis Smooth Inertial Scroll -->
   <script src="/assets/lenis.min.js"></script>
   <script src="/script.js?v=10.7"></script>
-  <script src="/services/design2/services-design2.js?v=10.2"></script>
+  <script src="/services/services-upgrade.js?v=1.1"></script>
   
   <script src="/chatbot.js?v=2.2"></script>
 </body>

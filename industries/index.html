@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Industries We Serve | Riyadvi Software Technologies</title>
-  <meta name="description" content="Tailored software architecture, web platforms, and AI automation for Healthcare, FinTech, E-Commerce, Real Estate, Education, and Manufacturing.">
+  <meta name="description" content="Enterprise industry solutions across Real Estate, Healthcare, Education, Retail, E-Commerce, Sports & Fitness, Professional Services, Startups, Manufacturing, and Banking & Finance.">
   <meta name="keywords"
     content="Riyadvi Software Technologies, Riyadvi Guardian, Web Development Chennai, Custom Software India, Digital Growth Partner, Mobile App Development, AR VR 3D Modeling">
   <link rel="icon" type="image/png" href="/assets/riyadvilogo.png">
@@ -25,7 +25,7 @@
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="Industries We Serve | Riyadvi Software Technologies">
-  <meta property="og:description" content="Tailored software architecture, web platforms, and AI automation for Healthcare, FinTech, E-Commerce, Real Estate, Education, and Manufacturing.">
+  <meta property="og:description" content="Enterprise industry solutions across Real Estate, Healthcare, Education, Retail, E-Commerce, Sports & Fitness, Professional Services, Startups, Manufacturing, and Banking & Finance.">
   <meta property="og:image" content="/assets/riyadvilogo.png">
   <meta property="og:url" content="https://riyadvisoftwaretechnologies.com/industries">
   <meta property="og:type" content="website">
@@ -39,6 +39,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="/styles.css?v=11.0">
+  <link rel="stylesheet" href="/industries/industries-upgrade.css?v=1.4">
   
   <link rel="stylesheet" href="/chatbot.css?v=2.0">
   <link rel="stylesheet" href="/company-sections.css?v=1.3">
@@ -278,96 +279,28 @@
       <div class="earth-ambient-glow" id="earthAmbientGlow"></div>
     </div>
 
-    <section class="section-industries" id="industries">
-      <!-- Animated WebGL Cosmic Shader Background (Disabled per request to remove orange moving background) -->
-      <!-- <canvas id="industryShaderCanvas" class="industry-shader-bg"></canvas> -->
-
+    <!-- ==========================================================================
+         1. INTERACTIVE INDUSTRY ECOSYSTEM (Pure Globe Backdrop — Zero Extra BG)
+         ========================================================================== -->
+    <section class="section-industries" id="industries" data-ind-upgraded="true">
       <div class="section-container">
         <div class="design-title-group industries-header-left">
           <span class="sub-badge">INDUSTRY DOMAIN MASTERY</span>
-          <h2 class="section-title">Interactive Industry <span class="hero-serif-accent ind-cyan-serif">Ecosystem</span>
-          </h2>
-          <p class="section-subtitle">Tailored technology stacks and growth models designed for specialized market
-            verticals.</p>
+          <h1 class="section-title">Interactive Industry <span class="hero-serif-accent ind-cyan-serif">Ecosystem</span>
+          </h1>
+          <p class="section-subtitle">Explore how Riyadvi solves real operational challenges across ten specialized
+            industries with tailored digital workflows, applications, and use cases.</p>
         </div>
 
-        <!-- NEW 2-COLUMN LAYOUT: NUMBERED INDEX + FLOATING HUD STAGE -->
-        <div class="industry-hud-layout" id="industryHudLayout">
+        <div class="industry-hud-layout" id="indUpgHudLayout">
+          <!-- LEFT COLUMN: 10-Industry Selector -->
+          <div class="industry-index-col" role="tablist" aria-label="Industry Verticals" id="indUpgIndexCol"></div>
 
-          <!-- LEFT COLUMN: Numbered Index List -->
-          <div class="industry-index-col" role="tablist" aria-label="Industry Verticals" id="industryIndexCol">
-            <button type="button" class="industry-index-row active" role="tab" id="indTab-0" aria-selected="true"
-              tabindex="0" data-index="0">
-              <div class="industry-index-left">
-                <span class="industry-index-num">01</span>
-                <span class="industry-index-name">Real Estate</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="industry-index-row" role="tab" id="indTab-1" aria-selected="false"
-              tabindex="-1" data-index="1">
-              <div class="industry-index-left">
-                <span class="industry-index-num">02</span>
-                <span class="industry-index-name">Healthcare</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="industry-index-row" role="tab" id="indTab-2" aria-selected="false"
-              tabindex="-1" data-index="2">
-              <div class="industry-index-left">
-                <span class="industry-index-num">03</span>
-                <span class="industry-index-name">Education</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="industry-index-row" role="tab" id="indTab-3" aria-selected="false"
-              tabindex="-1" data-index="3">
-              <div class="industry-index-left">
-                <span class="industry-index-num">04</span>
-                <span class="industry-index-name">Retail</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="industry-index-row" role="tab" id="indTab-4" aria-selected="false"
-              tabindex="-1" data-index="4">
-              <div class="industry-index-left">
-                <span class="industry-index-num">05</span>
-                <span class="industry-index-name">E-Commerce</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="industry-index-row" role="tab" id="indTab-5" aria-selected="false"
-              tabindex="-1" data-index="5">
-              <div class="industry-index-left">
-                <span class="industry-index-num">06</span>
-                <span class="industry-index-name">Sports & Fitness</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="industry-index-row" role="tab" id="indTab-6" aria-selected="false"
-              tabindex="-1" data-index="6">
-              <div class="industry-index-left">
-                <span class="industry-index-num">07</span>
-                <span class="industry-index-name">Professional Services</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="industry-index-row" role="tab" id="indTab-7" aria-selected="false"
-              tabindex="-1" data-index="7">
-              <div class="industry-index-left">
-                <span class="industry-index-num">08</span>
-                <span class="industry-index-name">Startups</span>
-              </div>
-              <span class="industry-index-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-
-          <!-- RIGHT COLUMN: Stage over the globe (660px relative stage) -->
-          <div class="industry-stage-col" id="industryStageCol">
-            <!-- Dashed Gold Leader Line SVG -->
-            <svg class="industry-leader-svg" id="industryLeaderSvg" aria-hidden="true">
+          <!-- RIGHT COLUMN: Globe Signal Nodes + Floating HUD Card -->
+          <div class="industry-stage-col" id="indUpgStageCol">
+            <svg class="industry-leader-svg" id="indUpgLeaderSvg" aria-hidden="true">
               <defs>
-                <filter id="leaderGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <filter id="indUpgLeaderGlow" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="2.5" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
@@ -375,74 +308,171 @@
                   </feMerge>
                 </filter>
               </defs>
-              <path id="industryLeaderPath" class="industry-leader-path" d="" />
-              <circle id="industryLeaderEndDot" class="industry-leader-end-dot" cx="0" cy="0" r="3.5" />
+              <path id="indUpgLeaderPath" class="industry-leader-path" d="" style="filter: url(#indUpgLeaderGlow);" />
+              <circle id="indUpgLeaderEndDot" class="industry-leader-end-dot" cx="-999" cy="-999" r="3.5" />
             </svg>
 
-            <!-- Signal Nodes Layer (10 gold dots over globe) -->
-            <div class="industry-nodes-layer" id="industryNodesLayer">
-              <!-- Rendered by JS -->
-            </div>
+            <div class="industry-nodes-layer" id="indUpgNodesLayer"></div>
 
-            <!-- Floating HUD Card (bottom-right of stage, width up to 500px) -->
-            <div class="industry-hud-card" id="industryHudCard" role="region" aria-live="polite">
-              <!-- Gold Corner Brackets -->
+            <div class="industry-hud-card" id="indUpgHudCard" role="tabpanel" aria-live="polite">
               <span class="hud-bracket hud-bracket-tl" aria-hidden="true"></span>
               <span class="hud-bracket hud-bracket-br" aria-hidden="true"></span>
 
-              <div class="hud-card-inner" id="hudCardInner">
-                <!-- 1. Label row -->
-                <div class="hud-label-row">
-                  <span class="hud-sector-tag" id="hudSectorTag">SECTOR 01 REAL ESTATE</span>
-                  <span class="hud-counter-tag" id="hudCounterTag">01 / 10</span>
+              <div class="hud-visual-band">
+                <img class="hud-visual-img" id="indHudVisualImg" src="/assets/industries/ind-01-real-estate.jpg"
+                  alt="Real Estate application visual">
+                <div class="hud-visual-scrim" aria-hidden="true"></div>
+                <div class="hud-visual-overlay-row">
+                  <span class="hud-sector-tag" id="indHudSectorTag">SECTOR 01 REAL ESTATE</span>
+                  <span class="hud-counter-tag" id="indHudCounterTag">01 / 10</span>
                 </div>
+              </div>
 
-                <!-- 2. Title -->
-                <h3 class="hud-card-title" id="hudCardTitle">Real Estate Digital Infrastructure</h3>
+              <div class="hud-card-inner" id="indUpgHudInner">
+                <h2 class="hud-card-title" id="indHudTitle">Real Estate Digital Infrastructure</h2>
+                <p class="hud-card-desc" id="indHudDesc"></p>
 
-                <!-- 3. Description -->
-                <p class="hud-card-desc" id="hudCardDesc">
-                  Virtual 3D property tours, dynamic CRM lead capture, MLS integration, and automated WhatsApp
-                  inspection booking engines built to convert high-net-worth real estate buyers.
-                </p>
-
-                <!-- 4. Divider, RECOMMENDED STACK, and 2x2 grid -->
-                <div class="hud-stack-block">
-                  <div class="hud-stack-divider"></div>
-                  <span class="hud-stack-label">RECOMMENDED STACK</span>
-                  <div class="hud-stack-grid" id="hudStackGrid">
-                    <div class="hud-stack-item"><span class="hud-stack-bullet"
-                        aria-hidden="true">&#10022;</span><span>3D WebGL Virtual Walkthrough</span></div>
-                    <div class="hud-stack-item"><span class="hud-stack-bullet"
-                        aria-hidden="true">&#10022;</span><span>Next.js Headless</span></div>
-                    <div class="hud-stack-item"><span class="hud-stack-bullet"
-                        aria-hidden="true">&#10022;</span><span>Automated CRM Routing</span></div>
-                    <div class="hud-stack-item"><span class="hud-stack-bullet"
-                        aria-hidden="true">&#10022;</span><span>WhatsApp Funnel API</span></div>
+                <div class="hud-dual-grid">
+                  <div class="hud-dual-col">
+                    <span class="hud-mini-label">BUSINESS CHALLENGE</span>
+                    <p class="hud-dual-text" id="indHudChallenge"></p>
+                  </div>
+                  <div class="hud-dual-col">
+                    <span class="hud-mini-label hud-mini-label--opp">DIGITAL OPPORTUNITY</span>
+                    <p class="hud-dual-text" id="indHudOpportunity"></p>
                   </div>
                 </div>
 
-                <!-- 5. Gold Gradient Button -->
+                <div class="hud-solutions-block">
+                  <span class="hud-stack-label" style="margin-bottom: 2px;">SOLUTIONS &amp; APPLICATIONS</span>
+                  <div class="hud-solutions-grid" id="indHudSolutions"></div>
+                </div>
+
+                <div class="hud-usecase-box">
+                  <span class="hud-usecase-label">RELEVANT USE CASE</span>
+                  <p class="hud-usecase-text" id="indHudUseCase"></p>
+                </div>
+
                 <div class="hud-action-row">
-                  <a href="/contact" class="hud-cta-btn" id="hudCtaBtn">
-                    <span id="hudCtaText">CONSULT OUR EXPERTS</span>
-                    <span class="hud-btn-arrow">&rarr;</span>
+                  <a href="/contact?industry=real-estate" class="hud-cta-btn" id="indHudCtaBtn">
+                    <span id="indHudCtaText">CONSULT FOR REAL ESTATE</span>
+                    <span class="hud-btn-arrow" aria-hidden="true">&rarr;</span>
                   </a>
                 </div>
 
-                <!-- 6. Dashed Divider & Geo Strip -->
                 <div class="hud-geo-strip">
                   <span class="hud-geo-left">REGIONAL HUBS</span>
                   <div class="hud-geo-right">
                     <span class="hud-geo-dot"></span>
-                    <span class="hud-geo-coords" id="hudGeoCoords">LAT 13.0827° N // LON 80.2707° E</span>
+                    <span class="hud-geo-coords" id="indHudGeoCoords">LAT 13.0827° N // LON 80.2707° E</span>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ==========================================================================
+         2. INDUSTRY CHALLENGES WE SOLVE
+         ========================================================================== -->
+    <section class="ind-band" id="industryChallenges">
+      <div class="section-container">
+        <div class="ind-band-header ind-reveal">
+          <span class="ind-band-badge">
+            <span class="ind-band-badge-dot"></span>
+            OPERATIONAL REALITY &middot; BOTTLENECKS
+          </span>
+          <h2 class="ind-band-title">Industry Challenges <span class="ind-band-accent">We Solve</span></h2>
+          <p class="ind-band-lead">
+            Across diverse industries, growth stalls for predictable operational reasons. Here is how we identify those bottlenecks and address their real business impact.
+          </p>
+        </div>
+        <div class="ind-challenges-ledger" id="indChallengesLedger"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. DIGITAL TRANSFORMATION IN ACTION
+         ========================================================================== -->
+    <section class="ind-band ind-band--alt" id="digitalTransformation">
+      <div class="section-container">
+        <div class="ind-band-header ind-reveal">
+          <span class="ind-band-badge">
+            <span class="ind-band-badge-dot"></span>
+            BEFORE &amp; AFTER &middot; WORKFLOW SHIFT
+          </span>
+          <h2 class="ind-band-title">Digital Transformation <span class="ind-band-accent">in Action</span></h2>
+          <p class="ind-band-lead">
+            Select an industry workflow below to see how manual, disconnected routines evolve into fast, accountable digital operations.
+          </p>
+        </div>
+        <div class="ind-transform-tabs" id="indTransformTabs" role="tablist" aria-label="Transformation workflows"></div>
+        <div class="ind-transform-stage" id="indTransformStage" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. INDUSTRY SOLUTIONS & APPLICATIONS
+         ========================================================================== -->
+    <section class="ind-band" id="industrySolutions">
+      <div class="section-container">
+        <div class="ind-band-header ind-reveal">
+          <span class="ind-band-badge">
+            <span class="ind-band-badge-dot"></span>
+            REAL-WORLD APPLICATIONS &middot; SHOWCASE
+          </span>
+          <h2 class="ind-band-title">Industry Solutions &amp; <span class="ind-band-accent">Applications</span></h2>
+          <p class="ind-band-lead">
+            Six focused digital platforms built around real business scenarios. Select any showcase to inspect its vertical inside the interactive globe above.
+          </p>
+        </div>
+        <div class="ind-apps-list" id="indAppsList"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. WHY BUSINESSES CHOOSE RIYADVI
+         ========================================================================== -->
+    <section class="ind-band ind-band--alt" id="whyRiyadviIndustries">
+      <div class="section-container">
+        <div class="ind-why-editorial">
+          <div class="ind-why-sticky ind-reveal">
+            <span class="ind-band-badge">
+              <span class="ind-band-badge-dot"></span>
+              PARTNERSHIP &middot; PRINCIPLES
+            </span>
+            <h2 class="ind-band-title">Why Businesses <span class="ind-band-accent">Choose Riyadvi</span></h2>
+            <p class="ind-band-lead">
+              We pair domain curiosity with practical engineering discipline—building systems your teams understand, trust, and grow with over the long term.
+            </p>
+          </div>
+          <div class="ind-why-list" id="indWhyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. FINAL CTA
+         ========================================================================== -->
+    <section class="ind-band ind-band--cta" id="industryCta">
+      <div class="section-container">
+        <div class="ind-cta-wrap ind-reveal">
+          <span class="ind-band-badge">
+            <span class="ind-band-badge-dot"></span>
+            START YOUR TRANSFORMATION
+          </span>
+          <h2 class="ind-cta-title">Your Industry Is Evolving. <span class="ind-band-accent">Are You Ready?</span></h2>
+          <p class="ind-cta-desc">
+            We help businesses navigate digital transformation through thoughtfully engineered software, intelligent applications, and technology solutions designed around their goals.
+          </p>
+          <div class="ind-cta-actions">
+            <a href="/contact" class="ind-cta-primary">
+              <span>LET'S DISCUSS YOUR PROJECT</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -497,7 +527,8 @@
   <script src="/assets/ScrollTrigger.min.js"></script>
   <!-- Lenis Smooth Inertial Scroll -->
   <script src="/assets/lenis.min.js"></script>
-  <script src="/script.js?v=10.5"></script>
+  <script src="/script.js?v=10.6"></script>
+  <script src="/industries/industries-upgrade.js?v=1.2"></script>
   
   <script src="/chatbot.js?v=2.2"></script>
 </body>
