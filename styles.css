@@ -9957,7 +9957,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: clamp(75px, 10vh, 90px) 16px 24px 16px;
+    padding: 24px 16px 24px 16px;
     margin: 0;
   }
 

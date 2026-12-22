@@ -1117,7 +1117,8 @@
       );
       const width = Math.round(image.naturalWidth * scale);
       const height = Math.round(image.naturalHeight * scale);
-      const x = Math.round((canvasWidth - width) / 2);
+      const horizontalPosition = window.innerWidth <= 600 ? 0.62 : 0.5;
+      const x = Math.round((canvasWidth - width) * horizontalPosition);
       const y = Math.round((canvasHeight - height) / 2);
 
       context.clearRect(0, 0, canvasWidth, canvasHeight);

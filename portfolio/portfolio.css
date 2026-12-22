@@ -451,14 +451,16 @@ body.portfolio-page .subtle-grid-bg {
   flex-direction: column;
   justify-content: space-between;
   gap: 34px;
-  padding-top: 4px;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.82);
 }
 
 .pf-project-description {
   margin: 0;
-  color: var(--pf-muted);
-  font-size: 14px;
-  line-height: 1.72;
+  color: #f5f2ea;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .pf-project-meta {
@@ -477,16 +479,16 @@ body.portfolio-page .subtle-grid-bg {
 }
 
 .pf-project-meta dt {
-  color: var(--pf-muted);
-  font-size: 11px;
+  color: #d0ccc2;
+  font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .pf-project-meta dd {
   margin: 0;
-  color: var(--pf-text);
-  font-size: 13px;
+  color: #ffffff;
+  font-size: 11px;
   line-height: 1.45;
 }
 
