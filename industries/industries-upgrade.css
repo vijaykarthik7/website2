@@ -201,17 +201,19 @@
 }
 
 .section-industries[data-ind-upgraded="true"] .hud-bracket-tl {
-  top: 10px;
-  left: 10px;
+  top: 6px;
+  left: 6px;
   z-index: 4;
   border-color: var(--ind-gold);
+  opacity: 0.72;
 }
 
 .section-industries[data-ind-upgraded="true"] .hud-bracket-br {
-  bottom: 10px;
-  right: 10px;
+  bottom: 6px;
+  right: 6px;
   z-index: 4;
   border-color: var(--ind-gold);
+  opacity: 0.72;
 }
 
 .hud-visual-band {

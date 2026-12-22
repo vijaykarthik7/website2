@@ -406,6 +406,19 @@
   letter-spacing: -0.01em;
 }
 
+.card-email-line {
+  font-size: clamp(11.5px, 1vw, 14px);
+  min-width: 0;
+}
+
+.card-email-link {
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
 .copy-btn {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1831,6 +1844,15 @@
     line-height: 1.4;
   }
 
+  .card-email-line {
+    font-size: clamp(10.8px, 3.2vw, 13.5px);
+    gap: 8px;
+  }
+
+  .card-email-link {
+    white-space: nowrap;
+  }
+
   .boarding-pass {
     padding: 18px 14px;
     border-radius: 16px;
@@ -1838,6 +1860,13 @@
 
   .pass-row {
     font-size: 11.5px;
+  }
+}
+
+@media (max-width: 345px) {
+  .card-email-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 

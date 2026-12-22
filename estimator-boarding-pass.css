@@ -876,3 +876,11 @@
     transition: none !important;
   }
 }
+
+@media (max-width: 360px) {
+  .bp-step-eyebrow {
+    font-size: 9.6px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+}

@@ -665,7 +665,11 @@
         const err = document.getElementById('err-' + id);
         if (input) {
           input.classList.remove('is-invalid');
-          input.classList.add('is-valid');
+          if (input.value && input.value.trim().length > 0) {
+            input.classList.add('is-valid');
+          } else {
+            input.classList.remove('is-valid');
+          }
         }
         if (err) {
           err.textContent = '';

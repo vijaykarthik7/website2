@@ -1422,7 +1422,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
-  const cursorLabel = document.getElementById('cursorLabel');
 
   if (cursorDot && cursorRing && window.matchMedia('(pointer: fine)').matches) {
     let mouseX = -100, mouseY = -100;
@@ -1443,23 +1442,6 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(renderCursorRing);
     }
     requestAnimationFrame(renderCursorRing);
-
-    // Contextual cursor labels for interactive elements
-    const hoverElements = document.querySelectorAll('[data-cursor], a, button, .award-card, .capability-card');
-    hoverElements.forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        const labelText = el.getAttribute('data-cursor') || 'VIEW';
-        cursorRing.classList.add('cursor-hover');
-        if (labelText) {
-          cursorLabel.textContent = labelText;
-          cursorRing.classList.add('has-label');
-        }
-      });
-      el.addEventListener('mouseleave', () => {
-        cursorRing.classList.remove('cursor-hover', 'has-label');
-        cursorLabel.textContent = '';
-      });
-    });
   }
 
   // =========================================================================
@@ -3126,6 +3108,11 @@ void main(void) {
 
     // Registry of standalone elements (section headers, badges, titles, descriptions, standalone cards)
     const singleSelectors = [
+      // Home Reviews Section (Client Reviews Orbit)
+      '#homeReviews .hr-orbit-col',
+      '#homeReviews .hr-kicker',
+      '#homeReviews .hr-quote-stage',
+
       // About Section
       '#about .timeline-01-badge',
       '#about .timeline-01-title',
@@ -3133,11 +3120,12 @@ void main(void) {
       '#about .timeline-01-process-header',
       '#about .timeline-01-process-footer',
       '#about .about-achieved-header',
+      '#timelineProcessBox .rp-header',
 
-      // Awards Section
-      '#awards .center-header .sub-badge',
-      '#awards .center-header .section-title',
-      '#awards .center-header .section-subtitle',
+      // Awards Section (excluded when .awards-flythrough-section uses 3D scroll-driven fly-through)
+      '#awards:not(.awards-flythrough-section) .center-header .sub-badge',
+      '#awards:not(.awards-flythrough-section) .center-header .section-title',
+      '#awards:not(.awards-flythrough-section) .center-header .section-subtitle',
 
       // Services Section
       '#services .bento-services-header .sub-badge',
@@ -3145,23 +3133,34 @@ void main(void) {
       '#services .bento-services-header .section-subtitle',
       '#services .bento-services-header .bento-pill-cta',
       '#services .bento-category-tabs',
+      '#services .d2-disciplines-header',
+      '#services .d2-disciplines-menu',
+      '#services .d2-stage-display',
 
       // Industries Section
       '#industries .industries-header-left .sub-badge',
       '#industries .industries-header-left .section-title',
       '#industries .industries-header-left .section-subtitle',
+      '#industries .industry-index-col',
+      '#industries .industry-hud-card',
       '#industries .industry-hud-stage .industry-hud-card',
       '#industries .industry-hud-stage .industry-hud-readout',
+      '#digitalTransformation .ind-transform-tabs',
+      '#digitalTransformation .ind-transform-stage',
 
       // Guardian Section
       '#guardian .guardian-badges-row',
+      '#guardian .guardian-main-heading',
       '#guardian .guardian-title',
       '#guardian .guardian-lead-desc',
       '#guardian .guardian-shield-area',
       '#guardian .guardian-connector-stem',
+      '#guardian .guardian-hero-action',
       '#guardian .guardian-hero-cta',
+      '#guardian .funnel-heading-group',
       '#guardian .guardian-funnel-header .guardian-funnel-title',
       '#guardian .guardian-funnel-header .guardian-funnel-lead',
+      '#guardian .guardian-trust-strip',
 
       // Global Presence (integrated inside Estimator)
       '#global-presence .center-header .sub-badge',
@@ -3170,16 +3169,30 @@ void main(void) {
       '#global-presence .global-map-console',
       '#estimator .estimator-sub-divider',
 
-      // Estimator Section
+      // Estimator Section (Phone Boarding Pass zones — avoids animating individual option buttons across steps)
       '#estimator .center-header .sub-badge',
       '#estimator .center-header .section-title',
       '#estimator .center-header .section-subtitle',
+      '#estimator .bp-card-intro',
+      '#estimator .bp-est-left',
+      '#estimator .bp-est-right',
 
       // Contact Section
       '#contact .center-header .sub-badge',
       '#contact .center-header .section-title',
       '#contact .center-header .section-subtitle',
-      '#contact .contact-lead-form'
+      '#contact .contact-lead-form',
+      '#contact .hero-left',
+      '#contact .console-header',
+      '#contact .boarding-pass',
+
+      // Careers Section
+      '#careers .company-careers-card',
+
+      // FAQ Section
+      '#faq .center-header .sub-badge',
+      '#faq .center-header .section-title',
+      '#faq .center-header .section-subtitle'
     ];
 
     // Registry of card groups: multiple cards that stagger when scrolled into view
@@ -3240,11 +3253,23 @@ void main(void) {
       },
       // Guardian 3 Feature Cards
       {
+        container: '#guardian .guardian-features-tree',
+        items: '.guardian-feature-card',
+        staggerMs: 120
+      },
+      // Guardian 3 Feature Cards (legacy selector fallback)
+      {
         container: '#guardian .guardian-features-row',
         items: '.guardian-feature-card',
         staggerMs: 130
       },
-      // Guardian 4 Funnel Cards
+      // Guardian 4 Funnel Tier Cards
+      {
+        container: '#guardian .funnel-cards-row',
+        items: '.tier-card',
+        staggerMs: 110
+      },
+      // Guardian 4 Funnel Cards (legacy selector fallback)
       {
         container: '#guardian .guardian-funnel-grid',
         items: '.guardian-funnel-card',
@@ -3256,17 +3281,39 @@ void main(void) {
         items: '.map-marker-label',
         staggerMs: 140
       },
-      // Estimator Console Zones
+      // Estimator Console Zones (legacy)
       {
         container: '#estimatorBox',
         items: '.estimator-stepper-zone, .estimator-question-zone, .estimator-blueprint-zone',
         staggerMs: 130
       },
-      // Contact Direct Channels
+      // Contact Direct Channels (legacy + current cards)
       {
         container: '#contact .contact-channels-box',
         items: '.contact-channel-item',
         staggerMs: 120
+      },
+      {
+        container: '#contact .contact-grid',
+        items: '.contact-card',
+        staggerMs: 100
+      },
+      {
+        container: '#contact .form-wrapper',
+        items: '.form-section-block',
+        staggerMs: 90
+      },
+      // Careers content blocks
+      {
+        container: '#careers .company-careers-card',
+        items: '.company-careers-copy, .company-section-cta',
+        staggerMs: 120
+      },
+      // FAQ accordion rows
+      {
+        container: '#faq .company-faq-list',
+        items: '.company-faq-item',
+        staggerMs: 85
       }
     ];
 
@@ -3280,10 +3327,10 @@ void main(void) {
         el.setAttribute('data-reveal-delay', delayMs);
       }
 
-      // Check if element is already within or above the 85% viewport line on load
+      // Check if element is already within or above the 92% viewport line on load
       const rect = el.getBoundingClientRect();
       const windowH = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.top < windowH * 0.85 && rect.bottom > 0) {
+      if (rect.top < windowH * 0.92 && rect.bottom > 0) {
         el.classList.add('is-revealed');
         if (el.classList.contains('story-row-card')) {
           el.classList.add('row-entered');
@@ -3337,11 +3384,7 @@ void main(void) {
             // Only reset when element has scrolled well away (buffer of 150px below, 350px above)
             const rect = entry.boundingClientRect;
             if (rect.top > windowH + 10) {
-              el.classList.remove('is-revealed', 'is-settled');
-              if (el.classList.contains('story-row-card')) {
-                el.classList.remove('row-entered');
-              }
-            } else if (rect.bottom < -350) {
+              // Reset only when element drops below the viewport so scrolling down always replays fade-in-up
               el.classList.remove('is-revealed', 'is-settled');
               if (el.classList.contains('story-row-card')) {
                 el.classList.remove('row-entered');
@@ -3351,8 +3394,8 @@ void main(void) {
         });
       }, {
         root: null,
-        rootMargin: '0px 0px -15% 0px', // Triggers when element reaches 85% of viewport
-        threshold: 0.05
+        rootMargin: '0px 0px -8% 0px', // Triggers smoothly as element enters viewport
+        threshold: 0.01
       });
 
       // 1. Register all single selectors

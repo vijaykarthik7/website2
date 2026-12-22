@@ -38,8 +38,8 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="/styles.css?v=11.0">
-  <link rel="stylesheet" href="/awards-flythrough.css?v=1.3">
+  <link rel="stylesheet" href="/styles.css?v=12.4">
+  <link rel="stylesheet" href="/awards-flythrough.css?v=1.7">
   <link rel="stylesheet" href="/chatbot.css?v=2.0">
   <link rel="stylesheet" href="/company-sections.css?v=1.3">
 
@@ -283,9 +283,14 @@
           <div class="awft-warp-ring"></div>
         </div>
         <div class="awft-stage-vignette" aria-hidden="true"></div>
+        <!-- Celebration ambient sweep (active only on 2025 & 2026 Official Certificates) -->
+        <div class="awft-celebration-glow" id="awftCelebrationGlow" aria-hidden="true"></div>
 
         <!-- Stacked 3D scenes populated dynamically from AWARDS_DATA -->
         <div class="awft-scenes" id="awftScenes"></div>
+
+        <!-- Gold confetti & streamer celebration canvas (active only on 2025 & 2026 Official Certificates) -->
+        <canvas class="awft-celebration-canvas" id="awftCelebrationCanvas" aria-hidden="true"></canvas>
 
         <!-- Bottom-left Progress HUD -->
         <div class="awft-hud" id="awftHud" aria-hidden="true">
@@ -364,8 +369,8 @@
   <script src="/assets/ScrollTrigger.min.js"></script>
   <!-- Lenis Smooth Inertial Scroll -->
   <script src="/assets/lenis.min.js"></script>
-  <script src="/script.js?v=10.5"></script>
-  <script src="/awards-flythrough.js?v=1.3"></script>
+  <script src="/script.js?v=11.2"></script>
+  <script src="/awards-flythrough.js?v=1.5"></script>
   <script src="/chatbot.js?v=2.2"></script>
 </body>
 

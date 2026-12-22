@@ -190,6 +190,7 @@
       image: '/assets/awards/award_tb_official_certificate_2025.png',
       imageAlt: 'TechBehemoths 2025 Official Certificate of Excellence',
       mediaStyle: 'certificate',
+      celebration: true,
       tabs: [
         {
           label: 'PDF Document',
@@ -342,6 +343,7 @@
       image: '/assets/awards/award_tb_official_certificate_2026.png',
       imageAlt: 'TechBehemoths 2026 Official Certificate of Excellence',
       mediaStyle: 'certificate',
+      celebration: true,
       tabs: [
         {
           label: 'PDF Document 2026',
@@ -442,8 +444,9 @@
         })
         .join('');
 
+      const celebrationClass = award.celebration ? ' is-celebration-scene' : '';
       fragments.push(`
-        <article class="awft-scene awft-scene-award" data-scene-index="${sceneIdx}" data-hud-label="${escapeHtml(hudLabel)}">
+        <article class="awft-scene awft-scene-award${celebrationClass}" data-scene-index="${sceneIdx}" data-hud-label="${escapeHtml(hudLabel)}"${award.celebration ? ' data-celebration="true"' : ''}>
           <div class="awft-award-grid${isTextLeft ? ' is-text-left' : ''}">
             <div class="awft-media-col">
               <button type="button" class="awft-media-card ${plateClass}" data-awft-inspect="${idx}" aria-label="Inspect ${escapeHtml(award.title)}">
@@ -475,6 +478,362 @@
     `);
 
     scenesContainer.innerHTML = fragments.join('');
+  }
+
+  function createCelebrationEngine(canvas, stage) {
+    if (!canvas || !stage) {
+      return { setActive: () => {}, destroy: () => {} };
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      return { setActive: () => {}, destroy: () => {} };
+    }
+
+    // Palette inspired by the TechBehemoths gold/amber winner confetti reference
+    const FOIL_COLORS = [
+      { r: 235, g: 196, b: 92 },  // satin gold
+      { r: 247, g: 226, b: 148 }, // bright champagne foil
+      { r: 212, g: 175, b: 55 },  // classic brand gold
+      { r: 176, g: 126, b: 36 },  // deep metallic bronze-gold
+      { r: 224, g: 123, b: 40 }   // subtle warm amber accent
+    ];
+    const WEIGHTED_COLORS = [0, 0, 1, 1, 2, 2, 2, 3, 3, 4];
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    let rafId = null;
+    let lastTime = 0;
+    let isActive = false;
+    let activeSceneKey = null;
+    let fadeOutTimer = null;
+
+    function pickColor() {
+      return FOIL_COLORS[WEIGHTED_COLORS[(Math.random() * WEIGHTED_COLORS.length) | 0]];
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = stage.clientWidth || window.innerWidth;
+      height = stage.clientHeight || window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnRibbon(opts) {
+      const col = pickColor();
+      const fromSide = opts && opts.fromSide;
+      const isBurst = opts && opts.burst;
+      let x, y, vx, vy;
+      if (isBurst && fromSide === 'left') {
+        x = width * (-0.03 + Math.random() * 0.14);
+        y = height * (0.28 + Math.random() * 0.45);
+        vx = 180 + Math.random() * 240;
+        vy = -(220 + Math.random() * 260);
+      } else if (isBurst && fromSide === 'right') {
+        x = width * (0.89 + Math.random() * 0.14);
+        y = height * (0.28 + Math.random() * 0.45);
+        vx = -(180 + Math.random() * 240);
+        vy = -(220 + Math.random() * 260);
+      } else {
+        x = Math.random() * width;
+        y = opts && opts.seedY !== undefined ? opts.seedY : -40 - Math.random() * 140;
+        vx = (Math.random() - 0.5) * 48;
+        vy = 52 + Math.random() * 68;
+      }
+      const depth = 0.55 + Math.random() * 0.85;
+      return {
+        kind: 'ribbon',
+        x, y, vx, vy,
+        gravity: isBurst ? 210 + Math.random() * 90 : 0,
+        drag: isBurst ? 0.985 : 1,
+        length: (46 + Math.random() * 44) * depth,
+        amp: (7 + Math.random() * 10) * depth,
+        thickness: (5.2 + Math.random() * 4.8) * depth,
+        freq: 1.35 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: (Math.random() > 0.5 ? 1 : -1) * (1.8 + Math.random() * 1.8),
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 1.4,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.9 + Math.random() * 1.3,
+        swayAmp: 22 + Math.random() * 28,
+        alpha: (0.58 + Math.random() * 0.4) * (depth > 1.15 ? 0.86 : 1),
+        color: col,
+        driftSpeed: 42 + Math.random() * 58
+      };
+    }
+
+    function spawnFlake(opts) {
+      const col = pickColor();
+      const fromSide = opts && opts.fromSide;
+      const isBurst = opts && opts.burst;
+      let x, y, vx, vy;
+      if (isBurst && fromSide === 'left') {
+        x = width * (-0.02 + Math.random() * 0.12);
+        y = height * (0.2 + Math.random() * 0.56);
+        vx = 210 + Math.random() * 320;
+        vy = -(240 + Math.random() * 290);
+      } else if (isBurst && fromSide === 'right') {
+        x = width * (0.9 + Math.random() * 0.12);
+        y = height * (0.2 + Math.random() * 0.56);
+        vx = -(210 + Math.random() * 320);
+        vy = -(240 + Math.random() * 290);
+      } else {
+        x = Math.random() * width;
+        y = opts && opts.seedY !== undefined ? opts.seedY : -20 - Math.random() * 100;
+        vx = (Math.random() - 0.5) * 42;
+        vy = 54 + Math.random() * 88;
+      }
+      const depth = 0.5 + Math.random() * 0.9;
+      return {
+        kind: 'flake',
+        x, y, vx, vy,
+        gravity: isBurst ? 240 + Math.random() * 120 : 0,
+        drag: isBurst ? 0.984 : 1,
+        w: (6 + Math.random() * 8) * depth,
+        h: (10 + Math.random() * 10) * depth,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 3.8,
+        tilt: Math.random() * Math.PI * 2,
+        tiltSpeed: 2.8 + Math.random() * 4.2,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 1.2 + Math.random() * 1.8,
+        swayAmp: 18 + Math.random() * 24,
+        alpha: 0.48 + Math.random() * 0.48,
+        color: col,
+        driftSpeed: 48 + Math.random() * 76
+      };
+    }
+
+    function spawnDust(opts) {
+      const col = Math.random() > 0.25 ? FOIL_COLORS[1] : FOIL_COLORS[0];
+      return {
+        kind: 'dust',
+        x: Math.random() * width,
+        y: opts && opts.seedY !== undefined ? opts.seedY : -10 - Math.random() * 60,
+        vx: (Math.random() - 0.5) * 18,
+        vy: 18 + Math.random() * 34,
+        radius: 0.9 + Math.random() * 2.2,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 1.8 + Math.random() * 3.2,
+        alpha: 0.26 + Math.random() * 0.52,
+        color: col
+      };
+    }
+
+    function seedBurst() {
+      resize();
+      const mobile = width <= 860;
+      const sideRibbons = mobile ? 7 : 13;
+      const sideFlakes = mobile ? 18 : 34;
+      const driftRibbons = mobile ? 10 : 20;
+      const driftFlakes = mobile ? 18 : 34;
+      const dustCount = mobile ? 24 : 46;
+
+      particles = [];
+      for (let i = 0; i < sideRibbons; i++) {
+        particles.push(spawnRibbon({ burst: true, fromSide: 'left' }));
+        particles.push(spawnRibbon({ burst: true, fromSide: 'right' }));
+      }
+      for (let i = 0; i < sideFlakes; i++) {
+        particles.push(spawnFlake({ burst: true, fromSide: 'left' }));
+        particles.push(spawnFlake({ burst: true, fromSide: 'right' }));
+      }
+      for (let i = 0; i < driftRibbons; i++) {
+        particles.push(spawnRibbon({ seedY: Math.random() * height * 0.85 - height * 0.15 }));
+      }
+      for (let i = 0; i < driftFlakes; i++) {
+        particles.push(spawnFlake({ seedY: Math.random() * height * 0.9 - height * 0.15 }));
+      }
+      for (let i = 0; i < dustCount; i++) {
+        particles.push(spawnDust({ seedY: Math.random() * height }));
+      }
+    }
+
+    function drawRibbon(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+
+      const segs = 18;
+      const topPts = [];
+      const botPts = [];
+      for (let i = 0; i <= segs; i++) {
+        const u = i / segs;
+        const angle = u * Math.PI * p.freq + p.phase;
+        const cx = (u - 0.5) * p.length;
+        const cy = Math.sin(angle) * p.amp;
+        // 3D foil twist: flat ribbon narrows smoothly where viewed edge-on
+        const twist = 0.24 + 0.76 * Math.abs(Math.cos(angle * 0.85));
+        const hw = p.thickness * 0.5 * twist;
+        topPts.push([cx, cy - hw]);
+        botPts.push([cx, cy + hw]);
+      }
+
+      const grad = ctx.createLinearGradient(-p.length * 0.5, 0, p.length * 0.5, 0);
+      const r = p.color.r, g = p.color.g, b = p.color.b;
+      const hiR = Math.min(255, r + 52);
+      const hiG = Math.min(255, g + 44);
+      const hiB = Math.min(255, b + 24);
+      const loR = Math.max(0, Math.round(r * 0.62));
+      const loG = Math.max(0, Math.round(g * 0.56));
+      const loB = Math.max(0, Math.round(b * 0.42));
+      grad.addColorStop(0, `rgba(${loR}, ${loG}, ${loB}, ${(p.alpha * 0.88).toFixed(3)})`);
+      grad.addColorStop(0.32, `rgba(${r}, ${g}, ${b}, ${p.alpha.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(${hiR}, ${hiG}, ${hiB}, ${Math.min(1, p.alpha * 1.08).toFixed(3)})`);
+      grad.addColorStop(0.82, `rgba(${r}, ${g}, ${b}, ${p.alpha.toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${loR}, ${loG}, ${loB}, ${(p.alpha * 0.86).toFixed(3)})`);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(topPts[0][0], topPts[0][1]);
+      for (let i = 1; i <= segs; i++) ctx.lineTo(topPts[i][0], topPts[i][1]);
+      for (let i = segs; i >= 0; i--) ctx.lineTo(botPts[i][0], botPts[i][1]);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFlake(p) {
+      const flip = Math.cos(p.tilt);
+      const scaleX = 0.2 + 0.8 * Math.abs(flip);
+      const shine = flip > 0 ? 1.12 : 0.76;
+      const r = Math.min(255, Math.round(p.color.r * shine));
+      const g = Math.min(255, Math.round(p.color.g * shine));
+      const b = Math.min(255, Math.round(p.color.b * shine));
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(scaleX, 1);
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${p.alpha.toFixed(3)})`;
+      ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+      ctx.restore();
+    }
+
+    function drawDust(p) {
+      const tw = 0.45 + 0.55 * Math.sin(p.twinklePhase);
+      const a = p.alpha * tw;
+      ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function step(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (p.kind === 'dust') {
+          p.twinklePhase += p.twinkleSpeed * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.y > height + 16) {
+            p.y = -12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -16) p.x = width + 12;
+          else if (p.x > width + 16) p.x = -12;
+          drawDust(p);
+          continue;
+        }
+
+        if (p.gravity > 0) {
+          p.vy += p.gravity * dt;
+          const damp = Math.pow(p.drag, dt * 60);
+          p.vx *= damp;
+          if (p.vy > p.driftSpeed) {
+            p.gravity = 0;
+            p.vy = p.driftSpeed;
+          }
+        }
+        p.swayPhase += p.swaySpeed * dt;
+        p.x += (p.vx + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.rotSpeed * dt;
+        if (p.kind === 'ribbon') {
+          p.phase += p.phaseSpeed * dt;
+          drawRibbon(p);
+        } else {
+          p.tilt += p.tiltSpeed * dt;
+          drawFlake(p);
+        }
+
+        if (p.y > height + 70 || p.x < -140 || p.x > width + 140) {
+          particles[i] = p.kind === 'ribbon'
+            ? spawnRibbon({ seedY: -35 - Math.random() * 90 })
+            : spawnFlake({ seedY: -20 - Math.random() * 70 });
+        }
+      }
+
+      if (isActive || fadeOutTimer) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function setActive(nextActive, sceneKey) {
+      if (nextActive) {
+        if (fadeOutTimer) {
+          clearTimeout(fadeOutTimer);
+          fadeOutTimer = null;
+        }
+        if (!isActive || sceneKey !== activeSceneKey) {
+          isActive = true;
+          activeSceneKey = sceneKey;
+          stage.classList.add('is-celebrating');
+          seedBurst();
+          lastTime = 0;
+          if (!rafId) rafId = requestAnimationFrame(step);
+        }
+      } else if (isActive) {
+        isActive = false;
+        activeSceneKey = null;
+        stage.classList.remove('is-celebrating');
+        // Keep gliding smoothly during the 0.45s CSS fade-out, then stop rAF & clear
+        fadeOutTimer = setTimeout(() => {
+          fadeOutTimer = null;
+          if (!isActive) {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            ctx.clearRect(0, 0, width, height);
+            particles = [];
+          }
+        }, 480);
+      }
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+
+    function destroy() {
+      isActive = false;
+      activeSceneKey = null;
+      stage.classList.remove('is-celebrating');
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (fadeOutTimer) {
+        clearTimeout(fadeOutTimer);
+        fadeOutTimer = null;
+      }
+      window.removeEventListener('resize', resize);
+      ctx.clearRect(0, 0, width, height);
+      particles = [];
+    }
+
+    return { setActive, destroy };
   }
 
   function initAwardsFlythrough() {
@@ -627,6 +986,10 @@
       return window.__destroyAwardsFlythrough;
     }
 
+    // Celebration canvas engine (runs ONLY on 2025 & 2026 Official Certificate scenes)
+    const celebrationCanvas = document.getElementById('awftCelebrationCanvas');
+    const celebration = createCelebrationEngine(celebrationCanvas, stage);
+
     // Track cached values to avoid redundant style writes and layout thrash
     let lastActiveIdx = -1;
     let isMobile = window.innerWidth <= 860;
@@ -649,6 +1012,7 @@
       if (nearestIdx < 0) nearestIdx = 0;
       if (nearestIdx > maxStep) nearestIdx = maxStep;
 
+      let shouldCelebrate = false;
       for (let k = 0; k < sceneNodes.length; k++) {
         const el = sceneNodes[k];
         const rawD = pos - k;
@@ -678,7 +1042,13 @@
 
         const isActive = k === nearestIdx && clampedOpacity > 0.25 && Math.abs(rawD) < 0.48;
         el.classList.toggle('is-active-scene', isActive);
+        if (isActive && el.classList.contains('is-celebration-scene')) {
+          shouldCelebrate = true;
+        }
       }
+
+      // Trigger celebration strictly on the two Official Certificate scenes (2025 & 2026)
+      celebration.setActive(shouldCelebrate, shouldCelebrate ? nearestIdx : null);
 
       // 4 background gold warp tunnel rings
       const ringCount = ringNodes.length || 4;
@@ -730,6 +1100,7 @@
     }
 
     const cleanup = () => {
+      celebration.destroy();
       if (stInstance) {
         stInstance.kill();
         stInstance = null;
