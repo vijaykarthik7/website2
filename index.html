@@ -42,12 +42,12 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=12.4">
+  <link rel="stylesheet" href="/styles.css?v=12.6">
 
   <link rel="stylesheet" href="/chatbot.css?v=2.0">
   <link rel="stylesheet" href="/company-sections.css?v=1.3">
   <link rel="stylesheet" href="/customer-satisfaction.css?v=1.3">
-  <link rel="stylesheet" href="/home-reviews.css?v=4.0">
+  <link rel="stylesheet" href="/home-reviews.css?v=4.2">
 
   <!-- JSON-LD Organization Schema Markup -->
   <script type="application/ld+json">
@@ -126,6 +126,7 @@
         <a href="/" class="nav-link active" data-nav="home">Home</a>
         <a href="/about" class="nav-link" data-nav="about">About Us</a>
         <a href="/awards" class="nav-link" data-nav="awards">Awards</a>
+        <a href="/company#portfolio" class="nav-link" data-nav="company">Portfolio</a>
         <div class="nav-dropdown-wrapper" id="navServicesDropdown">
           <a href="/services" class="nav-link nav-has-dropdown" data-nav="services" id="navServicesLink">
             Services
@@ -220,7 +221,7 @@
         <a href="/estimator" class="nav-link" data-nav="estimator">Estimator</a>
         <a href="/contact" class="nav-link" data-nav="contact">Contact</a>
         <div class="nav-dropdown-wrapper" id="navCompanyDropdown">
-          <a href="/careers" class="nav-link nav-has-dropdown" data-nav="careers" data-nav-group="careers,faq"
+          <a href="/company" class="nav-link nav-has-dropdown" data-nav="company" data-nav-group="company"
             id="navCompanyLink">
             Company
             <svg class="nav-dropdown-caret" width="9" height="5" viewBox="0 0 10 6" fill="none" aria-hidden="true">
@@ -231,18 +232,25 @@
           <div class="nav-dropdown-panel company-dropdown-panel" aria-label="Company Menu">
             <div class="nav-dropdown-header">
               <span class="dropdown-header-tag">GET TO KNOW RIYADVI</span>
-              <span class="dropdown-header-count">2 LINKS</span>
+              <span class="dropdown-header-count">3 LINKS</span>
             </div>
             <div class="nav-dropdown-grid">
-              <a href="/careers" class="nav-dropdown-card">
+              <a href="/company#portfolio" class="nav-dropdown-card">
                 <span class="dropdown-card-num">01</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Portfolio</span>
+                  <span class="dropdown-card-desc">41 verified client projects &amp; case studies</span>
+                </div>
+              </a>
+              <a href="/company#careers" class="nav-dropdown-card">
+                <span class="dropdown-card-num">02</span>
                 <div class="dropdown-card-text">
                   <span class="dropdown-card-title">Careers</span>
                   <span class="dropdown-card-desc">Explore opportunities with Riyadvi</span>
                 </div>
               </a>
-              <a href="/faq" class="nav-dropdown-card">
-                <span class="dropdown-card-num">02</span>
+              <a href="/company#faq" class="nav-dropdown-card">
+                <span class="dropdown-card-num">03</span>
                 <div class="dropdown-card-text">
                   <span class="dropdown-card-title">FAQ</span>
                   <span class="dropdown-card-desc">Answers to common project questions</span>
@@ -270,11 +278,12 @@
       <a href="/" class="mobile-nav-link">Home</a>
       <a href="/about" class="mobile-nav-link">About Us</a>
       <a href="/awards" class="mobile-nav-link">Awards</a>
+      <a href="/company#portfolio" class="mobile-nav-link">Portfolio</a>
       <a href="/services" class="mobile-nav-link">Services</a>
       <a href="/industries" class="mobile-nav-link">Industries</a>
       <a href="/guardian" class="mobile-nav-link">Riyadvi Guardian</a>
-      <a href="/careers" class="mobile-nav-link">Careers</a>
-      <a href="/faq" class="mobile-nav-link">FAQ</a>
+      <a href="/company#careers" class="mobile-nav-link">Careers</a>
+      <a href="/company#faq" class="mobile-nav-link">FAQ</a>
       <a href="/estimator" class="mobile-nav-link">Estimator</a>
       <a href="/contact" class="mobile-nav-link">Contact</a>
     </nav>
@@ -588,7 +597,7 @@
             <!-- Rotating Ring Layer Holding Avatars -->
             <div class="hr-orbit-ring" id="hrOrbitRing" role="tablist" aria-label="Select a client review"></div>
 
-            <!-- Center Disc: 5.0 Google Rating -->
+            <!-- Center Disc: 5.0 Verified Rating -->
             <div class="hr-center-disc">
               <span class="hr-center-score">5.0</span>
               <div class="hr-center-stars" aria-hidden="true">
@@ -613,7 +622,7 @@
                     d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
                 </svg>
               </div>
-              <span class="hr-center-label">Rated on Google</span>
+              <span class="hr-center-label">16 Verified Reviews</span>
             </div>
           </div>
         </div>
@@ -631,10 +640,23 @@
               <div class="hr-service-row">
                 <span class="hr-service-pill" id="hrServiceTag"></span>
                 <span class="hr-sample-flag" id="hrSampleFlag" hidden>Sample text</span>
+                <div class="hr-nav-controls" aria-label="Review navigation">
+                  <button type="button" class="hr-nav-btn" id="hrPrevBtn" aria-label="Previous review">&larr;</button>
+                  <span class="hr-nav-counter" id="hrNavCounter">01 / 16</span>
+                  <button type="button" class="hr-nav-btn" id="hrNextBtn" aria-label="Next review">&rarr;</button>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Complete Directory Strip: All 16 Verified Client Reviews -->
+      <div class="hr-directory-wrap">
+        <div class="hr-directory-head">
+          <span class="hr-directory-label">All 16 verified reviews &mdash; TechBehemoths &amp; Google</span>
+        </div>
+        <div class="hr-directory-list" id="hrDirectoryList" role="tablist" aria-label="All client reviews"></div>
       </div>
     </section>
   </main>
@@ -654,11 +676,12 @@
 
         <nav class="footer-nav" aria-label="Footer Quick Links">
           <a href="/about">About</a>
+          <a href="/company#portfolio">Portfolio</a>
           <a href="/services">Services</a>
           <a href="/industries">Industries</a>
           <a href="/guardian">Guardian</a>
-          <a href="/careers">Careers</a>
-          <a href="/faq">FAQ</a>
+          <a href="/company#careers">Careers</a>
+          <a href="/company#faq">FAQ</a>
           <a href="/estimator">Estimator</a>
           <a href="/contact">Contact</a>
         </nav>
@@ -688,9 +711,9 @@
   <script src="/assets/ScrollTrigger.min.js"></script>
   <!-- Lenis Smooth Inertial Scroll -->
   <script src="/assets/lenis.min.js"></script>
-  <script src="/script.js?v=11.2"></script>
+  <script src="/script.js?v=11.4"></script>
   <script src="/customer-satisfaction.js?v=1.3"></script>
-  <script src="/home-reviews.js?v=4.0"></script>
+  <script src="/home-reviews.js?v=4.2"></script>
 
   <script src="/chatbot.js?v=2.2"></script>
 </body>

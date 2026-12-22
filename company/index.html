@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Company | Riyadvi Software Technologies</title>
+  <meta name="description"
+    content="Explore Riyadvi's portfolio, careers, and frequently asked questions on one company page.">
+  <link rel="icon" type="image/png" href="/assets/riyadvilogo.png">
+  <link rel="canonical" href="https://riyadvisoftwaretechnologies.com/company">
+  <link rel="preload" as="image" href="/assets/Robo/ezgif-frame-001.png" type="image/png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=12.6">
+  <link rel="stylesheet" href="/portfolio/portfolio.css?v=3.1">
+  <link rel="stylesheet" href="/company-sections.css?v=1.6">
+  <link rel="stylesheet" href="/chatbot.css?v=2.0">
+</head>
+
+<body class="theme-dark multipage-body portfolio-page company-page" data-page="company">
+  <canvas class="pf-robo-scroll-canvas" id="pfRoboScrollCanvas" aria-hidden="true"></canvas>
+  <header class="navbar" id="topNavbar">
+    <div class="nav-container">
+      <a href="/" class="logo" id="brandLogo" aria-label="Riyadvi Software Technologies">
+        <img src="/assets/riyadvilogo.png" alt="Riyadvi Logo" class="logo-emblem">
+        <div class="logo-brand-block">
+          <span class="logo-text">RIYADVI</span>
+          <span class="logo-subtext">Software Technologies</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="/" class="nav-link" data-nav="home">Home</a>
+        <a href="/about" class="nav-link" data-nav="about">About Us</a>
+        <a href="/awards" class="nav-link" data-nav="awards">Awards</a>
+        <a href="/services" class="nav-link" data-nav="services">Services</a>
+        <a href="/industries" class="nav-link" data-nav="industries">Industries</a>
+        <a href="/guardian" class="nav-link" data-nav="guardian">Riyadvi Guardian</a>
+        <a href="/estimator" class="nav-link" data-nav="estimator">Estimator</a>
+        <a href="/contact" class="nav-link" data-nav="contact">Contact</a>
+        <div class="nav-dropdown-wrapper" id="navCompanyDropdown">
+          <a href="/company" class="nav-link nav-has-dropdown active" data-nav="company"
+            data-nav-group="company" id="navCompanyLink">
+            Company
+            <svg class="nav-dropdown-caret" width="9" height="5" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+          <div class="nav-dropdown-panel company-dropdown-panel" aria-label="Company Menu">
+            <div class="nav-dropdown-header">
+              <span class="dropdown-header-tag">GET TO KNOW RIYADVI</span>
+              <span class="dropdown-header-count">3 LINKS</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="/company#portfolio" class="nav-dropdown-card">
+                <span class="dropdown-card-num">01</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Portfolio</span>
+                  <span class="dropdown-card-desc">41 verified client projects &amp; case studies</span>
+                </div>
+              </a>
+              <a href="/company#careers" class="nav-dropdown-card">
+                <span class="dropdown-card-num">02</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">Careers</span>
+                  <span class="dropdown-card-desc">Explore opportunities with Riyadvi</span>
+                </div>
+              </a>
+              <a href="/company#faq" class="nav-dropdown-card">
+                <span class="dropdown-card-num">03</span>
+                <div class="dropdown-card-text">
+                  <span class="dropdown-card-title">FAQ</span>
+                  <span class="dropdown-card-desc">Answers to common project questions</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/contact" class="btn-talk" id="navTalkBtn">Let's Talk</a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <nav class="mobile-nav-links">
+      <a href="/" class="mobile-nav-link">Home</a>
+      <a href="/about" class="mobile-nav-link">About Us</a>
+      <a href="/awards" class="mobile-nav-link">Awards</a>
+      <a href="/services" class="mobile-nav-link">Services</a>
+      <a href="/industries" class="mobile-nav-link">Industries</a>
+      <a href="/guardian" class="mobile-nav-link">Riyadvi Guardian</a>
+      <a href="/company#portfolio" class="mobile-nav-link">Portfolio</a>
+      <a href="/company#careers" class="mobile-nav-link">Careers</a>
+      <a href="/company#faq" class="mobile-nav-link">FAQ</a>
+      <a href="/estimator" class="mobile-nav-link">Estimator</a>
+      <a href="/contact" class="mobile-nav-link">Contact</a>
+    </nav>
+  </div>
+
+  <main class="pf-main">
+    <div class="company-portfolio-wrap">
+      <section class="pf-hero" id="portfolio" aria-labelledby="portfolioHeading">
+      <div class="pf-container">
+        <h1 class="pf-title" id="portfolioHeading"
+          style="color:#ffffff !important;font-size:clamp(52px,8vw,88px) !important;font-weight:500 !important;line-height:.98 !important;letter-spacing:-.055em !important;">Our <span
+            class="hero-serif-accent pf-gold-serif">work</span></h1>
+        <p class="pf-subtitle">
+          Browse every verified project published on our TechBehemoths profile — spanning custom websites,
+          performance-driven SMM &amp; lead generation campaigns, interactive 3D/WebAR experiences, and mobile apps
+          for clients in India, Australia, and beyond.
+        </p>
+        <div class="pf-stats-strip">
+          <div class="pf-stat-card">
+            <div class="pf-stat-num" id="pfStatProjects">41</div>
+            <div class="pf-stat-label">Verified Projects</div>
+          </div>
+          <div class="pf-stat-card">
+            <div class="pf-stat-num" id="pfStatLeads">5,187+</div>
+            <div class="pf-stat-label">Reported Leads</div>
+          </div>
+          <div class="pf-stat-card">
+            <div class="pf-stat-num">5.0&#9733;</div>
+            <div class="pf-stat-label">TechBehemoths Rating</div>
+          </div>
+          <div class="pf-stat-card">
+            <div class="pf-stat-num">4</div>
+            <div class="pf-stat-label">Core Disciplines</div>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <section class="pf-controls-section" aria-label="Filter Portfolio">
+      <div class="pf-container">
+        <div class="pf-controls-bar">
+          <div class="pf-filter-row" id="pfFilterRow" role="group" aria-label="Filter by discipline"></div>
+          <div class="pf-search-sort-row">
+            <div class="pf-search-wrap">
+              <svg class="pf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="pfSearchInput" class="pf-search-input"
+                placeholder="Search client, service, or keyword..." aria-label="Search portfolio projects">
+            </div>
+            <div class="pf-right-meta">
+              <span class="pf-results-count" id="pfResultsCount">Showing 41 of 41 projects</span>
+              <select id="pfSortSelect" class="pf-sort-select" aria-label="Sort portfolio projects">
+                <option value="featured">Sort: Featured</option>
+                <option value="leads">Sort: Most Leads</option>
+                <option value="budget">Sort: Budget (High to Low)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <section class="pf-grid-section" aria-label="Portfolio Projects">
+      <div class="pf-container">
+        <div class="pf-grid" id="pfGrid"></div>
+        <div class="pf-show-more-wrap">
+          <button type="button" class="pf-show-more" id="pfShowMore" hidden>Show more</button>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <section class="company-section company-careers-section" id="careers" aria-labelledby="careersHeading">
+      <div class="section-container">
+        <div class="company-careers-card">
+          <div class="company-careers-copy">
+            <span class="sub-badge">CAREERS AT RIYADVI</span>
+            <h2 class="section-title" id="careersHeading">Build what moves <span
+                class="hero-serif-accent pf-gold-serif">business forward.</span></h2>
+            <p class="section-subtitle">Interested in working across software, design, or digital growth? Introduce
+              yourself to our team and tell us where you do your best work.</p>
+            <p class="company-careers-note">For current opportunities or future roles, share your area of interest and
+              attach your resume before sending your email.</p>
+          </div>
+          <a class="company-section-cta"
+            href="mailto:info@riyadvisoftwaretechnologies.com?subject=Job%20Application%20-%20Riyadvi%20Software%20Technologies">
+            <span>Introduce yourself</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="company-section company-faq-section" id="faq" aria-labelledby="faqHeading">
+      <div class="section-container">
+        <div class="center-header">
+          <span class="sub-badge">GOOD TO KNOW</span>
+          <h2 class="section-title" id="faqHeading">Frequently asked <span
+              class="hero-serif-accent pf-gold-serif">questions</span></h2>
+          <p class="section-subtitle">A few helpful answers before we start a conversation.</p>
+        </div>
+
+        <div class="company-faq-list">
+          <details class="company-faq-item">
+            <summary>What services does Riyadvi offer?</summary>
+            <div class="company-faq-answer">
+              <p>Our services include web and custom software development, mobile apps, e-commerce, UI/UX design,
+                digital marketing, game development, AR/VR, and 3D modeling. <a href="/services">Explore all services</a>.
+              </p>
+            </div>
+          </details>
+          <details class="company-faq-item" open>
+            <summary>Who Founded Riyadvi Software Technologies?</summary>
+            <div class="company-faq-answer">
+              <p>Riyadvi Software Technologies Pvt Ltd was founded in 2021 by Mr. Devakumar B</p>
+            </div>
+          </details>
+          <details class="company-faq-item" open>
+            <summary>How many projects per year does Riyadvi Software Technologies deliver?</summary>
+            <div class="company-faq-answer">
+              <p>Anywhere from 25 to 40 projects a year</p>
+            </div>
+          </details>
+          <details class="company-faq-item" open>
+            <summary>What is Riyadvi Software Technologies average cost per project?</summary>
+            <div class="company-faq-answer">
+              <p>Focused on an average project budget of $2000 - $4000</p>
+            </div>
+          </details>
+          <details class="company-faq-item" open>
+            <summary>What are Riyadvi Software Technologies company values?</summary>
+            <div class="company-faq-answer">
+              <p>Cost-consciousness - aware about the value of money and services the client expects</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+      <div class="footer-minimal-wrap">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <img src="/assets/riyadvilogo.png" alt="Riyadvi Logo" class="logo-emblem">
+            <span class="logo-text">RIYADVI</span>
+          </a>
+          <p class="footer-tagline">Digital Technology &amp; Business Growth Partner</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Quick Links">
+          <a href="/about">About</a>
+          <a href="/company#portfolio">Portfolio</a>
+          <a href="/services">Services</a>
+          <a href="/industries">Industries</a>
+          <a href="/guardian">Guardian</a>
+          <a href="/company#careers">Careers</a>
+          <a href="/company#faq">FAQ</a>
+          <a href="/estimator">Estimator</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Riyadvi Software Technologies Pvt. Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/gsap.min.js"></script>
+  <script src="/assets/ScrollTrigger.min.js"></script>
+  <script src="/assets/lenis.min.js"></script>
+  <script src="/script.js?v=11.4"></script>
+  <script src="/portfolio/portfolio.js?v=2.6"></script>
+  <script src="/chatbot.js?v=2.2"></script>
+</body>
+
+</html>

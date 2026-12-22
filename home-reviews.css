@@ -339,6 +339,205 @@
   }
 }
 
+@media (max-width: 380px) {
+  #homeReviews.hr-section {
+    --hr-orbit-size: 264px;
+    --hr-radius: 98px;
+    padding: 48px 16px 56px;
+  }
+
+  #homeReviews .hr-center-disc {
+    width: 118px;
+    height: 118px;
+    gap: 4px;
+  }
+
+  #homeReviews .hr-center-score {
+    font-size: 32px;
+  }
+
+  #homeReviews .hr-center-label {
+    font-size: 9.5px;
+  }
+
+  #homeReviews .hr-avatar-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 11px;
+  }
+
+  #homeReviews .hr-avatar-btn[aria-selected='true'] {
+    width: 48px;
+    height: 48px;
+    font-size: 13px;
+  }
+
+  #homeReviews .hr-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+
+  #homeReviews .hr-quote {
+    font-size: 18px;
+    line-height: 1.48;
+  }
+}
+
+/* ==========================================================================
+   LONG VERBATIM QUOTES, PREV/NEXT CONTROLS & ALL-16 REVIEWS DIRECTORY
+   ========================================================================== */
+#homeReviews .hr-quote.is-long {
+  font-size: clamp(18px, 1.9vw, 22px);
+  line-height: 1.54;
+}
+
+#homeReviews .hr-quote.is-xl {
+  font-size: clamp(16px, 1.5vw, 18.5px);
+  line-height: 1.58;
+}
+
+#homeReviews .hr-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+#homeReviews .hr-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #2e2616;
+  background-color: #14110c;
+  color: #e3b04b;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#homeReviews .hr-nav-btn:hover,
+#homeReviews .hr-nav-btn:focus-visible {
+  border-color: #e3b04b;
+  background-color: rgba(227, 176, 75, 0.14);
+  outline: none;
+}
+
+#homeReviews .hr-nav-counter {
+  font-family: 'Space Mono', 'Manrope', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #9d9179;
+  min-width: 56px;
+  text-align: center;
+}
+
+#homeReviews .hr-directory-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 44px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(46, 38, 22, 0.85);
+}
+
+#homeReviews .hr-directory-head {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#homeReviews .hr-directory-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9d9179;
+}
+
+#homeReviews .hr-directory-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#homeReviews .hr-dir-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #2e2616;
+  background: rgba(20, 17, 12, 0.82);
+  color: #c8beaa;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#homeReviews .hr-dir-pill:hover,
+#homeReviews .hr-dir-pill:focus-visible {
+  border-color: rgba(227, 176, 75, 0.65);
+  color: #f1e9d6;
+  outline: none;
+}
+
+#homeReviews .hr-dir-pill.is-active {
+  border-color: #e3b04b;
+  background: rgba(227, 176, 75, 0.16);
+  color: #e3b04b;
+}
+
+#homeReviews .hr-dir-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+@media (max-width: 899px) {
+  #homeReviews .hr-quote.is-long {
+    font-size: clamp(16.5px, 4.3vw, 20px);
+  }
+
+  #homeReviews .hr-quote.is-xl {
+    font-size: clamp(15px, 3.8vw, 17.5px);
+  }
+
+  #homeReviews .hr-directory-wrap {
+    margin-top: 32px;
+    padding-top: 20px;
+  }
+
+  #homeReviews .hr-directory-list {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #homeReviews .hr-directory-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  #homeReviews .hr-dir-pill {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
 /* ==========================================================================
    PREFERS-REDUCED-MOTION
    ========================================================================== */

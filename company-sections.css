@@ -7,6 +7,14 @@
   overflow: hidden;
 }
 
+.company-page .pf-title {
+  color: #ffffff !important;
+  font-size: clamp(52px, 8vw, 88px) !important;
+  font-weight: 500 !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.055em !important;
+}
+
 .company-dropdown-panel {
   width: 360px;
 }

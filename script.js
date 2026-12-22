@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================================================
   // 3. VideoHero Scroll-Bound Canvas Animation Engine
-  //    Scrub-controls 130 cinema frames of human & robot hand reaching and touching.
+  //    Scrub-controls 175 cinema frames of human & robot hand reaching and touching.
   //    Locked strictly within heroScrollContainer, completing at About Us section.
   // =========================================================================
   const canvas = document.getElementById('videoHeroCanvas');
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Step 1B: Immediately load Frame 105 (Peak connection touch frame with radiant golden portal)
     loadFrame(105);
 
-    // Step 2: Progressive Keyframe Stride across approach & connection peak (<150ms)
+    // Step 2: Progressive keyframe stride across the full Logo sequence
     const keyframes = [15, 30, 45, 60, 75, 80, 85, 90, 95, 100, 105, 115, 125, 135, 145, 155, 165, 175];
     keyframes.forEach(k => loadFrame(k));
 
