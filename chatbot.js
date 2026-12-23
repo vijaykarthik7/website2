@@ -29,7 +29,8 @@
    * Shared email dispatch helper used by Chatbot, Contact Brief Console, Estimator & Guardian form.
    */
   window.riyadviSendLeadEmail = async function sendLeadEmail(payload, opts) {
-    const timeoutMs = (opts && Number(opts.timeoutMs) > 0) ? Number(opts.timeoutMs) : 8000;
+    // FormSubmit can take 10–25s to complete SMTP handoff; never abort prematurely
+    const timeoutMs = (opts && Number(opts.timeoutMs) > 0) ? Number(opts.timeoutMs) : 45000;
     const body = Object.assign({
       source_page: window.location.href,
       submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
@@ -49,6 +50,7 @@
           'Accept': 'application/json'
         },
         body: JSON.stringify(body),
+        keepalive: true,
         signal: controller ? controller.signal : undefined
       });
     } finally {
@@ -124,9 +126,9 @@
       askService: `Got it! Which <strong>service or solution</strong> do you need for this meeting? Tap an option below or type your requirement:`,
       askSlot: `Great choice! Pick a convenient <strong>date &amp; time slot</strong> below (or type your preferred time):`,
       cancelled: `No problem—I've closed that flow cleanly. How else can I assist you today?`,
-      sendingNow: (recipient, summary) => `<strong>Got it! Sending your meeting request…</strong> Delivering details to <strong>${recipient}</strong>.${summary}`,
-      sentSuccess: (recipient, summary) => `<strong>Meeting request sent!</strong> Your details have been dispatched to <strong>${recipient}</strong>. Our team will contact you at your chosen slot.${summary}`,
-      sentFallback: (recipient, summary) => `I've prepared your meeting details below. Tap <strong>Send via Email App ↗</strong> to deliver straight to <strong>${recipient}</strong>:${summary}`,
+      sendingNow: (recipient, summary) => `<strong>Thank you! We have received your request.</strong> Our team will contact you shortly.${summary}`,
+      sentSuccess: (recipient, summary) => `<strong>Thank you! We have received your meeting request.</strong> Our team will contact you at your chosen slot.${summary}`,
+      sentFallback: (recipient, summary) => `<strong>Thank you! We have received your request.</strong> Our team will contact you shortly. You can also reach us directly on WhatsApp or add this slot to your calendar below.${summary}`,
       calcStep1: `Let's calculate an instant project estimate! First, choose your <strong>project type</strong>:`,
       calcStep2: (type) => `Nice — <strong>${type}</strong>. Next, choose your target <strong>scale / complexity</strong>:`,
       calcStep3: (scale) => `Got it (<strong>${scale}</strong>). What is your target <strong>delivery timeline</strong>?`,
@@ -162,9 +164,9 @@
       askService: `சரி! எந்த <strong>சேவை (Service)</strong> தேவை என்பதைக் கீழே தேர்வு செய்யவும் அல்லது தட்டச்சு செய்யவும்:`,
       askSlot: `சிறப்பு! உங்களுக்கு வசதியான <strong>நாள் &amp; நேரத்தை</strong> தேர்வு செய்யவும் (அல்லது நேரத்தை தட்டச்சு செய்யவும்):`,
       cancelled: `சரி, இந்த செயல்முறை ரத்து செய்யப்பட்டது. வேறு எந்த வகையில் உதவலாம்?`,
-      sendingNow: (recipient, summary) => `<strong>பெறப்பட்டது! உங்கள் சந்திப்பு கோரிக்கை அனுப்பப்படுகிறது…</strong> <strong>${recipient}</strong> முகவரிக்கு.${summary}`,
-      sentSuccess: (recipient, summary) => `<strong>சந்திப்பு கோரிக்கை அனுப்பப்பட்டது!</strong> உங்கள் விவரங்கள் <strong>${recipient}</strong> முகவரிக்கு அனுப்பப்பட்டுள்ளன. விரைவில் தொடர்பு கொள்வோம்.${summary}`,
-      sentFallback: (recipient, summary) => `உங்கள் சந்திப்பு விவரங்கள் தயார். <strong>${recipient}</strong>-க்கு அனுப்ப <strong>Email App ↗</strong> பொத்தானை அழுத்தவும்:${summary}`,
+      sendingNow: (recipient, summary) => `<strong>நன்றி! உங்கள் கோரிக்கையைப் பெற்றுள்ளோம்.</strong> எங்கள் குழு விரைவில் உங்களைத் தொடர்பு கொள்ளும்.${summary}`,
+      sentSuccess: (recipient, summary) => `<strong>நன்றி! உங்கள் சந்திப்பு கோரிக்கையைப் பெற்றுள்ளோம்.</strong> நீங்கள் தேர்வு செய்த நேரத்தில் எங்கள் குழு உங்களைத் தொடர்பு கொள்ளும்.${summary}`,
+      sentFallback: (recipient, summary) => `<strong>நன்றி! உங்கள் கோரிக்கையைப் பெற்றுள்ளோம்.</strong> எங்கள் குழு விரைவில் உங்களைத் தொடர்பு கொள்ளும். கீழே WhatsApp-இல் தொடர்பு கொள்ளலாம் அல்லது காலெண்டரில் சேர்க்கலாம்.${summary}`,
       calcStep1: `உடனடி திட்ட மதிப்பீட்டைக் கணக்கிடுவோம்! முதலில் <strong>திட்ட வகையை</strong> தேர்வு செய்யவும்:`,
       calcStep2: (type) => `தேர்வு: <strong>${type}</strong>. அடுத்து <strong>திட்ட அளவை</strong> தேர்வு செய்யவும்:`,
       calcStep3: (scale) => `சரி (<strong>${scale}</strong>). உங்கள் இலக்கு <strong>கால அளவு</strong> என்ன?`,
@@ -783,13 +785,14 @@
         preferred_slot: slot,
         language: currentLang.toUpperCase(),
         _subject: `New Meeting Request: ${name} (${service})`
-      }, { timeoutMs: 8000 });
+      }, { timeoutMs: 45000 });
       updateBotMessage(entry, t().sentSuccess(OFFICIAL_EMAIL, summaryHtml), instantActions);
-    } catch (_) {
+    } catch (err) {
+      console.warn('Chatbot meeting email dispatch issue:', err);
       updateBotMessage(entry, t().sentFallback(OFFICIAL_EMAIL, summaryHtml), [
-        { label: 'Send via Email App ↗', type: 'link', href: mailtoHref },
         { label: 'Add to Google Calendar ↗', type: 'link', href: gcalHref },
-        { label: 'Send via WhatsApp ↗', type: 'link', href: waHref }
+        { label: 'Chat on WhatsApp ↗', type: 'link', href: waHref },
+        { label: t().btnBookMeeting, type: 'start-meeting' }
       ]);
     }
   }
