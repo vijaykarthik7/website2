@@ -2421,9 +2421,9 @@ body {
 }
 
 .footer-container {
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 48px);
+  padding: 0 clamp(20px, 3.5vw, 48px);
   position: relative;
   z-index: 32;
   display: block !important;
@@ -2488,7 +2488,8 @@ body {
   display: flex !important;
   align-items: center;
   flex-wrap: wrap;
-  gap: 22px;
+  justify-content: flex-end;
+  gap: 10px 18px;
   visibility: visible !important;
   opacity: 1 !important;
   transform: none !important;
@@ -2496,11 +2497,12 @@ body {
 
 .footer-nav a {
   font-family: var(--font-body, 'Space Grotesk', sans-serif);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: #c5c1b6 !important;
   text-decoration: none;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
   transition: color 0.22s ease;
   visibility: visible !important;
   opacity: 1 !important;
