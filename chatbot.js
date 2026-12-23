@@ -314,13 +314,13 @@
     {
       keywords: ['award', 'recognition', 'techbehemoths', 'designrush', 'certificate', 'star of excellence', 'winner', 'விருது'],
       reply: () =>
-        `Riyadvi Software Technologies is globally honored: <strong>TechBehemoths Global Awards 2025 Winner in India</strong> (WordPress, ReactJS, SMM), <strong>DesignRush Top Web Development Company 2025</strong>, and <strong>Star of Excellence Award 2021</strong>.`,
+        `Riyadvi Software Technologies is globally honored: <strong>TechBehemoths Global Awards 2026 Winner in India</strong> (SMM, Web Development, WordPress), <strong>TechBehemoths Global Awards 2025 Winner in India</strong> (WordPress, ReactJS, SMM), <strong>DesignRush Top Web Development Company 2025</strong>, and <strong>Star of Excellence Award 2021</strong>.`,
       actions: [{ label: 'View Awards & Certificates →', type: 'scroll', target: '#awards' }]
     },
     {
       keywords: ['contact', 'phone', 'call', 'whatsapp', 'email', 'address', 'location', 'chennai', 'office', 'talk', 'number', 'தொடர்பு', 'அழைப்பு'],
       reply: () =>
-        `Reach our studio directly:<br>• <strong>Phone &amp; WhatsApp:</strong> <a href="${PHONE_TEL}">${PHONE_DISPLAY}</a><br>• <strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a><br>• <strong>Studio:</strong> 17, Aarti Arcade, Mylapore, Chennai 600004.`,
+        `Reach our studio directly:<br>• <strong>Phone &amp; WhatsApp:</strong> <a href="${PHONE_TEL}">${PHONE_DISPLAY}</a><br>• <strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a><br>• <strong>Studio:</strong> 17, Aarti Arcade, Dr. Radha Krishnan Salai, Krishnapuram, Mylapore, Chennai 600004.`,
       actions: [
         { label: 'Book a Meeting →', type: 'start-meeting' },
         { label: 'Chat on WhatsApp ↗', type: 'link', href: WHATSAPP_BASE },
@@ -374,7 +374,7 @@
     {
       keywords: ['service', 'offer', 'capability', 'what do you do', 'capabilities', 'solutions', 'சேவை'],
       reply: () =>
-        `We offer 8 digital engineering &amp; growth verticals:<br>• <strong>Web &amp; Custom Software</strong> (Next.js, React, AI Agents)<br>• <strong>Mobile Apps</strong> (Flutter, React Native)<br>• <strong>UI/UX Design &amp; E-Commerce</strong><br>• <strong>3D Modeling, AR/VR &amp; Game Dev</strong><br>• <strong>Digital Marketing &amp; Riyadvi Guardian</strong>`,
+        `We offer 10 digital engineering &amp; growth verticals:<br>• <strong>Web &amp; Custom Software</strong> (Next.js, React, AI/ML)<br>• <strong>Mobile Apps</strong> (Flutter, React Native, Kotlin)<br>• <strong>UI/UX Design &amp; E-Commerce</strong><br>• <strong>Cloud/DevOps, Data Analytics &amp; QA</strong><br>• <strong>Game Dev, 3D/AR-VR, Digital Marketing &amp; Riyadvi Guardian</strong>`,
       actions: [
         { label: 'View All Services →', type: 'link', href: '/services/', sameTab: true },
         { label: 'Instant Estimate →', type: 'start-calc' }
@@ -382,8 +382,8 @@
     },
     {
       keywords: ['portfolio', 'case study', 'case studies', 'projects', 'work', 'clients'],
-      reply: () => `Explore 700+ completed projects across FinTech, HealthTech, Retail, Real Estate, and SaaS in our Portfolio Showcase.`,
-      actions: [{ label: 'View Portfolio →', type: 'scroll', target: '#portfolio' }]
+      reply: () => `Browse our 41 verified TechBehemoths projects (5,187+ reported leads across Web Development, SMM &amp; Marketing, 3D &amp; AR/VR, and Mobile Apps) on our Portfolio page.`,
+      actions: [{ label: 'View Portfolio →', type: 'link', href: '/company#portfolio', sameTab: true }]
     },
     {
       keywords: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'greetings', 'வணக்கம்'],

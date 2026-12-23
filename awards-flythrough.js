@@ -182,6 +182,17 @@
       ]
     },
     {
+      type: 'announcement',
+      year: '2025',
+      eyebrow: 'GLOBAL RECOGNITION \u00B7 2025',
+      headlineLead: 'We Are Proud to Have Won the 2025',
+      headlineAccent: 'Official Certificate of Excellence',
+      organisation: 'TechBehemoths Berlin, Germany',
+      description:
+        'Riyadvi Software Technologies has been officially recognized as a 2025 Award Winner in India for excellence in WordPress, ReactJS, and Social Media Marketing.',
+      cue: 'Scroll down to unveil the certificate'
+    },
+    {
       year: '2025',
       title: 'Official Certificate of Excellence',
       organisation: 'TechBehemoths Berlin, Germany',
@@ -335,6 +346,17 @@
       ]
     },
     {
+      type: 'announcement',
+      year: '2026',
+      eyebrow: 'GLOBAL RECOGNITION \u00B7 2026',
+      headlineLead: 'We Are Proud to Have Won the 2026',
+      headlineAccent: 'Official Certificate of Excellence',
+      organisation: 'TechBehemoths Berlin, Germany \u2022 Dec 15, 2026',
+      description:
+        'Riyadvi Software Technologies has once again been honored as a 2026 Award Winner in India for excellence in SMM, Web Development, and WordPress.',
+      cue: 'Scroll down to unveil the certificate'
+    },
+    {
       year: '2026',
       title: 'Official Certificate of Excellence 2026',
       organisation: 'TechBehemoths Berlin, Germany \u2022 Dec 15, 2026',
@@ -409,11 +431,37 @@
       </article>
     `);
 
-    // Scenes 1..N: Data-driven Awards (alternating photo left / text left)
+    // Scenes 1..N: Data-driven Awards + Winner Announcements (preserving alternating award layout)
+    let awardDisplayIdx = 0;
     awards.forEach((award, idx) => {
       const sceneIdx = idx + 1;
-      const hudLabel = `${String(idx + 1).padStart(2, '0')} / ${award.year}`;
-      const isTextLeft = idx % 2 === 1;
+
+      if (award.type === 'announcement') {
+        const hudLabel = `WINNER \u00B7 ${award.year}`;
+        fragments.push(`
+          <article class="awft-scene awft-scene-announcement" data-scene-index="${sceneIdx}" data-hud-label="${escapeHtml(hudLabel)}" data-announcement="true">
+            <div class="awft-announce-wrap">
+              <div class="awft-eyebrow">${escapeHtml(award.eyebrow)}</div>
+              <h2 class="awft-announce-title">
+                <span class="awft-announce-lead">${escapeHtml(award.headlineLead)}</span>
+                <span class="awft-announce-accent">${escapeHtml(award.headlineAccent)}</span>
+              </h2>
+              <div class="awft-announce-org">${escapeHtml(award.organisation)}</div>
+              <p class="awft-announce-desc">${escapeHtml(award.description)}</p>
+              <div class="awft-announce-cue" aria-hidden="true">
+                <span>${escapeHtml(award.cue || 'Scroll down to unveil the certificate')}</span>
+                <span class="awft-launch-line"></span>
+              </div>
+            </div>
+          </article>
+        `);
+        return;
+      }
+
+      const displayNum = awardDisplayIdx + 1;
+      const hudLabel = `${String(displayNum).padStart(2, '0')} / ${award.year}`;
+      const isTextLeft = awardDisplayIdx % 2 === 1;
+      awardDisplayIdx++;
       const plateClass =
         award.mediaStyle === 'seal'
           ? 'is-seal-plate'

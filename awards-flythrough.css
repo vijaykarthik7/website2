@@ -255,6 +255,78 @@ body.awards-flythrough-page .subtle-grid-bg {
 }
 
 /* ==========================================================================
+   WINNER ANNOUNCEMENT SCENES (Right before 2025 & 2026 Certificates)
+   Calm typographic prelude — no certificate & no celebration confetti yet
+   ========================================================================== */
+.awft-announce-wrap {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2vh, 22px);
+}
+
+.awft-announce-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1vh, 10px);
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+}
+
+.awft-announce-lead {
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 500;
+  color: #f5f2ea;
+}
+
+.awft-announce-accent {
+  font-size: clamp(32px, 5.4vw, 68px);
+  font-weight: 700;
+  background: linear-gradient(125deg, #fff4cc 0%, #e5c887 48%, #c9942a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.awft-announce-org {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(11.5px, 1.15vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+
+.awft-announce-desc {
+  margin: 2px auto 0;
+  max-width: 60ch;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.7;
+  color: #c2bcb0;
+}
+
+.awft-announce-cue {
+  margin-top: 8px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e5c887;
+  opacity: 0.88;
+}
+
+/* ==========================================================================
    SCENES 2..N: AWARD EXHIBITS (Alternating 2-Column Layout)
    ========================================================================== */
 .awft-award-grid {
@@ -662,6 +734,29 @@ body.awards-flythrough-page .subtle-grid-bg {
     font-size: clamp(32px, 9.2vw, 52px);
   }
 
+  .awft-announce-lead {
+    font-size: clamp(18px, 5vw, 26px);
+  }
+
+  .awft-announce-accent {
+    font-size: clamp(26px, 7.6vw, 40px);
+  }
+
+  .awft-announce-org {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .awft-announce-desc {
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+
+  .awft-announce-cue {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
   .awft-next-word {
     font-size: clamp(58px, 18vw, 128px);
   }
@@ -753,6 +848,23 @@ body.awards-flythrough-page .subtle-grid-bg {
   .awft-hud-track {
     width: 132px;
   }
+
+  .awft-announce-wrap .awft-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .awft-announce-wrap .awft-eyebrow::before,
+  .awft-announce-wrap .awft-eyebrow::after {
+    width: 16px;
+  }
+
+  .awft-announce-org {
+    text-wrap: balance;
+    line-height: 1.5;
+  }
 }
 
 /* Ultra-compact phones (320px width) */
@@ -774,6 +886,43 @@ body.awards-flythrough-page .subtle-grid-bg {
 
   .awft-year {
     font-size: 30px;
+  }
+
+  .awft-announce-wrap {
+    gap: 10px;
+  }
+
+  .awft-announce-lead {
+    font-size: 16px;
+  }
+
+  .awft-announce-accent {
+    font-size: 23px;
+  }
+
+  .awft-announce-org {
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+  }
+
+  .awft-announce-wrap .awft-eyebrow {
+    font-size: 8.8px;
+    letter-spacing: 0.11em;
+    gap: 6px;
+  }
+
+  .awft-announce-wrap .awft-eyebrow::before,
+  .awft-announce-wrap .awft-eyebrow::after {
+    width: 12px;
+  }
+
+  .awft-announce-desc {
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .awft-announce-cue .awft-launch-line {
+    height: 20px;
   }
 
   .awft-title {
@@ -849,6 +998,33 @@ body.awards-flythrough-page .subtle-grid-bg {
   .awft-year {
     font-size: 32px;
     line-height: 0.92;
+  }
+
+  .awft-announce-wrap {
+    gap: 8px;
+    max-width: 640px;
+  }
+
+  .awft-announce-lead {
+    font-size: 17px;
+  }
+
+  .awft-announce-accent {
+    font-size: 26px;
+  }
+
+  .awft-announce-desc {
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .awft-announce-cue {
+    margin-top: 2px;
+    gap: 6px;
+  }
+
+  .awft-announce-cue .awft-launch-line {
+    height: 16px;
   }
 
   .awft-title {
