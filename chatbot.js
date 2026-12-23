@@ -11,12 +11,13 @@
 (function () {
   'use strict';
 
-  const OFFICIAL_EMAIL = 'info@riyadvisoftwaretechnologies.com';
+  // Testing recipient — restore 'info@riyadvisoftwaretechnologies.com' before final production handoff
+  const OFFICIAL_EMAIL = 'vijaykarthikeyanu77@gmail.com';
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`;
   const PHONE_DISPLAY = '+91 8072487427';
   const PHONE_TEL = 'tel:+918072487427';
   const WHATSAPP_BASE = 'https://wa.me/918072487427';
-  const EMAIL = OFFICIAL_EMAIL;
+  const EMAIL = 'info@riyadvisoftwaretechnologies.com';
 
   const STORAGE_KEY = 'riyadvi_chatbot_history_v2';
   const MEETING_STATE_KEY = 'riyadvi_chatbot_meeting_v2';
@@ -27,7 +28,8 @@
   /**
    * Shared email dispatch helper used by Chatbot, Contact Brief Console, Estimator & Guardian form.
    */
-  window.riyadviSendLeadEmail = async function sendLeadEmail(payload) {
+  window.riyadviSendLeadEmail = async function sendLeadEmail(payload, opts) {
+    const timeoutMs = (opts && Number(opts.timeoutMs) > 0) ? Number(opts.timeoutMs) : 8000;
     const body = Object.assign({
       source_page: window.location.href,
       submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
@@ -35,14 +37,23 @@
       _captcha: 'false'
     }, payload || {});
 
-    const res = await fetch(FORMSUBMIT_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(body)
-    });
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+    let res;
+    try {
+      res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(body),
+        signal: controller ? controller.signal : undefined
+      });
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success === 'false' || data.success === false) {
@@ -113,6 +124,7 @@
       askService: `Got it! Which <strong>service or solution</strong> do you need for this meeting? Tap an option below or type your requirement:`,
       askSlot: `Great choice! Pick a convenient <strong>date &amp; time slot</strong> below (or type your preferred time):`,
       cancelled: `No problem—I've closed that flow cleanly. How else can I assist you today?`,
+      sendingNow: (recipient, summary) => `<strong>Got it! Sending your meeting request…</strong> Delivering details to <strong>${recipient}</strong>.${summary}`,
       sentSuccess: (recipient, summary) => `<strong>Meeting request sent!</strong> Your details have been dispatched to <strong>${recipient}</strong>. Our team will contact you at your chosen slot.${summary}`,
       sentFallback: (recipient, summary) => `I've prepared your meeting details below. Tap <strong>Send via Email App ↗</strong> to deliver straight to <strong>${recipient}</strong>:${summary}`,
       calcStep1: `Let's calculate an instant project estimate! First, choose your <strong>project type</strong>:`,
@@ -150,6 +162,7 @@
       askService: `சரி! எந்த <strong>சேவை (Service)</strong> தேவை என்பதைக் கீழே தேர்வு செய்யவும் அல்லது தட்டச்சு செய்யவும்:`,
       askSlot: `சிறப்பு! உங்களுக்கு வசதியான <strong>நாள் &amp; நேரத்தை</strong> தேர்வு செய்யவும் (அல்லது நேரத்தை தட்டச்சு செய்யவும்):`,
       cancelled: `சரி, இந்த செயல்முறை ரத்து செய்யப்பட்டது. வேறு எந்த வகையில் உதவலாம்?`,
+      sendingNow: (recipient, summary) => `<strong>பெறப்பட்டது! உங்கள் சந்திப்பு கோரிக்கை அனுப்பப்படுகிறது…</strong> <strong>${recipient}</strong> முகவரிக்கு.${summary}`,
       sentSuccess: (recipient, summary) => `<strong>சந்திப்பு கோரிக்கை அனுப்பப்பட்டது!</strong> உங்கள் விவரங்கள் <strong>${recipient}</strong> முகவரிக்கு அனுப்பப்பட்டுள்ளன. விரைவில் தொடர்பு கொள்வோம்.${summary}`,
       sentFallback: (recipient, summary) => `உங்கள் சந்திப்பு விவரங்கள் தயார். <strong>${recipient}</strong>-க்கு அனுப்ப <strong>Email App ↗</strong> பொத்தானை அழுத்தவும்:${summary}`,
       calcStep1: `உடனடி திட்ட மதிப்பீட்டைக் கணக்கிடுவோம்! முதலில் <strong>திட்ட வகையை</strong> தேர்வு செய்யவும்:`,
@@ -574,12 +587,28 @@
     `;
     messagesEl.appendChild(row);
     messagesEl.scrollTop = messagesEl.scrollHeight;
+    return row;
   }
 
   function pushBotMessage(html, actions) {
     const botItem = { role: 'bot', html, actions: actions || [], time: nowTime() };
     history.push(botItem);
-    appendMessageEl(botItem);
+    const row = appendMessageEl(botItem);
+    persistState();
+    return { item: botItem, row };
+  }
+
+  function updateBotMessage(entry, html, actions) {
+    if (!entry || !entry.item) return;
+    entry.item.html = html;
+    entry.item.actions = actions || [];
+    if (entry.row && entry.row.isConnected) {
+      const bubble = entry.row.querySelector('.rcb-bubble');
+      if (bubble) {
+        bubble.innerHTML = `<div>${html}</div>${renderActions(entry.item.actions)}`;
+      }
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
     persistState();
   }
 
@@ -731,11 +760,19 @@
   }
 
   async function finalizeMeetingDispatch(name, phone, service, slot) {
-    const typing = createTypingIndicator();
     const summaryHtml = buildSummaryHtml(name, phone, service, slot, OFFICIAL_EMAIL);
     const mailtoHref = buildMailtoHref(name, phone, service, slot);
     const waHref = buildWhatsappMeetingHref(name, phone, service, slot);
     const gcalHref = buildGoogleCalendarUrl(name, phone, service, slot);
+
+    const instantActions = [
+      { label: 'Add to Google Calendar ↗', type: 'link', href: gcalHref },
+      { label: 'Chat on WhatsApp ↗', type: 'link', href: waHref },
+      { label: t().btnBookMeeting, type: 'start-meeting' }
+    ];
+
+    // Show confirmation & summary immediately so the chat never stalls waiting on FormSubmit
+    const entry = pushBotMessage(t().sendingNow(OFFICIAL_EMAIL, summaryHtml), instantActions);
 
     try {
       await window.riyadviSendLeadEmail({
@@ -746,16 +783,10 @@
         preferred_slot: slot,
         language: currentLang.toUpperCase(),
         _subject: `New Meeting Request: ${name} (${service})`
-      });
-      typing.remove();
-      pushBotMessage(t().sentSuccess(OFFICIAL_EMAIL, summaryHtml), [
-        { label: 'Add to Google Calendar ↗', type: 'link', href: gcalHref },
-        { label: 'Chat on WhatsApp ↗', type: 'link', href: waHref },
-        { label: t().btnBookMeeting, type: 'start-meeting' }
-      ]);
+      }, { timeoutMs: 8000 });
+      updateBotMessage(entry, t().sentSuccess(OFFICIAL_EMAIL, summaryHtml), instantActions);
     } catch (_) {
-      typing.remove();
-      pushBotMessage(t().sentFallback(OFFICIAL_EMAIL, summaryHtml), [
+      updateBotMessage(entry, t().sentFallback(OFFICIAL_EMAIL, summaryHtml), [
         { label: 'Send via Email App ↗', type: 'link', href: mailtoHref },
         { label: 'Add to Google Calendar ↗', type: 'link', href: gcalHref },
         { label: 'Send via WhatsApp ↗', type: 'link', href: waHref }

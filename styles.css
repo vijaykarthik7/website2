@@ -1114,6 +1114,16 @@ body {
   }
 }
 
+/* About page: use assets/fall golden waterfall scroll sequence full-bleed */
+body[data-page="about"] .video-hero-canvas {
+  background-image: url('/assets/fall/ezgif-frame-001.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  mix-blend-mode: normal;
+  filter: brightness(0.95) contrast(1.06) saturate(1.05);
+}
+
 .video-hero-ambient {
   position: absolute;
   top: 50%;

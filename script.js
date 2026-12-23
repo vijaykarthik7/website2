@@ -215,23 +215,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (canvas && (heroSection || aboutSection)) {
     const ctx = canvas.getContext('2d');
-    const TOTAL_FRAMES = 175;
+    const isAboutOnly = Boolean(aboutSection && !heroSection);
+    const TOTAL_FRAMES = isAboutOnly ? 191 : 175;
     const frames = new Array(TOTAL_FRAMES + 1);
     const isLoaded = new Array(TOTAL_FRAMES + 1).fill(false);
 
-    const isAboutOnly = Boolean(aboutSection && !heroSection);
-    let targetFrame = isAboutOnly ? 105 : 1;
-    let currentFrame = isAboutOnly ? 105 : 1;
+    let targetFrame = 1;
+    let currentFrame = 1;
     let renderedFrame = -1;
     let hasPlayedTouchChime = false;
 
     function getFrameSrc(index) {
       const num = String(index).padStart(3, '0');
+      if (isAboutOnly) {
+        return `/assets/fall/ezgif-frame-${num}.webp`;
+      }
       return `/assets/HeroAbout/VideoHero_frames/frame_${num}.webp`;
     }
 
     function getFallbackFrameSrc(index) {
       const num = String(index).padStart(3, '0');
+      if (isAboutOnly) {
+        return `/assets/fall/ezgif-frame-${num}.webp`;
+      }
       return `/assets/HeroAbout/VideoHero_frames/frame_${num}.png`;
     }
 
@@ -270,8 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
 
-      // Identify portrait or narrow viewports (e.g. mobile, portrait tablets)
-      const isNarrowOrPortrait = (cw / ch) < (iw / ih) * 0.92 || window.innerWidth <= 900;
+      // Identify portrait or narrow viewports (e.g. mobile, portrait tablets) — Home robotic-hands sequence fits width
+      const isNarrowOrPortrait = !isAboutOnly && ((cw / ch) < (iw / ih) * 0.92 || window.innerWidth <= 900);
 
       let nw, nh, cx, cy;
       if (isNarrowOrPortrait) {
@@ -283,12 +289,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // Position hands in the focal area with tight, balanced spacing between CTA and timeline
         cy = Math.round(ch * 0.47 - nh * 0.5);
       } else {
-        // Aspect ratio cover scale to immerse the widescreen desktop viewport
+        // Aspect ratio cover scale to immerse the viewport
         const r = Math.max(cw / iw, ch / ih);
         nw = Math.round(iw * r);
         nh = Math.round(ih * r);
         cx = Math.round((cw - nw) * 0.5);
-        cy = Math.round((ch - nh) * 0.5 + Math.min(45, Math.max(0, (nh - ch) * 0.28)));
+        cy = isAboutOnly
+          ? Math.round((ch - nh) * 0.5)
+          : Math.round((ch - nh) * 0.5 + Math.min(45, Math.max(0, (nh - ch) * 0.28)));
       }
 
       ctx.clearRect(0, 0, cw, ch);
@@ -311,6 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       };
       img.onerror = () => {
+        if (isAboutOnly) return;
         const fallback = new Image();
         fallback.onload = () => {
           frames[idx] = fallback;
@@ -330,11 +339,15 @@ document.addEventListener('DOMContentLoaded', () => {
       render();
     });
 
-    // Step 1B: Immediately load Frame 105 (Peak connection touch frame with radiant golden portal)
-    loadFrame(105);
+    // Step 1B: On Home robotic-hands sequence, preload peak connection frame 105 immediately
+    if (!isAboutOnly) {
+      loadFrame(105);
+    }
 
-    // Step 2: Progressive keyframe stride across the full Logo sequence
-    const keyframes = [15, 30, 45, 60, 75, 80, 85, 90, 95, 100, 105, 115, 125, 135, 145, 155, 165, 175];
+    // Step 2: Progressive keyframe stride across the full sequence
+    const keyframes = isAboutOnly
+      ? [16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 191]
+      : [15, 30, 45, 60, 75, 80, 85, 90, 95, 100, 105, 115, 125, 135, 145, 155, 165, 175];
     keyframes.forEach(k => loadFrame(k));
 
     // Step 3: Stream all remaining frames progressively in background without skipping
@@ -367,8 +380,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentY = window.scrollY || window.pageYOffset || 0;
         progress = Math.max(0, Math.min(1, (currentY - startY) / Math.max(1, totalDist - startY)));
       } else if (aboutSection) {
-        const totalDist = Math.max(1, aboutSection.offsetHeight - window.innerHeight * 0.85);
-        const currentY = Math.max(0, (window.scrollY || window.pageYOffset || 0) - aboutSection.offsetTop);
+        const whoWeAreEl = document.getElementById('whoWeAre');
+        const startTop = whoWeAreEl ? whoWeAreEl.offsetTop : aboutSection.offsetTop;
+        const endBottom = aboutSection.offsetTop + aboutSection.offsetHeight;
+        const totalDist = Math.max(1, (endBottom - startTop) - window.innerHeight * 0.9);
+        const currentY = Math.max(0, (window.scrollY || window.pageYOffset || 0) - startTop);
         progress = Math.max(0, Math.min(1, currentY / totalDist));
       } else {
         const endEl = homeOverviewSection || heroSection;
@@ -378,8 +394,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (isAboutOnly) {
-        // Dedicated About page: scrub connected halo through empowered synthesis (Frames 105 -> 175)
-        targetFrame = Math.max(105, Math.min(TOTAL_FRAMES, 105 + progress * (TOTAL_FRAMES - 105)));
+        // Dedicated About page: scrub full assets/fall waterfall sequence (Frames 1 -> 191)
+        targetFrame = Math.max(1, Math.min(TOTAL_FRAMES, 1 + progress * (TOTAL_FRAMES - 1)));
       } else if (heroSection && !aboutSection) {
         // Dedicated Hero + Overview page: approach and touch inside crisp AI/Cloud halo (Frames 1 -> 118)
         targetFrame = Math.max(1, Math.min(118, 1 + progress * 117));
@@ -441,33 +457,44 @@ document.addEventListener('DOMContentLoaded', () => {
       const vCanvas = document.getElementById('videoHeroCanvas');
       if (vCanvas) {
         vCanvas.style.opacity = '1';
-        vCanvas.style.mixBlendMode = 'screen';
-        vCanvas.style.filter = 'brightness(1.06) contrast(1.05) saturate(1.1)';
+        if (isAboutOnly) {
+          vCanvas.style.mixBlendMode = 'normal';
+          vCanvas.style.filter = 'brightness(0.95) contrast(1.06) saturate(1.05)';
+        } else {
+          vCanvas.style.mixBlendMode = 'screen';
+          vCanvas.style.filter = 'brightness(1.06) contrast(1.05) saturate(1.1)';
+        }
       }
 
       // Ambient warm golden glow throughout timeline
       if (videoHeroAmbient) {
-        const ambVal = Math.min(0.95, 0.65 + progress * 0.30);
-        videoHeroAmbient.style.opacity = ambVal.toFixed(2);
+        if (isAboutOnly) {
+          videoHeroAmbient.style.opacity = '0.28';
+        } else {
+          const ambVal = Math.min(0.95, 0.65 + progress * 0.30);
+          videoHeroAmbient.style.opacity = ambVal.toFixed(2);
+        }
         videoHeroAmbient.style.transform = 'translate(-50%, -50%) scale(1)';
         videoHeroAmbient.style.background = 'radial-gradient(circle, rgba(248, 225, 154, 0.36) 0%, rgba(212, 175, 55, 0.18) 35%, rgba(56, 189, 248, 0.06) 60%, transparent 75%)';
       }
 
-      // Audio micro-haptic when fingers make full connection touch (around progress 0.26 to 0.35)
-      if (progress >= 0.26 && progress <= 0.35) {
-        if (!hasPlayedTouchChime) {
-          AudioEngine.playBeep(1120, 'sine', 0.16, 0.03);
-          hasPlayedTouchChime = true;
+      // Audio micro-haptic when fingers make full connection touch (Home robotic-hands sequence only)
+      if (!isAboutOnly) {
+        if (progress >= 0.26 && progress <= 0.35) {
+          if (!hasPlayedTouchChime) {
+            AudioEngine.playBeep(1120, 'sine', 0.16, 0.03);
+            hasPlayedTouchChime = true;
+          }
+        } else if (progress < 0.20 || progress > 0.45) {
+          hasPlayedTouchChime = false;
         }
-      } else if (progress < 0.20 || progress > 0.45) {
-        hasPlayedTouchChime = false;
       }
     }
 
     // ScrollTrigger: Smoothly animates VideoHero across Hero and/or About Us milestones
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && (heroSection || aboutSection)) {
       gsap.registerPlugin(ScrollTrigger);
-      const vhStartEl = heroSection || aboutSection;
+      const vhStartEl = heroSection || (isAboutOnly ? (document.getElementById('whoWeAre') || aboutSection) : aboutSection);
       const vhEndEl = aboutSection || homeOverviewSection || heroSection;
 
       ScrollTrigger.create({

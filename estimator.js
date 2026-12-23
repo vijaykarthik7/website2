@@ -1367,7 +1367,7 @@
       if (typeof window.riyadviSendLeadEmail === 'function') {
         response = await window.riyadviSendLeadEmail(payload);
       } else {
-        const res = await fetch('https://formsubmit.co/ajax/info@riyadvisoftwaretechnologies.com', {
+        const res = await fetch('https://formsubmit.co/ajax/vijaykarthikeyanu77@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ _template: 'table', _captcha: 'false', ...payload })
