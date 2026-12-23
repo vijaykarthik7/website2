@@ -11,13 +11,12 @@
 (function () {
   'use strict';
 
-  // Testing recipient — restore 'info@riyadvisoftwaretechnologies.com' before final production handoff
-  const OFFICIAL_EMAIL = 'vijaykarthikeyanu77@gmail.com';
+  const OFFICIAL_EMAIL = 'info@riyadvisoftwaretechnologies.com';
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`;
   const PHONE_DISPLAY = '+91 8072487427';
   const PHONE_TEL = 'tel:+918072487427';
   const WHATSAPP_BASE = 'https://wa.me/918072487427';
-  const EMAIL = 'info@riyadvisoftwaretechnologies.com';
+  const EMAIL = OFFICIAL_EMAIL;
 
   const STORAGE_KEY = 'riyadvi_chatbot_history_v2';
   const MEETING_STATE_KEY = 'riyadvi_chatbot_meeting_v2';
