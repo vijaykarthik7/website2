@@ -26,12 +26,23 @@
 /* ==========================================================================
    1. INTERACTIVE INDUSTRY ECOSYSTEM (Pure Globe Background — Zero Extra BG)
    ========================================================================== */
+/* Industries uses one black fade overlay per section directly, so hide the global stage ::after */
+body[data-page="industries"] .earth-scroll-stage::after {
+  display: none;
+}
+
 .section-industries[data-ind-upgraded="true"] {
   position: relative;
-  background: transparent;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.46) 0%, rgba(5, 5, 8, 0.28) 50%, rgba(5, 5, 8, 0.48) 100%) !important;
   overflow: clip;
   padding: 96px 0 72px;
   min-height: 100vh;
+}
+
+.section-industries[data-ind-upgraded="true"]::before,
+.section-industries[data-ind-upgraded="true"]::after {
+  content: none !important;
+  display: none !important;
 }
 
 .section-industries[data-ind-upgraded="true"] > .section-container {

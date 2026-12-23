@@ -1,0 +1,856 @@
+/* ==========================================================================
+   HOME PAGE — EDITORIAL DARK HERO
+   Matches the Editorial dark spec strictly, keeping the animated
+   line-draw + forward-only rotating Riyadvi logo in the right column.
+   Transparent background: preserves #videoHeroStage & scroll animation.
+   ========================================================================== */
+
+/* Home uses one black fade overlay per section directly, so hide the global stage ::after to prevent double-darkening */
+body[data-page="home"] .video-hero-stage::after {
+  display: none;
+}
+
+#home.hero-section {
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.48) 0%, rgba(5, 5, 8, 0.34) 50%, rgba(5, 5, 8, 0.52) 100%);
+}
+
+#home .hero-container {
+  align-items: stretch;
+  justify-content: center;
+}
+
+/* Shell preserves #heroEditorialCenter for script.js scroll fade/translate */
+#home #heroEditorialCenter.eh-shell {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  padding: clamp(78px, 9.6vh, 94px) 0 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  box-sizing: border-box;
+  pointer-events: auto;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Two-column main content block: ~60% left / ~40% (max 440px) right */
+.eh-main {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
+  column-gap: 48px;
+  row-gap: 32px;
+  align-items: start;
+  padding: clamp(34px, 4.4vh, 52px) 0 clamp(18px, 3vh, 28px);
+  min-height: 0;
+}
+
+.eh-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Headline — Inter Tight 700, site gold gradient on italic accent */
+.eh-headline {
+  margin: 0;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, min(4.6vw, 8.2vh), 72px);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: #f5f2ea;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
+}
+
+.eh-headline-at {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.56em;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f5f2ea;
+}
+
+.eh-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  padding-right: 0.08em;
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 22%, #f5ba13 55%, #e08704 85%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #f5ba13;
+  filter: drop-shadow(0 2px 18px rgba(245, 186, 19, 0.35));
+}
+
+/* Supporting award sentence */
+.eh-desc {
+  margin: clamp(38px, 5.5vh, 52px) 0 0;
+  max-width: 540px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #b5b0a5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+/* Action row */
+.eh-actions {
+  margin-top: clamp(42px, 6vh, 56px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px 44px;
+}
+
+.eh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 4px;
+  border: none;
+  background: linear-gradient(135deg, #D4AF37 0%, #F4D36B 50%, #E8C875 100%);
+  color: #050505;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.eh-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.eh-btn-primary:focus-visible {
+  outline: 2px solid #f5f2ea;
+  outline-offset: 3px;
+}
+
+.eh-btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #f5f2ea;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(229, 200, 135, 0.72);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 2px 12px rgba(0, 0, 0, 0.8);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.eh-btn-link:hover {
+  color: #e5c887;
+  text-decoration-color: #e5c887;
+}
+
+.eh-btn-link:focus-visible {
+  outline: 2px solid #e5c887;
+  outline-offset: 4px;
+}
+
+/* Equal-width TechBehemoths 2025 & 2026 badge cards centered under rotating logo */
+.eh-awards-block {
+  margin-top: clamp(22px, 3vh, 30px);
+  width: 100%;
+  max-width: 410px;
+  text-align: center;
+}
+
+.eh-awards-block .eh-awards-text {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #b5b0a5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.eh-awards-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.eh-award-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 74px;
+  border-radius: 14px;
+  border: 1px solid rgba(240, 199, 94, 0.28);
+  background: #0e0e0e;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.eh-award-card--2025 {
+  background: #0b0b0b;
+  padding: 4px 8px;
+}
+
+.eh-award-card--2026 {
+  background: #161616;
+  padding: 4px 8px;
+}
+
+.eh-award-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 211, 107, 0.85);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(229, 200, 135, 0.24);
+}
+
+.eh-award-card:focus-visible {
+  outline: 2px solid #e5c887;
+  outline-offset: 3px;
+}
+
+.eh-award-banner-img,
+.eh-award-badge-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Right column: Animated Riyadvi logo + caption + TechBehemoths awards */
+.eh-right {
+  min-width: 0;
+  width: 100%;
+  max-width: 410px;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: clamp(32px, 5vh, 54px) 0 0;
+  perspective: 900px;
+}
+
+.eh-logo-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+}
+
+.eh-visual-slot {
+  position: relative;
+  width: min(100%, 184px);
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+/* Vector line-drawing trace overlay */
+.eh-logo-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 8px rgba(245, 186, 19, 0.55));
+}
+
+.eh-trace-path {
+  stroke: url(#ehLogoStrokeGrad);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  fill: rgba(245, 186, 19, 0);
+}
+
+.eh-visual-slot img.eh-hero-logo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+  opacity: 0;
+  transform: scale(0.96);
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(229, 200, 135, 0.22));
+}
+
+.eh-visual-slot.is-logo-ready .eh-trace-p1 {
+  animation: ehDrawLine 1.75s cubic-bezier(0.35, 0, 0.2, 1) 0.05s forwards,
+             ehTraceFadeOut 0.65s ease 2.15s forwards;
+}
+
+.eh-visual-slot.is-logo-ready .eh-trace-p2 {
+  animation: ehDrawLine 1.1s cubic-bezier(0.35, 0, 0.2, 1) 0.65s forwards,
+             ehTraceFadeOut 0.65s ease 2.15s forwards;
+}
+
+.eh-visual-slot.is-logo-ready .eh-trace-p3 {
+  animation: ehDrawLine 0.45s ease 1.4s forwards,
+             ehTraceFadeOut 0.65s ease 2.15s forwards;
+}
+
+.eh-visual-slot.is-logo-ready img.eh-hero-logo {
+  animation: ehLogoReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards,
+             ehLogoSpinFrontOnly 7.2s linear 2.55s infinite;
+  will-change: transform;
+}
+
+/* Single-image continuous 3D spin: strictly stays in (-89.5deg, +89.5deg) so R is NEVER mirrored */
+@keyframes ehLogoSpinFrontOnly {
+  0% {
+    transform: perspective(900px) rotateY(0deg);
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(229, 200, 135, 0.22));
+  }
+  24.99% {
+    transform: perspective(900px) rotateY(89.5deg);
+    filter: brightness(1.32) drop-shadow(0 0 26px rgba(245, 186, 19, 0.48));
+  }
+  25% {
+    transform: perspective(900px) rotateY(-89.5deg);
+    filter: brightness(1.32) drop-shadow(0 0 26px rgba(245, 186, 19, 0.48));
+  }
+  50% {
+    transform: perspective(900px) rotateY(0deg);
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(229, 200, 135, 0.22));
+  }
+  74.99% {
+    transform: perspective(900px) rotateY(89.5deg);
+    filter: brightness(1.32) drop-shadow(0 0 26px rgba(245, 186, 19, 0.48));
+  }
+  75% {
+    transform: perspective(900px) rotateY(-89.5deg);
+    filter: brightness(1.32) drop-shadow(0 0 26px rgba(245, 186, 19, 0.48));
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg);
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(229, 200, 135, 0.22));
+  }
+}
+
+@keyframes ehDrawLine {
+  0% {
+    stroke-dashoffset: 1000;
+    fill: rgba(245, 186, 19, 0);
+  }
+  78% {
+    stroke-dashoffset: 0;
+    fill: rgba(245, 186, 19, 0);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill: rgba(245, 186, 19, 0.16);
+  }
+}
+
+@keyframes ehTraceFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ehLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: brightness(1.38) drop-shadow(0 0 28px rgba(245, 186, 19, 0.55));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(229, 200, 135, 0.22));
+  }
+}
+
+.eh-caption {
+  margin-top: 10px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #a39b8a;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92), 0 2px 14px rgba(0, 0, 0, 0.88);
+}
+
+/* Lower band: 4 stats + single slim bottom credit & scroll line */
+.eh-lower {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.eh-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(229, 200, 135, 0.35);
+}
+
+.eh-stat {
+  padding: 18px 24px 16px;
+  min-width: 0;
+}
+
+.eh-stat:first-child {
+  padding-left: 0;
+}
+
+.eh-stat:last-child {
+  padding-right: 0;
+}
+
+.eh-stat:not(:last-child) {
+  border-right: 1px solid rgba(229, 200, 135, 0.16);
+}
+
+.eh-stat-val {
+  display: block;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f5f2ea;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+.eh-stat-label {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #b5b0a5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Bottom single row: scroll hint */
+.eh-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(229, 200, 135, 0.16);
+  padding-top: 4px;
+  padding-right: 78px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #b5b0a5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.eh-awards {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-width: 0;
+}
+
+.eh-awards-text {
+  font-size: 14px;
+  color: #a39b8a;
+}
+
+.eh-award-logos {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.eh-award-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.eh-award-link:hover {
+  opacity: 1;
+}
+
+.eh-award-link:focus-visible {
+  outline: 2px solid #e5c887;
+  outline-offset: 2px;
+}
+
+.eh-award-img--2025 {
+  height: 22px;
+  width: auto;
+  max-width: 295px;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.eh-award-img--2026 {
+  height: 22px;
+  width: auto;
+  max-width: 72px;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.eh-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #a39b8a;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s ease, opacity 0.3s ease;
+}
+
+.eh-scroll-hint:hover {
+  color: #f3efe6;
+}
+
+.eh-scroll-hint:focus-visible {
+  outline: 2px solid #e5c887;
+  outline-offset: 2px;
+}
+
+/* Short desktop viewports (e.g. 1280x720, 1366x768, 1536x740) */
+@media (min-width: 901px) and (max-height: 820px) {
+  #home #heroEditorialCenter.eh-shell {
+    padding-top: 76px;
+    padding-bottom: 12px;
+  }
+
+  .eh-main {
+    padding: 28px 0 14px;
+  }
+
+  .eh-headline {
+    font-size: clamp(36px, min(4.6vw, 8.0vh), 68px);
+  }
+
+  .eh-desc {
+    margin-top: 42px;
+    font-size: 17.5px;
+  }
+
+  .eh-actions {
+    margin-top: 44px;
+  }
+
+  .eh-awards-block {
+    margin-top: 20px;
+  }
+
+  .eh-award-card {
+    height: 62px;
+  }
+
+  .eh-right {
+    margin-top: 22px;
+  }
+
+  .eh-visual-slot {
+    width: min(100%, 150px);
+  }
+
+  .eh-stat {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .eh-stat-val {
+    font-size: 44px;
+  }
+}
+
+/* Tablet / stacked layout (<= 1180px matches styles.css relative hero flow) */
+@media (max-width: 1180px) {
+  #home .hero-container {
+    padding: 100px clamp(20px, 4vw, 40px) 28px;
+  }
+
+  #home #heroEditorialCenter.eh-shell {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    height: auto;
+    padding: 0;
+  }
+}
+
+/* Under 900px: clean centered single-column stack with 2x2 stats grid */
+@media (max-width: 900px) {
+  /* Stacked hero is taller than 100vh: keep stats/footer readable while scrolling */
+  #home #heroEditorialCenter.eh-shell {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .eh-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 10px 0 28px;
+    text-align: center;
+  }
+
+  .eh-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .eh-desc {
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 16.5px;
+    max-width: 500px;
+  }
+
+  .eh-actions {
+    margin-top: 24px;
+    justify-content: center;
+    gap: 16px 28px;
+  }
+
+  .eh-right {
+    justify-self: center;
+    align-items: center;
+    max-width: 440px;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .eh-visual-slot {
+    width: min(100%, 158px);
+    aspect-ratio: 1 / 1;
+  }
+
+  .eh-awards-block {
+    margin-top: 18px;
+    max-width: 100%;
+  }
+
+  .eh-award-card {
+    height: 62px;
+  }
+
+  .eh-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: center;
+  }
+
+  .eh-stat {
+    padding: 18px 14px 16px;
+  }
+
+  .eh-stat:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid rgba(229, 200, 135, 0.16);
+  }
+
+  .eh-stat:nth-child(even) {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .eh-stat:nth-child(1),
+  .eh-stat:nth-child(2) {
+    border-bottom: 1px solid rgba(229, 200, 135, 0.16);
+  }
+
+  .eh-stat-val {
+    font-size: clamp(32px, 6.2vw, 46px);
+  }
+
+  .eh-stat-label {
+    font-size: 14px;
+  }
+
+  .eh-bottom {
+    justify-content: center;
+    padding-top: 6px;
+    padding-right: 0;
+  }
+}
+
+/* Mobile (<= 768px): tight balanced clearance below fixed navbar */
+@media (max-width: 768px) {
+  #home.hero-section {
+    padding: 0 18px 20px;
+  }
+
+  #home .hero-container {
+    max-width: 100%;
+    padding: 84px 0 12px;
+  }
+
+  .eh-desc {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  .eh-bottom {
+    padding-top: 6px;
+    padding-right: 0;
+    gap: 4px 16px;
+  }
+
+  .eh-award-img--2025 {
+    height: 18px;
+    max-width: 240px;
+  }
+
+  .eh-award-img--2026 {
+    height: 20px;
+  }
+}
+
+/* Under 520px: clean centered layout, compact side-by-side badges & 2x2 stats */
+@media (max-width: 520px) {
+  .eh-main {
+    gap: 22px;
+    padding: 6px 0 24px;
+  }
+
+  .eh-headline {
+    font-size: clamp(29px, 8.2vw, 38px);
+    line-height: 1.08;
+  }
+
+  .eh-headline-at {
+    font-size: 0.6em;
+    margin-top: 8px;
+  }
+
+  .eh-desc {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .eh-actions {
+    margin-top: 20px;
+    gap: 14px 24px;
+  }
+
+  .eh-btn-primary {
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: 15px;
+  }
+
+  .eh-btn-link {
+    font-size: 15.5px;
+  }
+
+  .eh-visual-slot {
+    width: min(100%, 138px);
+  }
+
+  .eh-awards-block .eh-awards-text {
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+
+  .eh-awards-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .eh-award-card {
+    height: 56px;
+    border-radius: 10px;
+    padding: 4px 6px;
+  }
+
+  .eh-stat {
+    padding: 15px 10px 14px;
+  }
+
+  .eh-stat-val {
+    font-size: clamp(28px, 8.5vw, 36px);
+  }
+
+  .eh-stat-label {
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+
+  .eh-bottom {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eh-btn-primary,
+  .eh-btn-link,
+  .eh-award-link,
+  .eh-scroll-hint {
+    transition: none !important;
+  }
+
+  .eh-logo-trace {
+    display: none !important;
+  }
+
+  .eh-visual-slot img.eh-hero-logo {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

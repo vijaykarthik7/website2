@@ -367,8 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     setTimeout(loadNextBatch, 60);
 
-    // Scroll progress smoothly spans Hero and/or About Us timeline
-    const homeOverviewSection = document.getElementById('homeOverview');
+    // Scroll progress smoothly spans the entire Home page through #homeCta (or About Us on combined pages)
+    const homeOverviewSection = document.getElementById('homeCta') || document.getElementById('industryFocus') || document.getElementById('homeOverview') || document.getElementById('customerSatisfaction');
 
     function updateScrollProgress(forcedProgress) {
       let progress;
@@ -397,8 +397,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Dedicated About page: scrub full assets/fall waterfall sequence (Frames 1 -> 191)
         targetFrame = Math.max(1, Math.min(TOTAL_FRAMES, 1 + progress * (TOTAL_FRAMES - 1)));
       } else if (heroSection && !aboutSection) {
-        // Dedicated Hero + Overview page: approach and touch inside crisp AI/Cloud halo (Frames 1 -> 118)
-        targetFrame = Math.max(1, Math.min(118, 1 + progress * 117));
+        // Dedicated Home page: scrub full approach, AI/Cloud halo touch, and release (Frames 1 -> TOTAL_FRAMES)
+        targetFrame = Math.max(1, Math.min(TOTAL_FRAMES, 1 + progress * (TOTAL_FRAMES - 1)));
       } else {
         const p_split = 0.28;
         let calculatedFrame;
@@ -424,10 +424,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Cinematic text fade:
-      // Keep hero headline, buttons, and stats clear on load, then gracefully fade out (0.02 to 0.20 of overall journey)
-      // as the user scrolls away from Hero into About Us
-      const overlayFade = progress < 0.02 ? 1 : Math.max(0, 1 - (progress - 0.02) / 0.18);
-      const translateY = -progress * 80;
+      // Keep Home hero crisp and visible while scrolling down naturally; keep fade on Hero+About combined view
+      const isHomeOnly = heroSection && !aboutSection;
+      const overlayFade = isHomeOnly
+        ? 1
+        : (progress < 0.02 ? 1 : Math.max(0, 1 - (progress - 0.02) / 0.18));
+      const translateY = isHomeOnly ? 0 : -progress * 80;
 
       if (heroEditorialCenter) {
         heroEditorialCenter.style.opacity = overlayFade.toFixed(2);
@@ -3135,10 +3137,15 @@ void main(void) {
 
     // Registry of standalone elements (section headers, badges, titles, descriptions, standalone cards)
     const singleSelectors = [
-      // Home Reviews Section (Client Reviews Orbit)
-      '#homeReviews .hr-orbit-col',
-      '#homeReviews .hr-kicker',
-      '#homeReviews .hr-quote-stage',
+      // Home Company Speciality, Client Focus, Industry Focus & Closing CTA
+      '#homeServices .hs-head',
+      '#homeServices .fr-list-col',
+      '#homeServices .fr-chart-col',
+      '#clientFocus .fx-head-row',
+      '#clientFocus .fx-axis-bar',
+      '#industryFocus .fx-head-row',
+      '#industryFocus .fx-axis-bar',
+      '#homeCta .hcta-inner',
 
       // About Section
       '#about .timeline-01-badge',

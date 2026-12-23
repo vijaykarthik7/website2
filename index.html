@@ -42,12 +42,17 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=12.8">
 
   <link rel="stylesheet" href="/chatbot.css?v=2.0">
   <link rel="stylesheet" href="/company-sections.css?v=1.3">
-  <link rel="stylesheet" href="/customer-satisfaction.css?v=1.3">
-  <link rel="stylesheet" href="/home-reviews.css?v=4.2">
+  <link rel="stylesheet" href="/customer-satisfaction.css?v=1.7">
+  <link rel="stylesheet" href="/home-showcase.css?v=1.9">
+  <link rel="stylesheet" href="/home-editorial-hero.css?v=3.3">
+  <link rel="stylesheet" href="/home-focus-sections.css?v=1.6">
 
   <!-- JSON-LD Organization Schema Markup -->
   <script type="application/ld+json">
@@ -306,261 +311,103 @@
     <section class="hero-section" id="home">
       <div class="hero-container">
 
-        <!-- Layer 1: Modern Centered Editorial Hero (Matching Reference Design) -->
-        <div class="hero-editorial-center" id="heroEditorialCenter">
-          <h1 class="hero-editorial-title" id="heroHeadlineMain">
-            <span class="hero-title-line">Innovative solutions to move</span>
-            <span class="hero-title-line">your <span class="hero-serif-accent">business forward</span></span>
-          </h1>
-
-          <div class="hero-editorial-actions">
-            <!-- Pill CTA Button -->
-            <a href="/contact" class="hero-pill-cta" id="exploreServicesHeroBtn">
-              <span class="hero-pill-text">Contact Now</span>
-              <span class="hero-pill-arrow-wrap">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-            </a>
-          </div>
-
-          <!-- Hero Trust Metrics Bar (700+ Completed Projects, 300+ In Progress, 1200+ Satisfied Clients, 100% Satisfaction) -->
-          <div class="hero-metrics-bar" id="heroMetricsBar">
-            <!-- Metric 1: Completed Project -->
-            <div class="hero-metric-item">
-              <div class="hero-metric-icon icon-completed">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <rect x="2" y="3" width="6" height="6" rx="1"></rect>
-                  <rect x="16" y="3" width="6" height="6" rx="1"></rect>
-                  <rect x="9" y="15" width="6" height="6" rx="1"></rect>
-                  <path d="M5 9v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path>
-                  <path d="M12 14v1"></path>
-                </svg>
-              </div>
-              <div class="hero-metric-info">
-                <span class="hero-metric-label">Completed Project</span>
-                <span class="hero-metric-val" data-count="700" data-suffix="+">700+</span>
+        <!-- Editorial Dark Hero (keeps #heroEditorialCenter for existing scroll fade) -->
+        <div class="hero-editorial-center eh-shell" id="heroEditorialCenter">
+          <div class="eh-main">
+            <!-- Left (~60%): Headline, supporting award line, buttons -->
+            <div class="eh-left">
+              <h1 class="eh-headline" id="heroHeadlineMain">
+                Innovative solutions to move your <em class="eh-serif">business forward</em> <span class="eh-headline-at">at Riyadvi Software Technologies</span>
+              </h1>
+              <p class="eh-desc">
+                Riyadvi Software Technologies is the 2025 award-winning company in India for WordPress, ReactJS and SMM services.
+              </p>
+              <div class="eh-actions">
+                <a href="/contact" class="eh-btn-primary" id="exploreServicesHeroBtn">Contact now</a>
+                <a href="/company#portfolio" class="eh-btn-link">See our work</a>
               </div>
             </div>
 
-            <!-- Metric 2: Project Progress -->
-            <div class="hero-metric-item">
-              <div class="hero-metric-icon icon-progress">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z">
-                  </path>
-                  <path
-                    d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
-                  </path>
-                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
-                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
-                </svg>
-              </div>
-              <div class="hero-metric-info">
-                <span class="hero-metric-label">Project Progress</span>
-                <span class="hero-metric-val" data-count="300" data-suffix="+">300+</span>
-              </div>
-            </div>
+            <!-- Right corner: Animated line-draw trace transforming into forward-facing spinning Riyadvi logo + awards -->
+            <div class="eh-right">
+              <figure class="eh-logo-figure">
+                <div class="eh-visual-slot" id="ehLogoWrap" title="Click to replay logo animation">
+                  <svg class="eh-logo-trace" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="ehLogoStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff4c8" />
+                        <stop offset="45%" stop-color="#f5ba13" />
+                        <stop offset="80%" stop-color="#e5c887" />
+                        <stop offset="100%" stop-color="#a87c24" />
+                      </linearGradient>
+                    </defs>
+                    <path class="eh-trace-path eh-trace-p1" pathLength="1000"
+                      d="M 85 49 L 139 50 L 148 55 L 157 68 L 159 82 L 155 94 L 145 105 L 137 109 L 129 110 L 129 112 L 148 132 L 149 147 L 110 103 L 135 101 L 147 92 L 150 86 L 150 73 L 144 63 L 133 58 L 70 58 L 66 60 L 63 71 L 60 75 L 58 75 L 58 77 L 66 84 L 72 93 L 112 137 L 114 152 L 107 147 L 107 145 L 100 139 L 100 137 L 94 132 L 94 130 L 88 125 L 88 123 L 43 72 L 53 71 L 51 65 L 58 68 L 62 57 L 42 62 L 40 62 L 38 58 L 37 48 L 39 48 L 41 54 L 45 56 L 57 53 L 54 42 L 64 43 L 65 46 L 67 45 L 70 38 L 75 33 L 69 29 L 69 25 L 66 21 L 73 17 L 78 17 L 82 20 L 82 27 L 79 32 L 85 33 L 84 49 Z" />
+                    <path class="eh-trace-path eh-trace-p2" pathLength="1000"
+                      d="M 113 117 L 120 123 L 120 125 L 155 164 L 154 177 L 154 175 L 152 175 L 144 164 L 136 157 L 136 155 L 129 149 L 129 147 L 122 141 L 122 139 L 77 88 L 76 85 L 86 84 L 86 86 L 113 116 Z" />
+                    <path class="eh-trace-path eh-trace-p3" pathLength="1000"
+                      d="M 71 47 L 73 46 L 72 42 L 67 47 L 71 48 Z" />
+                  </svg>
+                  <img src="/assets/riyadvilogo.png" alt="Riyadvi Software Technologies Emblem" class="eh-hero-logo">
+                </div>
+                <figcaption class="eh-caption">Human and technology, working together.</figcaption>
+              </figure>
 
-            <!-- Metric 3: Satisfied Clients -->
-            <div class="hero-metric-item">
-              <div class="hero-metric-icon icon-clients">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <div class="hero-metric-info">
-                <span class="hero-metric-label">Satisfied Clients</span>
-                <span class="hero-metric-val" data-count="1200" data-suffix="+">1200+</span>
-              </div>
-            </div>
-
-            <!-- Metric 4: Client Satisfaction -->
-            <div class="hero-metric-item">
-              <div class="hero-metric-icon icon-satisfaction">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
-              </div>
-              <div class="hero-metric-info">
-                <span class="hero-metric-label">Client Satisfaction</span>
-                <span class="hero-metric-val" data-count="100" data-suffix="%">100%</span>
+              <!-- TechBehemoths Awards placed right under the rotating logo -->
+              <div class="eh-awards-block">
+                <span class="eh-awards-text">TechBehemoths Awards 2025 &middot; Winner 2026</span>
+                <div class="eh-awards-showcase" id="heroAwardBadges">
+                  <a href="https://techbehemoths.com/awards-2025/certificates/6a58f7e3-4772-4971-823c-5b6350c91308"
+                    target="_blank" rel="noopener noreferrer"
+                    class="eh-award-card eh-award-card--2025" id="heroAwardBanner2025"
+                    aria-label="TechBehemoths 2025 Award-Winning Company — View Certificate">
+                    <img src="/assets/awards/award_tb_badge_2025.png"
+                      alt="TechBehemoths Awards 2025"
+                      class="eh-award-banner-img">
+                  </a>
+                  <a href="https://techbehemoths.com/awards-2026/certificates/01a27b17-d7b7-70b8-ad97-064c544aa34a"
+                    target="_blank" rel="noopener noreferrer"
+                    class="eh-award-card eh-award-card--2026" id="heroAwardBadge"
+                    aria-label="Riyadvi Software Technologies, TechBehemoths Awards 2026 winner for SMM — View Certificate">
+                    <img src="/assets/awards/Batch%202026.png"
+                      alt="TechBehemoths Winner 2026"
+                      class="eh-award-badge-img">
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Recognized Global Awards Badges (2025 Tri-Vertical Banner & 2026 Winner) -->
-          <div class="hero-awards-showcase" id="heroAwardBadges">
-            <a href="https://techbehemoths.com/awards-2025/certificates/6a58f7e3-4772-4971-823c-5b6350c91308"
-              target="_blank" rel="noopener noreferrer"
-              class="hero-award-badge hero-award-badge--2025" id="heroAwardBanner2025"
-              aria-label="TechBehemoths 2025 Award-Winning Company — View Certificate">
-              <img src="/assets/awards/award_tb_banner_2025.png"
-                alt="Riyadvi Software Technologies — 2025 Award-Winning Company in India for WordPress, ReactJS & SMM"
-                class="hero-award-banner-img">
-            </a>
-            <a href="https://techbehemoths.com/awards-2026/certificates/01a27b17-d7b7-70b8-ad97-064c544aa34a"
-              target="_blank" rel="noopener noreferrer"
-              class="hero-award-badge hero-award-badge--2026" id="heroAwardBadge"
-              aria-label="Riyadvi Software Technologies, TechBehemoths Awards 2026 winner for SMM — View Certificate">
-              <img src="/assets/awards/Batch%202026.png" alt="TechBehemoths Winner 2026" class="hero-award-badge-img">
-            </a>
+          <!-- Bottom band: 4 stats + single-line award credit with small unboxed logos & scroll hint -->
+          <div class="eh-lower">
+            <div class="eh-stats" id="heroMetricsBar" aria-label="Company highlights">
+              <div class="eh-stat">
+                <span class="eh-stat-val" data-eh-count="700" data-eh-suffix="+">700+</span>
+                <span class="eh-stat-label">Completed projects</span>
+              </div>
+              <div class="eh-stat">
+                <span class="eh-stat-val" data-eh-count="300" data-eh-suffix="+">300+</span>
+                <span class="eh-stat-label">Project progress</span>
+              </div>
+              <div class="eh-stat">
+                <span class="eh-stat-val" data-eh-count="1200" data-eh-suffix="+">1200+</span>
+                <span class="eh-stat-label">Satisfied clients</span>
+              </div>
+              <div class="eh-stat">
+                <span class="eh-stat-val" data-eh-count="100" data-eh-suffix="%">100%</span>
+                <span class="eh-stat-label">Client satisfaction</span>
+              </div>
+            </div>
+
+            <div class="eh-bottom">
+              <a href="#customerSatisfaction" class="eh-scroll-hint" id="scrollDownHint"
+                aria-label="Scroll to connect to the next section">
+                Scroll to connect <span aria-hidden="true">&darr;</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <!-- Subtle Interactive Scroll Cue -->
-        <a href="#homeOverview" class="scroll-down-hint" id="scrollDownHint"
-          aria-label="Scroll to Synthesis &amp; Capabilities">
-          <span class="scroll-hint-text">Scroll to Connect</span>
-          <span class="scroll-hint-icon"></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Below-the-Fold Compact Marketing Solution Spotlight -->
-    <section class="section-home-overview" id="homeOverview" aria-label="Marketing &amp; Growth Solution">
-      <div class="home-mkt-grid">
-        <!-- Left Isometric Visual (Gold & Obsidian Palette) -->
-        <div class="home-mkt-visual" aria-hidden="true">
-          <svg class="home-mkt-svg" viewBox="0 0 560 430" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="mktGoldBar" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f8e19a" />
-                <stop offset="100%" stop-color="#a87d22" stop-opacity="0.35" />
-              </linearGradient>
-              <linearGradient id="mktPlatformTop" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#252018" />
-                <stop offset="100%" stop-color="#121015" />
-              </linearGradient>
-              <linearGradient id="mktCoreGlow" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e5c887" stop-opacity="0.48" />
-                <stop offset="100%" stop-color="#d4af37" stop-opacity="0.12" />
-              </linearGradient>
-              <radialGradient id="mktAmbient" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#e5c887" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#e5c887" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-
-            <!-- Subtle ambient backdrop glow -->
-            <ellipse cx="270" cy="220" rx="240" ry="175" fill="url(#mktAmbient)" />
-
-            <!-- Isometric faint lattice grid -->
-            <g stroke="rgba(229, 200, 135, 0.08)" stroke-width="1">
-              <line x1="40" y1="160" x2="360" y2="345" />
-              <line x1="90" y1="130" x2="410" y2="315" />
-              <line x1="140" y1="100" x2="460" y2="285" />
-              <line x1="460" y1="145" x2="140" y2="330" />
-              <line x1="410" y1="115" x2="90" y2="300" />
-              <line x1="510" y1="175" x2="190" y2="360" />
-            </g>
-
-            <!-- Ascending analytics bars along upper arc -->
-            <rect x="64" y="138" width="14" height="32" rx="3" fill="rgba(229,200,135,0.22)" />
-            <rect x="92" y="122" width="14" height="44" rx="3" fill="rgba(229,200,135,0.3)" />
-            <rect x="120" y="104" width="14" height="58" rx="3" fill="rgba(229,200,135,0.42)" />
-            <rect x="148" y="88" width="14" height="70" rx="3" fill="rgba(229,200,135,0.55)" />
-            <rect x="176" y="64" width="16" height="90" rx="3" fill="url(#mktGoldBar)" />
-            <rect x="206" y="42" width="16" height="106" rx="3" fill="url(#mktGoldBar)" />
-            <rect x="236" y="54" width="16" height="92" rx="3" fill="url(#mktGoldBar)" />
-            <rect x="266" y="28" width="18" height="116" rx="3" fill="url(#mktGoldBar)" />
-
-            <!-- Floating Analytics Pie Disc -->
-            <ellipse cx="380" cy="112" rx="46" ry="54" transform="rotate(-14 380 112)" fill="rgba(229, 200, 135, 0.14)"
-              stroke="rgba(229, 200, 135, 0.35)" stroke-width="1.2" />
-            <path d="M380 112 L380 62 A46 54 0 0 1 420 96 Z" fill="#e5c887" opacity="0.72" />
-
-            <!-- Growth area curve -->
-            <path d="M120 265 Q230 280 310 218 T445 148 L445 268 L120 268 Z" fill="rgba(212, 175, 55, 0.11)" />
-            <path d="M120 265 Q230 280 310 218 T445 148" stroke="#e5c887" stroke-width="2.2" fill="none" />
-
-            <!-- Central Isometric Command Platform -->
-            <polygon points="240,185 345,245 240,305 135,245" fill="url(#mktCoreGlow)" stroke="#e5c887"
-              stroke-width="1.4" />
-            <polygon points="135,245 240,305 240,335 135,275" fill="#171411" stroke="rgba(229,200,135,0.35)" />
-            <polygon points="345,245 240,305 240,335 345,275" fill="#0f0e13" stroke="rgba(229,200,135,0.28)" />
-
-            <!-- 4 Floating Isometric Module Tiles -->
-            <!-- Top Left -->
-            <g transform="translate(0, 0)">
-              <polygon points="105,198 150,224 105,250 60,224" fill="url(#mktPlatformTop)"
-                stroke="rgba(229,200,135,0.55)" />
-              <polygon points="105,210 130,224 105,238 80,224" fill="rgba(229,200,135,0.45)" />
-            </g>
-            <!-- Top Right -->
-            <g transform="translate(0, 0)">
-              <polygon points="382,195 427,221 382,247 337,221" fill="url(#mktPlatformTop)"
-                stroke="rgba(229,200,135,0.55)" />
-              <polygon points="382,207 407,221 382,235 357,221" fill="rgba(229,200,135,0.45)" />
-            </g>
-            <!-- Bottom Left -->
-            <g transform="translate(0, 0)">
-              <polygon points="105,305 150,331 105,357 60,331" fill="url(#mktPlatformTop)"
-                stroke="rgba(229,200,135,0.55)" />
-              <polygon points="105,317 130,331 105,345 80,331" fill="rgba(229,200,135,0.45)" />
-            </g>
-            <!-- Bottom Right -->
-            <g transform="translate(0, 0)">
-              <polygon points="382,305 427,331 382,357 337,331" fill="url(#mktPlatformTop)"
-                stroke="rgba(229,200,135,0.55)" />
-              <polygon points="382,317 407,331 382,345 357,331" fill="rgba(229,200,135,0.45)" />
-            </g>
-
-            <!-- Strategist Figures Standing on Platform -->
-            <!-- Figure 1 (Front with briefcase) -->
-            <circle cx="212" cy="144" r="9" fill="#f5deb0" />
-            <path d="M201 160 C201 153 223 153 223 160 L225 196 L199 196 Z" fill="#2b2620" stroke="#e5c887"
-              stroke-width="0.9" />
-            <rect x="202" y="196" width="8" height="36" rx="2" fill="#18161a" />
-            <rect x="213" y="196" width="8" height="36" rx="2" fill="#1f1c22" />
-            <rect x="223" y="186" width="14" height="18" rx="2" fill="#d4af37" />
-
-            <!-- Figure 2 (Pointing toward growth pie/chart) -->
-            <circle cx="242" cy="126" r="9" fill="#f5deb0" />
-            <path d="M232 142 C232 135 253 135 255 142 L288 122 L292 130 L254 156 L254 184 L231 184 Z" fill="#252019"
-              stroke="#e5c887" stroke-width="0.9" />
-            <rect x="233" y="184" width="8" height="36" rx="2" fill="#18161a" />
-            <rect x="244" y="184" width="8" height="36" rx="2" fill="#1f1c22" />
-          </svg>
-        </div>
-
-        <!-- Right Copy & Key Offerings -->
-        <div class="home-mkt-content">
-          <h2 class="home-mkt-title">The perfect solution for <span class="hero-serif-accent">your Marketing</span></h2>
-          <p class="home-mkt-lead">Discover how we help businesses grow with our innovative and tailored digital
-            marketing strategies.</p>
-
-          <div class="home-mkt-stat">
-            <span class="home-mkt-stat-num">1200+</span>
-            <span class="home-mkt-stat-label">Satisfied Clients</span>
-          </div>
-
-          <div class="home-mkt-features">
-            <div class="home-mkt-feature">
-              <h3>Running the Ads</h3>
-              <p>We create impactful ad campaigns designed to maximize your reach and ROI.</p>
-            </div>
-            <div class="home-mkt-feature">
-              <h3>Managing Social Media &amp; Posters</h3>
-              <p>Our team ensures your brand is visible and engaging across all platforms.</p>
-            </div>
-          </div>
-
-          <div class="home-mkt-actions">
-            <a href="/services/digital-marketing" class="home-pillar-link">Explore Digital Marketing &rarr;</a>
-            <a href="/contact" class="home-mkt-btn">Start a Project &rarr;</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -589,82 +436,91 @@
       </div>
     </section>
 
-    <!-- Client Reviews Orbital Showcase (#homeReviews) -->
-    <section class="hr-section" id="homeReviews" aria-label="Client Reviews">
-      <div class="hr-container" id="hrHoverZone">
-        <!-- Left Column: Orbital 5.0 Ring & 5 Interactive Client Avatars -->
-        <div class="hr-orbit-col">
-          <div class="hr-orbit" id="hrOrbit">
-            <!-- SVG Ring Track & 7-Second Gold Progress Stroke -->
-            <svg class="hr-orbit-svg" viewBox="0 0 460 460" fill="none" aria-hidden="true">
-              <circle class="hr-orbit-track" cx="230" cy="230" r="180" />
-              <circle class="hr-orbit-progress" id="hrOrbitProgress" cx="230" cy="230" r="180" pathLength="1000"
-                stroke-dasharray="1000" stroke-dashoffset="1000" />
-            </svg>
-
-            <!-- Rotating Ring Layer Holding Avatars -->
-            <div class="hr-orbit-ring" id="hrOrbitRing" role="tablist" aria-label="Select a client review"></div>
-
-            <!-- Center Disc: 5.0 Verified Rating -->
-            <div class="hr-center-disc">
-              <span class="hr-center-score">5.0</span>
-              <div class="hr-center-stars" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
-                </svg>
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
-                </svg>
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
-                </svg>
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
-                </svg>
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
-                </svg>
-              </div>
-              <span class="hr-center-label">16 Verified Reviews</span>
-            </div>
-          </div>
+    <!-- Company Speciality Section (#homeServices) — Transparent Interactive Focus Rings -->
+    <section class="home-services-section" id="homeServices" aria-labelledby="hsHeading">
+      <div class="hs-container">
+        <div class="hs-head">
+          <span class="hs-eyebrow">EXPERTISE &amp; FOCUS</span>
+          <h2 class="hs-title" id="hsHeading">Company <span class="hero-serif-accent">Speciality</span></h2>
+          <p class="hs-subtitle">Where Riyadvi Software Technologies&rsquo; expertise concentrates &mdash; services, technologies, and which clients they fit best.</p>
         </div>
 
-        <!-- Right Column: Editorial Review Quote -->
-        <div class="hr-review-col" aria-live="polite">
-          <h2 class="hr-kicker" id="hrHeading">What our clients say after launch</h2>
+        <div class="fr-layout" id="frWidget">
+          <!-- Left (~50%): Interactive Service Button List -->
+          <div class="fr-list-col">
+            <div class="fr-list" id="frList" role="group" aria-label="Company services focus breakdown"></div>
+            <div class="fr-foot-link-wrap">
+              <a href="/services" class="hs-all-link">Explore all 10 services <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
 
-          <div class="hr-quote-stage" id="hrQuoteStage">
-            <blockquote class="hr-quote" id="hrQuoteText"></blockquote>
-
-            <div class="hr-author-block">
-              <div class="hr-author-name" id="hrAuthorName"></div>
-              <div class="hr-author-meta" id="hrAuthorMeta"></div>
-              <div class="hr-service-row">
-                <span class="hr-service-pill" id="hrServiceTag"></span>
-                <span class="hr-sample-flag" id="hrSampleFlag" hidden>Sample text</span>
-                <div class="hr-nav-controls" aria-label="Review navigation">
-                  <button type="button" class="hr-nav-btn" id="hrPrevBtn" aria-label="Previous review">&larr;</button>
-                  <span class="hr-nav-counter" id="hrNavCounter">01 / 16</span>
-                  <button type="button" class="hr-nav-btn" id="hrNextBtn" aria-label="Next review">&rarr;</button>
-                </div>
+          <!-- Right (~50%): Concentric Focus Rings Chart + Description + Tour Toggle -->
+          <div class="fr-chart-col">
+            <div class="fr-chart-stage">
+              <svg class="fr-svg" id="frSvg" viewBox="0 0 360 360" role="img"
+                aria-label="Concentric focus rings chart showing Riyadvi Software Technologies service breakdown: Digital Marketing 15%, SMM 15%, B2B Lead Generation 10%, 3D Design 10%, Web Development 10%, and Other services 40%."></svg>
+              <div class="fr-center-overlay" aria-live="polite">
+                <span class="fr-center-pct" id="frCenterPct">15%</span>
+                <span class="fr-center-name" id="frCenterName">Digital Marketing</span>
               </div>
             </div>
+
+            <p class="fr-active-desc" id="frActiveDesc" aria-live="polite"></p>
+
+            <button type="button" class="fr-tour-btn" id="frTourBtn" aria-pressed="false">
+              <span class="fr-tour-dot" aria-hidden="true"></span>
+              <span id="frTourLabel">PAUSE TOUR</span>
+            </button>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Complete Directory Strip: All 16 Verified Client Reviews -->
-      <div class="hr-directory-wrap">
-        <div class="hr-directory-head">
-          <span class="hr-directory-label">All 16 verified reviews &mdash; TechBehemoths &amp; Google</span>
+    <!-- Section 1: Client Focus — Transparent "Coin Stacks" Component -->
+    <section class="cf-section" id="clientFocus" aria-labelledby="cfHeading">
+      <div class="fx-inner">
+        <div class="fx-head-row">
+          <h2 class="fx-heading" id="cfHeading">Client <em class="fx-serif">focus</em></h2>
+          <p class="fx-caption">Every coin is 10% of our client work, stacked by project budget.</p>
         </div>
-        <div class="hr-directory-list" id="hrDirectoryList" role="tablist" aria-label="All client reviews"></div>
+
+        <div class="cf-grid" id="cfGrid" role="group" aria-label="Client focus breakdown by project budget"></div>
+
+        <div class="fx-axis-bar" aria-hidden="true">
+          <span>&larr; Smaller projects</span>
+          <span>Larger projects &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Industry Focus — Transparent "Skyline" Component -->
+    <section class="if-section" id="industryFocus" aria-labelledby="ifHeading">
+      <div class="fx-inner">
+        <div class="fx-head-row">
+          <h2 class="fx-heading" id="ifHeading">Industry <em class="fx-serif">focus</em></h2>
+          <p class="fx-caption">Every floor is 5% of our work. The taller the building, the more we build there.</p>
+        </div>
+
+        <div class="if-grid" id="ifGrid" role="group" aria-label="Industry focus breakdown"></div>
+
+        <div class="fx-axis-bar" aria-hidden="true">
+          <span>&larr; Where we build the most</span>
+          <span>Where we build a little less &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band (#homeCta) -->
+    <section class="home-cta-section" id="homeCta" aria-labelledby="hctaHeading">
+      <div class="hcta-inner">
+        <span class="hs-eyebrow">START A CONVERSATION</span>
+        <h2 class="hcta-title" id="hctaHeading">Ready to build <span class="hero-serif-accent">what&rsquo;s next?</span></h2>
+        <p class="hcta-desc">Tell us about your goals and our team will map out scope, timeline, and budget with clear milestones from day one.</p>
+        <div class="hcta-actions">
+          <a href="/contact" class="hcta-btn-primary">Start a Project <span aria-hidden="true">&rarr;</span></a>
+          <a href="/estimator" class="hcta-btn-ghost">Estimate Your Project</a>
+        </div>
+        <a href="/company#portfolio" class="hcta-portfolio-link">Explore our portfolio &rarr;</a>
       </div>
     </section>
   </main>
@@ -700,9 +556,9 @@
       <div class="footer-bottom">
         <p class="footer-copyright">&copy; 2026 Riyadvi Software Technologies Pvt. Ltd. All rights reserved.</p>
         <div class="footer-bottom-links">
-          <a href="/about">Privacy Policy</a>
+          <a href="/privacy-policy">Privacy Policy</a>
           <span class="footer-sep">&bull;</span>
-          <a href="/about">Terms</a>
+          <a href="/terms-and-conditions">Terms</a>
           <span class="footer-sep">&bull;</span>
           <a href="https://techbehemoths.com/awards-2025/certificates/6a58f7e3-4772-4971-823c-5b6350c91308"
             target="_blank" rel="noopener noreferrer">Award Certificate</a>
@@ -721,9 +577,12 @@
   <script src="/assets/ScrollTrigger.min.js"></script>
   <!-- Lenis Smooth Inertial Scroll -->
   <script src="/assets/lenis.min.js"></script>
-  <script src="/script.js?v=11.4"></script>
+  <script src="/script.js?v=12.0"></script>
   <script src="/customer-satisfaction.js?v=1.3"></script>
-  <script src="/home-reviews.js?v=4.2"></script>
+  <script src="/home-speciality.js?v=2.1"></script>
+  <script src="/home-editorial-hero.js?v=1.2"></script>
+  <script src="/home-client-focus.js?v=1.1"></script>
+  <script src="/home-industry-focus.js?v=1.1"></script>
 
   <script src="/chatbot.js?v=2.7"></script>
 </body>

@@ -3,7 +3,7 @@
   z-index: 2;
   padding: clamp(72px, 8vw, 124px) 0;
   border-top: 1px solid rgba(212, 175, 55, 0.16);
-  background: linear-gradient(180deg, rgba(8, 7, 10, 0.72), rgba(11, 10, 14, 0.82));
+  background: linear-gradient(180deg, rgba(8, 7, 10, 0.52), rgba(11, 10, 14, 0.60));
   overflow: hidden;
 }
 

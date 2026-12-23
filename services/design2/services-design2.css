@@ -386,6 +386,7 @@ section[id],
   align-items: center;
   padding: 80px 0 120px 0;
   overflow: hidden;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.36) 0%, rgba(5, 5, 8, 0.24) 50%, rgba(5, 5, 8, 0.40) 100%);
 }
 
 .d2-manifesto-grid {
@@ -698,6 +699,7 @@ body.d2-body .d2-manifesto-body,
   justify-content: center;
   min-height: calc(100vh - 124px);
   box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.36) 0%, rgba(5, 5, 8, 0.24) 50%, rgba(5, 5, 8, 0.40) 100%);
 }
 
 .d2-svc-hero-grid {

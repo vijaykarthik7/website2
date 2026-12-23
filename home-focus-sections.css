@@ -1,0 +1,417 @@
+/* ==========================================================================
+   HOME PAGE — CLIENT FOCUS ("COIN STACKS") & INDUSTRY FOCUS ("SKYLINE")
+   Two separate transparent sections. Flat, quiet, editorial style.
+   No background color, gradient, overlay, glows, glass cards, or pills.
+   ========================================================================== */
+
+#clientFocus.cf-section,
+#industryFocus.if-section {
+  position: relative;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.48) 0%, rgba(5, 5, 8, 0.34) 50%, rgba(5, 5, 8, 0.52) 100%);
+  padding: 72px 5% 64px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #f5f2ea;
+  box-sizing: border-box;
+}
+
+.fx-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Shared Heading Row */
+.fx-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.fx-heading {
+  margin: 0;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f5f2ea;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.fx-heading .fx-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  padding-right: 0.08em;
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 22%, #f5ba13 55%, #e08704 85%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #f5ba13;
+  filter: drop-shadow(0 2px 18px rgba(245, 186, 19, 0.35));
+}
+
+.fx-caption {
+  margin: 0;
+  max-width: 340px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #b5b0a5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Shared Bottom Axis Caption Rule */
+.fx-axis-bar {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(229, 200, 135, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #b5b0a5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   SECTION 1: CLIENT FOCUS — COIN STACKS
+   ========================================================================== */
+.cf-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.cf-col {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  color: #f3efe6;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 44px;
+  transition: opacity 300ms ease;
+}
+
+.cf-col:focus-visible {
+  outline: 2px solid #f3efe6;
+  outline-offset: 4px;
+}
+
+.cf-grid.has-active .cf-col:not(.is-active) {
+  opacity: 0.3;
+}
+
+.cf-stack {
+  height: 168px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid #f3efe6;
+  padding-bottom: 6px;
+  box-sizing: border-box;
+}
+
+.cf-coin {
+  width: 132px;
+  max-width: 100%;
+  height: 22px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f3dc9a 0%, #D4AF37 55%, #b88b22 100%);
+  border-bottom: 4px solid #7d5b10;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transform: translateY(0);
+  transition: transform 350ms cubic-bezier(.3, 1.5, .5, 1) calc(var(--j, 0) * 60ms);
+}
+
+.cf-col.is-active .cf-coin {
+  transform: translateY(calc(-1 * (8px + var(--j, 0) * 4px)));
+}
+
+.cf-pct {
+  margin-top: 18px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f5f2ea;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+  transition: color 300ms ease;
+}
+
+.cf-col.is-active .cf-pct {
+  color: #f4d36b;
+}
+
+.cf-name {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f5f2ea;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+.cf-range {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #b5b0a5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   SECTION 2: INDUSTRY FOCUS — SKYLINE
+   ========================================================================== */
+.if-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 24px 12px;
+}
+
+.if-col {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  color: #f3efe6;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 44px;
+  transition: opacity 300ms ease;
+}
+
+.if-col:focus-visible {
+  outline: 2px solid #f3efe6;
+  outline-offset: 4px;
+}
+
+.if-grid.has-active .if-col:not(.is-active) {
+  opacity: 0.3;
+}
+
+.if-stack {
+  height: 160px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid #f3efe6;
+  padding-bottom: 6px;
+  box-sizing: border-box;
+}
+
+.if-floor {
+  width: 96px;
+  max-width: 100%;
+  height: 36px;
+  background: linear-gradient(135deg, #f3dc9a 0%, #D4AF37 55%, #b88b22 100%);
+  border-bottom: 4px solid #7d5b10;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transform: translateY(0);
+  transition: transform 350ms cubic-bezier(.3, 1.5, .5, 1) calc(var(--j, 0) * 60ms);
+}
+
+.if-col.is-active .if-floor {
+  transform: translateY(calc(-1 * (8px + var(--j, 0) * 4px)));
+}
+
+.if-win {
+  width: 8px;
+  height: 12px;
+  background: #6e4f0e;
+  display: block;
+  flex-shrink: 0;
+}
+
+.if-pct {
+  margin-top: 16px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f5f2ea;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+  transition: color 300ms ease;
+}
+
+.if-col.is-active .if-pct {
+  color: #f4d36b;
+}
+
+.if-name {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 42px;
+  color: #f5f2ea;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Scroll-down staggered fade-in-up for columns (never overrides hover fade once revealed) */
+.fx-reveal-ready .cf-col,
+.fx-reveal-ready .if-col {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--fx-delay, 0ms),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--fx-delay, 0ms);
+}
+
+.fx-reveal-ready.is-fx-in .cf-col,
+.fx-reveal-ready.is-fx-in .if-col {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+html.scroll-reveal-active #clientFocus .scroll-reveal-item,
+html.scroll-reveal-active #industryFocus .scroll-reveal-item {
+  filter: none !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE — Tablet & Mobile (no horizontal scroll at 360px)
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .cf-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px 20px;
+  }
+
+  .if-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 32px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  #clientFocus.cf-section,
+  #industryFocus.if-section {
+    padding: 56px 5% 52px;
+  }
+
+  .fx-head-row {
+    margin-bottom: 36px;
+  }
+
+  .cf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+
+  .cf-stack {
+    height: 132px;
+  }
+
+  .cf-coin {
+    width: 112px;
+    height: 20px;
+    border-radius: 10px;
+  }
+
+  .cf-pct {
+    font-size: 44px;
+  }
+
+  .cf-name {
+    font-size: 17px;
+  }
+
+  .cf-range {
+    font-size: 14px;
+  }
+
+  .if-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+
+  .if-stack {
+    height: 130px;
+  }
+
+  .if-floor {
+    width: 88px;
+    height: 32px;
+    gap: 8px;
+  }
+
+  .if-win {
+    width: 7px;
+    height: 10px;
+  }
+
+  .if-pct {
+    font-size: 38px;
+  }
+
+  .if-name {
+    font-size: 15.5px;
+    min-height: 38px;
+  }
+
+  .fx-axis-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-col,
+  .cf-coin,
+  .cf-pct,
+  .if-col,
+  .if-floor,
+  .if-pct {
+    transition: none !important;
+  }
+
+  .cf-col.is-active .cf-coin,
+  .if-col.is-active .if-floor {
+    transform: none !important;
+  }
+
+  .fx-reveal-ready .cf-col,
+  .fx-reveal-ready .if-col {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

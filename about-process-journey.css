@@ -7,9 +7,7 @@
   position: relative;
   z-index: 6;
   width: 100%;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.56) 0%, rgba(5, 5, 8, 0.42) 50%, rgba(5, 5, 8, 0.58) 100%) !important;
   color: #d6d2c8;
   border: none !important;
   box-shadow: none !important;

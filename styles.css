@@ -1456,6 +1456,13 @@ body[data-page="about"] .video-hero-canvas {
   );
 }
 
+/* Prevent double black fade on pages whose sections already carry their own overlay */
+body[data-page="services"] .rocket-scroll-stage::after,
+body[data-page="estimator"] .handani-scroll-stage::after,
+body[data-page="contact"] .handani-scroll-stage::after {
+  display: none;
+}
+
 .handani-telemetry-hud {
   display: none !important;
 }
@@ -3953,7 +3960,7 @@ body[data-page="about"] .video-hero-canvas {
 .section-timeline-01,
 .section-about {
   position: relative;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.68) 55%, rgba(0, 0, 0, 0.55) 100%) !important;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.46) 55%, rgba(0, 0, 0, 0.42) 100%) !important;
   padding: 24px 0 130px 0;
   margin-top: 0;
   overflow: visible;
@@ -5077,7 +5084,7 @@ body[data-page="about"] .video-hero-canvas {
 .section-capabilities {
   position: relative;
   padding: 130px 0 120px 0;
-  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 70%), rgba(5, 5, 7, 0.72);
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 70%), rgba(5, 5, 7, 0.48);
   overflow: hidden;
   z-index: 2;
 }
@@ -8360,7 +8367,7 @@ body[data-page="about"] .video-hero-canvas {
 .section-tech-ecosystem {
   position: relative;
   padding: 110px 0;
-  background: radial-gradient(ellipse at 50% 50%, rgba(5, 5, 8, 0.36) 0%, rgba(5, 5, 8, 0.72) 75%, rgba(2, 2, 4, 0.90) 100%) !important;
+  background: radial-gradient(ellipse at 50% 50%, rgba(5, 5, 8, 0.28) 0%, rgba(5, 5, 8, 0.46) 75%, rgba(2, 2, 4, 0.62) 100%) !important;
   z-index: 2;
   overflow: hidden;
   scroll-margin-top: 80px;
@@ -8430,7 +8437,7 @@ body[data-page="about"] .video-hero-canvas {
   padding: 120px 0;
   background: 
     radial-gradient(ellipse 70% 45% at 50% 30%, rgba(248, 225, 154, 0.24) 0%, rgba(212, 175, 55, 0.12) 35%, rgba(97, 218, 251, 0.08) 55%, transparent 75%),
-    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(18, 15, 24, 0.42) 0%, rgba(10, 9, 15, 0.75) 65%, rgba(5, 5, 8, 0.94) 100%) !important;
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(18, 15, 24, 0.30) 0%, rgba(10, 9, 15, 0.48) 65%, rgba(5, 5, 8, 0.66) 100%) !important;
   border-top: 1px solid rgba(212, 175, 55, 0.12);
   border-bottom: 1px solid rgba(212, 175, 55, 0.12);
   z-index: 2;
@@ -9529,7 +9536,7 @@ body[data-page="about"] .video-hero-canvas {
 .section-clients {
   position: relative;
   padding: 120px 0 130px 0;
-  background: radial-gradient(ellipse at 50% 50%, rgba(5, 5, 8, 0.36) 0%, rgba(5, 5, 8, 0.72) 75%, rgba(2, 2, 4, 0.90) 100%) !important;
+  background: radial-gradient(ellipse at 50% 50%, rgba(5, 5, 8, 0.28) 0%, rgba(5, 5, 8, 0.46) 75%, rgba(2, 2, 4, 0.62) 100%) !important;
   border-top: 1px solid rgba(212, 175, 55, 0.12);
   border-bottom: 1px solid rgba(212, 175, 55, 0.12);
   z-index: 2;
@@ -9577,7 +9584,7 @@ body[data-page="about"] .video-hero-canvas {
 .section-contact-full {
   position: relative;
   padding: 120px 0 140px 0;
-  background: radial-gradient(ellipse at 50% 50%, rgba(5, 5, 8, 0.36) 0%, rgba(5, 5, 8, 0.72) 75%, rgba(2, 2, 4, 0.90) 100%) !important;
+  background: radial-gradient(ellipse at 50% 50%, rgba(5, 5, 8, 0.28) 0%, rgba(5, 5, 8, 0.46) 75%, rgba(2, 2, 4, 0.62) 100%) !important;
   border-top: 1px solid rgba(212, 175, 55, 0.12);
   z-index: 2;
   overflow: hidden;
