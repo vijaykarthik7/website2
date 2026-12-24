@@ -51,7 +51,7 @@ body.awards-flythrough-page .subtle-grid-bg {
 }
 
 /* ==========================================================================
-   WARP TUNNEL RINGS LAYER (4 Gold Concentric Rings)
+   WARP TUNNEL RINGS LAYER (4 Gold Concentric Rings + Rotating Solar Glow)
    ========================================================================== */
 .awft-rings-layer {
   position: absolute;
@@ -61,6 +61,93 @@ body.awards-flythrough-page .subtle-grid-bg {
   z-index: 1;
 }
 
+/* Rotating golden sun corona & solar rays */
+.awft-rings-layer::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 92vh);
+  height: min(92vw, 92vh);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 211, 78, 0.14) 0%, rgba(245, 217, 138, 0.08) 38%, rgba(217, 154, 32, 0.04) 64%, transparent 74%),
+    conic-gradient(
+      from 0deg,
+      rgba(255, 211, 78, 0.22) 0deg,
+      transparent 34deg,
+      rgba(245, 217, 138, 0.16) 72deg,
+      transparent 112deg,
+      rgba(255, 211, 78, 0.24) 150deg,
+      transparent 192deg,
+      rgba(217, 154, 32, 0.18) 235deg,
+      transparent 282deg,
+      rgba(255, 211, 78, 0.22) 320deg,
+      rgba(255, 211, 78, 0.22) 360deg
+    );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.85) 62%, #000 72%, transparent 76%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.85) 62%, #000 72%, transparent 76%);
+  filter: blur(8px);
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.awft-stage.is-fireworks-active .awft-rings-layer::before {
+  opacity: 1;
+  animation: awftSunRotate 28s linear infinite, awftSunPulse 5.5s ease-in-out infinite;
+}
+
+/* Counter-rotating outer solar rim halo */
+.awft-rings-layer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(94vw, 94vh);
+  height: min(94vw, 94vh);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 211, 78, 0.34);
+  background: conic-gradient(
+    from 90deg,
+    rgba(255, 211, 78, 0.45) 0deg,
+    transparent 55deg,
+    rgba(245, 217, 138, 0.38) 140deg,
+    transparent 205deg,
+    rgba(255, 211, 78, 0.42) 275deg,
+    transparent 335deg,
+    rgba(255, 211, 78, 0.45) 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 67.5%, #000 68.5%, #000 70.5%, transparent 71.5%);
+  mask-image: radial-gradient(circle, transparent 67.5%, #000 68.5%, #000 70.5%, transparent 71.5%);
+  box-shadow: 0 0 65px rgba(255, 211, 78, 0.24), inset 0 0 48px rgba(217, 154, 32, 0.16);
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.awft-stage.is-fireworks-active .awft-rings-layer::after {
+  opacity: 1;
+  animation: awftSunRotateReverse 36s linear infinite;
+}
+
+@keyframes awftSunRotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes awftSunRotateReverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes awftSunPulse {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
 .awft-warp-ring {
   position: absolute;
   left: 50%;
@@ -68,8 +155,8 @@ body.awards-flythrough-page .subtle-grid-bg {
   width: min(92vw, 92vh);
   height: min(92vw, 92vh);
   border-radius: 50%;
-  border: 1px solid #e5c887;
-  box-shadow: 0 0 24px rgba(229, 200, 135, 0.16), inset 0 0 24px rgba(229, 200, 135, 0.08);
+  border: 1px solid rgba(245, 217, 138, 0.72);
+  box-shadow: 0 0 34px rgba(255, 211, 78, 0.24), inset 0 0 30px rgba(217, 154, 32, 0.14);
   transform: translate3d(-50%, -50%, 0) scale(0.08);
   opacity: 0;
   will-change: transform, opacity;
@@ -123,6 +210,45 @@ body.awards-flythrough-page .subtle-grid-bg {
   opacity: 1;
 }
 
+.awft-fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  will-change: opacity;
+}
+
+.awft-stage.is-fireworks-active .awft-fireworks-canvas {
+  opacity: 1;
+}
+
+/* Subtle golden illumination on circular frame & central text readability scrim during 2025 fireworks */
+.awft-stage.is-fireworks-active .awft-warp-ring {
+  box-shadow: 0 0 38px rgba(245, 206, 108, 0.28), inset 0 0 32px rgba(229, 200, 135, 0.14);
+}
+
+.awft-scene-announcement[data-award-fireworks] .awft-announce-wrap {
+  position: relative;
+}
+
+.awft-scene-announcement[data-award-fireworks].is-active-scene .awft-announce-wrap {
+  animation: awftPopupEnter 0.7s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.awft-scene-announcement[data-award-fireworks] .awft-announce-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -24px -36px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 48%, rgba(7, 6, 5, 0.68) 0%, rgba(7, 6, 5, 0.36) 56%, transparent 80%);
+  pointer-events: none;
+  z-index: -1;
+}
+
 /* Subtle celebratory halo pulse on the 2025 & 2026 Official Certificate cards */
 @keyframes awftWinnerCardPulse {
   0%, 100% {
@@ -135,8 +261,29 @@ body.awards-flythrough-page .subtle-grid-bg {
   }
 }
 
+@keyframes awftPopupEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(34px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.035) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.awft-scene.is-celebration-scene.is-active-scene .awft-text-col {
+  animation: awftPopupEnter 0.65s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
 .awft-scene.is-celebration-scene.is-active-scene .awft-media-card {
-  animation: awftWinnerCardPulse 3.2s ease-in-out infinite;
+  animation:
+    awftPopupEnter 0.72s cubic-bezier(0.22, 1.25, 0.36, 1) 0.08s both,
+    awftWinnerCardPulse 3.2s ease-in-out 0.8s infinite;
 }
 
 /* ==========================================================================
@@ -215,14 +362,27 @@ body.awards-flythrough-page .subtle-grid-bg {
   margin: 0;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: clamp(44px, 7.6vw, 104px);
+  font-size: clamp(38px, 6.2vw, 84px);
   line-height: 0.98;
   letter-spacing: -0.03em;
-  color: #f5f2ea;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
 }
 
 .awft-intro-title .awft-title-gold {
-  color: #e5c887;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: inline-block;
+  padding: 0 10px 8px;
+  line-height: 1.08;
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 22%, #f5ba13 55%, #e08704 85%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #f5ba13;
+  filter: drop-shadow(0 2px 20px rgba(245, 186, 19, 0.45));
 }
 
 .awft-intro-sub {
@@ -230,7 +390,7 @@ body.awards-flythrough-page .subtle-grid-bg {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(15px, 1.5vw, 19px);
   font-weight: 400;
-  color: #b5b0a5;
+  color: #d4cfc4;
   letter-spacing: 0.04em;
 }
 
@@ -280,18 +440,20 @@ body.awards-flythrough-page .subtle-grid-bg {
 }
 
 .awft-announce-lead {
-  font-size: clamp(22px, 3vw, 38px);
+  font-size: clamp(20px, 2.4vw, 32px);
   font-weight: 500;
   color: #f5f2ea;
 }
 
 .awft-announce-accent {
-  font-size: clamp(32px, 5.4vw, 68px);
+  font-size: clamp(28px, 4.4vw, 56px);
   font-weight: 700;
-  background: linear-gradient(125deg, #fff4cc 0%, #e5c887 48%, #c9942a 100%);
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 22%, #f5ba13 55%, #e08704 85%, #b45309 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: #f5ba13;
+  filter: drop-shadow(0 2px 20px rgba(245, 186, 19, 0.38));
 }
 
 .awft-announce-org {
@@ -331,10 +493,10 @@ body.awards-flythrough-page .subtle-grid-bg {
    ========================================================================== */
 .awft-award-grid {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1020px;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-  gap: clamp(28px, 4.5vw, 68px);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.8vw, 52px);
   align-items: center;
 }
 
@@ -356,8 +518,9 @@ body.awards-flythrough-page .subtle-grid-bg {
 .awft-media-card {
   position: relative;
   width: 100%;
+  max-width: 440px;
   aspect-ratio: 4 / 3;
-  border-radius: 26px;
+  border-radius: 22px;
   border: 1px solid #e5c887;
   box-shadow: 0 0 110px rgba(229, 200, 135, 0.28);
   background: #100e0c;
@@ -488,8 +651,8 @@ body.awards-flythrough-page .subtle-grid-bg {
 .awft-year {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: clamp(64px, 10vw, 132px);
-  line-height: 0.9;
+  font-size: clamp(48px, 6.2vw, 84px);
+  line-height: 0.92;
   letter-spacing: -0.04em;
   color: #e5c887;
   margin-bottom: 4px;
@@ -499,7 +662,7 @@ body.awards-flythrough-page .subtle-grid-bg {
   margin: 0;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: clamp(26px, 3vw, 40px);
+  font-size: clamp(22px, 2.4vw, 32px);
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: #f5f2ea;
@@ -1099,6 +1262,21 @@ body.awards-flythrough-page .subtle-grid-bg {
     display: none !important;
   }
 
+  .awft-fireworks-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 4;
+  }
+
+  .awft-rings-layer::before,
+  .awft-rings-layer::after {
+    animation: none !important;
+  }
+
+  .awft-scene-announcement[data-award-fireworks].is-active-scene .awft-announce-wrap,
+  .awft-scene.is-celebration-scene.is-active-scene .awft-text-col,
   .awft-scene.is-celebration-scene.is-active-scene .awft-media-card {
     animation: none !important;
   }

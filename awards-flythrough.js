@@ -184,6 +184,7 @@
     {
       type: 'announcement',
       year: '2025',
+      fireworks: true,
       eyebrow: 'GLOBAL RECOGNITION \u00B7 2025',
       headlineLead: 'We Are Proud to Have Won the 2025',
       headlineAccent: 'Official Certificate of Excellence',
@@ -348,6 +349,7 @@
     {
       type: 'announcement',
       year: '2026',
+      fireworks: true,
       eyebrow: 'GLOBAL RECOGNITION \u00B7 2026',
       headlineLead: 'We Are Proud to Have Won the 2026',
       headlineAccent: 'Official Certificate of Excellence',
@@ -438,8 +440,9 @@
 
       if (award.type === 'announcement') {
         const hudLabel = `WINNER \u00B7 ${award.year}`;
+        const fwAttr = award.fireworks ? ` data-award-fireworks="${escapeHtml(award.year)}"` : '';
         fragments.push(`
-          <article class="awft-scene awft-scene-announcement" data-scene-index="${sceneIdx}" data-hud-label="${escapeHtml(hudLabel)}" data-announcement="true">
+          <article class="awft-scene awft-scene-announcement" data-scene-index="${sceneIdx}" data-hud-label="${escapeHtml(hudLabel)}" data-announcement="true"${fwAttr}>
             <div class="awft-announce-wrap">
               <div class="awft-eyebrow">${escapeHtml(award.eyebrow)}</div>
               <h2 class="awft-announce-title">
@@ -884,6 +887,524 @@
     return { setActive, destroy };
   }
 
+  /* ========================================================================
+     2025 AWARD RECOGNITION GOLDEN FIREWORKS CONTROLLER
+     Grand luxury celebration: 5-7 simultaneous large chrysanthemum bursts
+     (180-280px desktop radius) across upper-left, center & upper-right,
+     rising golden launch rockets, long double-glow trails, cascading sparks
+     and dense champagne-gold dust strictly in the luxury gold palette.
+     ======================================================================== */
+  function createFireworksController(stage) {
+    const canvas = document.getElementById('awftFireworksCanvas');
+    const noop = { setActive: () => {}, setInView: () => {}, destroy: () => {} };
+    if (!canvas || !stage) return noop;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return noop;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return noop;
+
+    // Strict luxury gold palette (#F5D98A, #FFD34E, #D99A20, #B87916)
+    const GOLD_PALETTE = [
+      { r: 245, g: 217, b: 138 }, // Champagne gold #F5D98A
+      { r: 255, g: 211, b: 78 },  // Bright gold #FFD34E
+      { r: 217, g: 154, b: 32 },  // Deep gold #D99A20
+      { r: 184, g: 121, b: 22 }   // Warm amber #B87916
+    ];
+
+    // 7 distributed upper zones covering 65-75% of the upper background + sides
+    const ZONES = [
+      { x: 0.13, y: 0.18, major: false, scale: 0.80 }, // Far upper-left
+      { x: 0.24, y: 0.17, major: true,  scale: 1.00 }, // Prominent upper-left
+      { x: 0.36, y: 0.20, major: false, scale: 0.62 }, // Mid-left secondary
+      { x: 0.51, y: 0.08, major: true,  scale: 1.12 }, // Very large top-centre
+      { x: 0.71, y: 0.10, major: false, scale: 0.68 }, // Upper-right secondary
+      { x: 0.83, y: 0.27, major: true,  scale: 1.04 }, // Prominent upper-right
+      { x: 0.64, y: 0.16, major: false, scale: 0.72 }  // Right-of-centre filler
+    ];
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = null;
+    let fadeOutTimer = null;
+    let lastTime = 0;
+    let sceneActive = false;
+    let sectionInView = true;
+    let nextBurstIn = 0;
+    let nextRocketIn = 0;
+    let zoneCursor = 0;
+    let rocketSide = 0;
+    let bursts = [];
+    let rockets = [];
+    let sparks = [];
+    let cascades = [];
+    let dust = [];
+
+    function resize() {
+      const isMob = window.innerWidth <= 860;
+      const rect = stage.getBoundingClientRect();
+      width = Math.max(320, Math.round(isMob ? window.innerWidth : (rect.width || window.innerWidth)));
+      height = Math.max(320, Math.round(isMob ? window.innerHeight : (rect.height || window.innerHeight)));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (sceneActive && dust.length === 0) seedDust();
+    }
+
+    function seedDust() {
+      const isMob = width < 768;
+      const count = isMob ? 90 : 190;
+      dust = [];
+      for (let i = 0; i < count; i++) {
+        const col = GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)];
+        dust.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 9,
+          vy: 5 + Math.random() * 14,
+          radius: 0.7 + Math.random() * 1.9,
+          alpha: 0.28 + Math.random() * 0.62,
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 2.0 + Math.random() * 3.4,
+          color: col
+        });
+      }
+    }
+
+    function spawnBurstAt(tx, ty, isMajor, zoneScale) {
+      const isMob = width < 768;
+      const viewportScale = isMob ? Math.min(width, height) / 720 : Math.min(1.12, width / 1400);
+      // 180-280px radius on desktop for major explosions
+      const targetRadius = (isMajor ? (200 + Math.random() * 80) : (105 + Math.random() * 55)) * zoneScale * viewportScale;
+
+      const outerCount = isMajor
+        ? (isMob ? 54 + Math.floor(Math.random() * 14) : 96 + Math.floor(Math.random() * 28))
+        : (isMob ? 30 + Math.floor(Math.random() * 10) : 48 + Math.floor(Math.random() * 16));
+      const innerCount = isMajor ? (isMob ? 24 : 44) : (isMob ? 12 : 20);
+
+      const baseSpeed = targetRadius * 2.15;
+
+      bursts.push({
+        x: tx,
+        y: ty,
+        life: 0,
+        maxLife: 1.25,
+        radius: targetRadius * 0.95
+      });
+
+      // Outer long radial chrysanthemum rays
+      for (let i = 0; i < outerCount; i++) {
+        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.085;
+        const speed = baseSpeed * (0.68 + Math.random() * 0.42);
+        const col = GOLD_PALETTE[Math.floor(Math.random() * 3)];
+        sparks.push({
+          x: tx,
+          y: ty,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          trail: [{ x: tx, y: ty }],
+          maxTrail: isMajor ? 28 : 20,
+          size: isMajor ? (1.45 + Math.random() * 1.35) : (1.1 + Math.random() * 1.0),
+          life: 0,
+          maxLife: isMajor ? (1.85 + Math.random() * 0.75) : (1.35 + Math.random() * 0.6),
+          gravity: 34 + Math.random() * 18,
+          color: col,
+          twinklePhase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Inner dense starburst rays for rich full-center chrysanthemum depth
+      for (let i = 0; i < innerCount; i++) {
+        const angle = (Math.PI * 2 * i) / innerCount + (Math.random() - 0.5) * 0.14;
+        const speed = baseSpeed * (0.30 + Math.random() * 0.34);
+        const col = GOLD_PALETTE[Math.floor(Math.random() * 2)]; // #F5D98A / #FFD34E
+        sparks.push({
+          x: tx,
+          y: ty,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          trail: [{ x: tx, y: ty }],
+          maxTrail: 18,
+          size: 1.2 + Math.random() * 1.1,
+          life: 0,
+          maxLife: 1.25 + Math.random() * 0.55,
+          gravity: 22 + Math.random() * 12,
+          color: col,
+          twinklePhase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Falling cascading golden sparks & glitter from explosion
+      const cascadeCount = isMajor ? (isMob ? 8 : 16) : 6;
+      for (let c = 0; c < cascadeCount; c++) {
+        const cx = tx + (Math.random() - 0.5) * targetRadius * 1.15;
+        const cy = ty + (Math.random() - 0.25) * targetRadius * 0.65;
+        const col = GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)];
+        cascades.push({
+          x: cx,
+          y: cy,
+          vx: (Math.random() - 0.5) * 14,
+          vy: 48 + Math.random() * 62,
+          trail: [{ x: cx, y: cy }],
+          size: 1.15 + Math.random() * 1.25,
+          life: 0,
+          maxLife: 1.65 + Math.random() * 1.0,
+          color: col
+        });
+      }
+    }
+
+    function spawnZoneBurst(zoneIdx) {
+      const z = ZONES[zoneIdx % ZONES.length];
+      const jx = (Math.random() - 0.5) * width * 0.04;
+      const jy = (Math.random() - 0.5) * height * 0.035;
+      spawnBurstAt(width * z.x + jx, height * z.y + jy, z.major, z.scale);
+    }
+
+    function spawnRocket(sideIdx) {
+      const isLeft = sideIdx % 2 === 0;
+      const startX = width * (isLeft ? (0.14 + Math.random() * 0.05) : (0.78 + Math.random() * 0.06));
+      const startY = height * (0.78 + Math.random() * 0.10);
+      const targetY = height * (0.24 + Math.random() * 0.16);
+      const vy = -(260 + Math.random() * 90);
+      const vx = (Math.random() - 0.5) * 28;
+      rockets.push({
+        x: startX,
+        y: startY,
+        vx,
+        vy,
+        targetY,
+        trail: [{ x: startX, y: startY }],
+        exploded: false
+      });
+    }
+
+    function seedInitialCelebration() {
+      bursts = [];
+      rockets = [];
+      sparks = [];
+      cascades = [];
+      seedDust();
+      // Immediate 6-burst grand opening across upper-left, left-of-center, top-center, right-of-center & upper-right
+      spawnZoneBurst(0);
+      spawnZoneBurst(1);
+      spawnZoneBurst(2);
+      spawnZoneBurst(3);
+      spawnZoneBurst(4);
+      spawnZoneBurst(5);
+      // Launch two rising golden rockets on left & right
+      spawnRocket(0);
+      spawnRocket(1);
+      zoneCursor = 6;
+      rocketSide = 0;
+      nextBurstIn = 0.52;
+      nextRocketIn = 1.6;
+    }
+
+    function isRunning() {
+      return (sceneActive && sectionInView && !document.hidden) || !!fadeOutTimer;
+    }
+
+    function syncLoop() {
+      if (isRunning()) {
+        stage.classList.add('is-fireworks-active');
+        if (!rafId) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(step);
+        }
+      } else {
+        stage.classList.remove('is-fireworks-active');
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+    }
+
+    function step(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const isMob = width < 768;
+      const maxSparks = isMob ? 420 : 920;
+
+      if (sceneActive && sectionInView && !document.hidden) {
+        nextBurstIn -= dt;
+        if (nextBurstIn <= 0 && sparks.length < maxSparks) {
+          spawnZoneBurst(zoneCursor);
+          zoneCursor = (zoneCursor + 1) % ZONES.length;
+          if (sparks.length < maxSparks * 0.72) {
+            spawnZoneBurst((zoneCursor + 2) % ZONES.length);
+            zoneCursor = (zoneCursor + 1) % ZONES.length;
+          }
+          nextBurstIn = 0.55 + Math.random() * 0.55;
+        }
+
+        nextRocketIn -= dt;
+        if (nextRocketIn <= 0 && rockets.length < 3) {
+          spawnRocket(rocketSide++);
+          nextRocketIn = 1.45 + Math.random() * 1.1;
+        }
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // 1. Floating golden dust & glitter across background
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        d.twinklePhase += d.twinkleSpeed * dt;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        if (d.y > height + 12) {
+          d.y = -8;
+          d.x = Math.random() * width;
+        }
+        if (d.x < -12) d.x = width + 8;
+        else if (d.x > width + 12) d.x = -8;
+        const tw = 0.35 + 0.65 * Math.sin(d.twinklePhase);
+        ctx.fillStyle = `rgba(${d.color.r}, ${d.color.g}, ${d.color.b}, ${(d.alpha * tw).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Rising golden rockets with glowing tails
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rk = rockets[i];
+        rk.x += rk.vx * dt;
+        rk.y += rk.vy * dt;
+        rk.trail.push({ x: rk.x, y: rk.y });
+        if (rk.trail.length > 22) rk.trail.shift();
+
+        if (rk.trail.length > 1) {
+          const len = rk.trail.length;
+          for (let k = 1; k < len; k++) {
+            const prog = k / len;
+            ctx.strokeStyle = `rgba(255, 211, 78, ${(prog * prog * 0.85).toFixed(3)})`;
+            ctx.lineWidth = 1.1 + 1.8 * prog;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(rk.trail[k - 1].x, rk.trail[k - 1].y);
+            ctx.lineTo(rk.trail[k].x, rk.trail[k].y);
+            ctx.stroke();
+          }
+        }
+
+        // Rocket head glow
+        const hg = ctx.createRadialGradient(rk.x, rk.y, 0, rk.x, rk.y, 14);
+        hg.addColorStop(0, 'rgba(245, 217, 138, 0.95)');
+        hg.addColorStop(0.4, 'rgba(255, 211, 78, 0.45)');
+        hg.addColorStop(1, 'rgba(217, 154, 32, 0)');
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.arc(rk.x, rk.y, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (rk.y <= rk.targetY) {
+          if (sparks.length < maxSparks) {
+            spawnBurstAt(rk.x, rk.y, false, 0.78);
+          }
+          rockets.splice(i, 1);
+        }
+      }
+
+      // 3. Bright golden core light bloom at each explosion origin
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.life += dt;
+        if (b.life >= b.maxLife) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        const t = b.life / b.maxLife;
+        const alpha = Math.pow(1 - t, 1.65) * 0.52;
+        const curR = b.radius * (0.16 + 0.84 * Math.sin(t * Math.PI * 0.5));
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, curR);
+        g.addColorStop(0, `rgba(245, 217, 138, ${Math.min(1, alpha * 1.6).toFixed(3)})`);
+        g.addColorStop(0.24, `rgba(255, 211, 78, ${(alpha * 0.85).toFixed(3)})`);
+        g.addColorStop(0.58, `rgba(217, 154, 32, ${(alpha * 0.34).toFixed(3)})`);
+        g.addColorStop(1, 'rgba(184, 121, 22, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, curR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Radial firework particles with double-pass golden glow trails
+      const dampBase = Math.pow(0.956, dt * 60);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.life += dt;
+        if (s.life >= s.maxLife) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        s.vx *= dampBase;
+        s.vy = s.vy * dampBase + s.gravity * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.twinklePhase += dt * 11;
+
+        s.trail.push({ x: s.x, y: s.y });
+        if (s.trail.length > s.maxTrail) s.trail.shift();
+
+        const p = s.life / s.maxLife;
+        const fade = p < 0.08 ? p / 0.08 : Math.pow(1 - (p - 0.08) / 0.92, 1.32);
+        const twinkle = 0.78 + 0.22 * Math.sin(s.twinklePhase);
+        const alpha = Math.max(0, Math.min(1, fade * twinkle * 0.95));
+
+        if (s.trail.length > 1) {
+          const len = s.trail.length;
+          for (let k = 1; k < len; k++) {
+            const prog = k / len;
+            const curveAlpha = alpha * Math.pow(prog, 1.35);
+            // Soft outer amber/deep-gold glow pass
+            ctx.strokeStyle = `rgba(217, 154, 32, ${(curveAlpha * 0.28).toFixed(3)})`;
+            ctx.lineWidth = s.size * (0.7 + 1.8 * prog);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(s.trail[k - 1].x, s.trail[k - 1].y);
+            ctx.lineTo(s.trail[k].x, s.trail[k].y);
+            ctx.stroke();
+
+            // Crisp bright gold inner ray
+            ctx.strokeStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${(curveAlpha * 0.85).toFixed(3)})`;
+            ctx.lineWidth = s.size * (0.25 + 0.78 * prog);
+            ctx.beginPath();
+            ctx.moveTo(s.trail[k - 1].x, s.trail[k - 1].y);
+            ctx.lineTo(s.trail[k].x, s.trail[k].y);
+            ctx.stroke();
+          }
+        }
+
+        // Bright champagne-gold spark tip
+        ctx.fillStyle = `rgba(245, 217, 138, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 5. Cascading falling golden light trails & embers
+      for (let i = cascades.length - 1; i >= 0; i--) {
+        const c = cascades[i];
+        c.life += dt;
+        if (c.life >= c.maxLife) {
+          cascades.splice(i, 1);
+          continue;
+        }
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.vy *= Math.pow(0.986, dt * 60);
+        c.trail.push({ x: c.x, y: c.y });
+        if (c.trail.length > 20) c.trail.shift();
+
+        const p = c.life / c.maxLife;
+        const alpha = (p < 0.12 ? p / 0.12 : Math.pow(1 - (p - 0.12) / 0.88, 1.35)) * 0.85;
+        if (c.trail.length > 1) {
+          const len = c.trail.length;
+          for (let k = 1; k < len; k++) {
+            const prog = k / len;
+            ctx.strokeStyle = `rgba(${c.color.r}, ${c.color.g}, ${c.color.b}, ${(alpha * prog * 0.74).toFixed(3)})`;
+            ctx.lineWidth = c.size * (0.28 + 0.85 * prog);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(c.trail[k - 1].x, c.trail[k - 1].y);
+            ctx.lineTo(c.trail[k].x, c.trail[k].y);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = `rgba(255, 211, 78, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+      if (isRunning()) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function setActive(nextActive) {
+      if (nextActive) {
+        if (fadeOutTimer) {
+          clearTimeout(fadeOutTimer);
+          fadeOutTimer = null;
+        }
+        if (!sceneActive) {
+          sceneActive = true;
+          seedInitialCelebration();
+        }
+        syncLoop();
+      } else if (sceneActive) {
+        sceneActive = false;
+        stage.classList.remove('is-fireworks-active');
+        fadeOutTimer = setTimeout(() => {
+          fadeOutTimer = null;
+          if (!sceneActive) {
+            syncLoop();
+            ctx.clearRect(0, 0, width, height);
+            bursts = [];
+            rockets = [];
+            sparks = [];
+            cascades = [];
+            dust = [];
+          }
+        }, 560);
+      }
+    }
+
+    function setInView(inView) {
+      sectionInView = !!inView;
+      if (!sectionInView && !sceneActive) {
+        ctx.clearRect(0, 0, width, height);
+      }
+      syncLoop();
+    }
+
+    function onVisibilityChange() {
+      syncLoop();
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    resize();
+
+    function destroy() {
+      sceneActive = false;
+      sectionInView = false;
+      stage.classList.remove('is-fireworks-active');
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (fadeOutTimer) {
+        clearTimeout(fadeOutTimer);
+        fadeOutTimer = null;
+      }
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      ctx.clearRect(0, 0, width, height);
+      bursts = [];
+      rockets = [];
+      sparks = [];
+      cascades = [];
+      dust = [];
+    }
+
+    return { setActive, setInView, destroy };
+  }
+
   function initAwardsFlythrough() {
     const section = document.getElementById('awards');
     const stage = document.getElementById('awftStage');
@@ -1037,6 +1558,17 @@
     // Celebration canvas engine (runs ONLY on 2025 & 2026 Official Certificate scenes)
     const celebrationCanvas = document.getElementById('awftCelebrationCanvas');
     const celebration = createCelebrationEngine(celebrationCanvas, stage);
+    const fireworks = createFireworksController(stage);
+
+    let sectionObserver = null;
+    if ('IntersectionObserver' in window) {
+      sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          fireworks.setInView(entry.isIntersecting);
+        });
+      }, { threshold: 0.02 });
+      sectionObserver.observe(section);
+    }
 
     // Track cached values to avoid redundant style writes and layout thrash
     let lastActiveIdx = -1;
@@ -1050,8 +1582,8 @@
       const progress = Math.max(0, Math.min(1, rawProgress));
       const pos = progress * maxStep;
 
-      const zApproach = isMobile ? 960 : 2600;
-      const zLeave = isMobile ? 160 : 850;
+      const zApproach = isMobile ? 960 : 2200;
+      const zLeave = isMobile ? 140 : 420;
       const approachFadeRate = isMobile ? 1.55 : 1.45;
       const leaveFadeRate = isMobile ? 2.15 : 1.8;
 
@@ -1061,6 +1593,7 @@
       if (nearestIdx > maxStep) nearestIdx = maxStep;
 
       let shouldCelebrate = false;
+      let shouldFireworks = false;
       for (let k = 0; k < sceneNodes.length; k++) {
         const el = sceneNodes[k];
         const rawD = pos - k;
@@ -1093,10 +1626,15 @@
         if (isActive && el.classList.contains('is-celebration-scene')) {
           shouldCelebrate = true;
         }
+        if (isActive && el.hasAttribute('data-award-fireworks')) {
+          shouldFireworks = true;
+        }
       }
 
       // Trigger celebration strictly on the two Official Certificate scenes (2025 & 2026)
       celebration.setActive(shouldCelebrate, shouldCelebrate ? nearestIdx : null);
+      // Trigger luxury golden fireworks strictly on the 2025 Award Recognition hero scene
+      fireworks.setActive(shouldFireworks);
 
       // 4 background gold warp tunnel rings
       const ringCount = ringNodes.length || 4;
@@ -1149,6 +1687,11 @@
 
     const cleanup = () => {
       celebration.destroy();
+      fireworks.destroy();
+      if (sectionObserver) {
+        sectionObserver.disconnect();
+        sectionObserver = null;
+      }
       if (stInstance) {
         stInstance.kill();
         stInstance = null;
