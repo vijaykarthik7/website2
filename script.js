@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && (heroSection || aboutSection)) {
       gsap.registerPlugin(ScrollTrigger);
       const vhStartEl = heroSection || (isAboutOnly ? (document.getElementById('whoWeAre') || aboutSection) : aboutSection);
-      const vhEndEl = aboutSection || homeOverviewSection || heroSection;
+      const vhEndEl = aboutSection || (homeOverviewSection ? (document.getElementById('finder') || document.getElementById('footer') || homeOverviewSection) : heroSection);
 
       ScrollTrigger.create({
         trigger: vhStartEl,
@@ -3229,13 +3229,49 @@ void main(void) {
       '#faq .center-header .section-subtitle'
     ];
 
-    // Registry of card groups: multiple cards that stagger when scrolled into view
+    // Registry of card groups: multiple cards/elements that stagger sequentially when scrolled into view
     const groupConfigs = [
+      // Home Customer Satisfaction (Mission, Vision, Goal)
+      {
+        container: '#customerSatisfaction',
+        items: '.cs-heading, .cs-intro, .cs-stage',
+        staggerMs: 140
+      },
+      // Home Client Reviews Orbital Showcase
+      {
+        container: '#homeReviews',
+        items: '.hr-section-head, .hr-orbit-col, .hr-kicker, .hr-quote-stage',
+        staggerMs: 140
+      },
+      // Home Proof of Impact
+      {
+        container: '#impact',
+        items: '.eyebrow, h2, .heading > p, .service-tabs, .impact-copy, .impact-art',
+        staggerMs: 140
+      },
       // Home Below-Fold Marketing Solution Spotlight (Fade-Up Stagger via ScrollRevealEngine)
       {
         container: '#homeOverview',
         items: '.home-mkt-visual, .home-mkt-title, .home-mkt-lead, .home-mkt-stat, .home-mkt-feature, .home-mkt-actions',
-        staggerMs: 120
+        staggerMs: 130
+      },
+      // Home Behind the Build (inner non-sticky elements only — never transform #build or .rb-pin)
+      {
+        container: '#build',
+        items: '.rb-copy .eyebrow, .rb-copy h2, .rb-copy .rb-description, .rb-copy .rb-steps, .rb-visual',
+        staggerMs: 140
+      },
+      // Home Business Solution Finder
+      {
+        container: '#finder',
+        items: '.eyebrow, h2, .heading > p, #solution-form, #solution-result',
+        staggerMs: 140
+      },
+      // Footer content
+      {
+        container: '#footer',
+        items: '.footer-brand, .footer-nav, .footer-bottom',
+        staggerMs: 140
       },
       // About timeline milestone rows
       {
@@ -3398,38 +3434,31 @@ void main(void) {
         return;
       }
 
+      function revealElement(el) {
+        if (!el || el.classList.contains('is-revealed')) return;
+        el.classList.add('is-revealed');
+        if (el.classList.contains('story-row-card')) {
+          el.classList.add('row-entered');
+        }
+        if (observer) observer.unobserve(el);
+        const delayMs = parseFloat(el.getAttribute('data-reveal-delay') || 0);
+        setTimeout(() => {
+          if (el.classList.contains('is-revealed')) {
+            el.classList.add('is-settled');
+          }
+        }, 950 + delayMs);
+      }
+
       observer = new IntersectionObserver((entries) => {
-        const windowH = window.innerHeight || document.documentElement.clientHeight;
         entries.forEach(entry => {
-          const el = entry.target;
           if (entry.isIntersecting) {
-            el.classList.add('is-revealed');
-            if (el.classList.contains('story-row-card')) {
-              el.classList.add('row-entered');
-            }
-            const delayMs = parseFloat(el.getAttribute('data-reveal-delay') || 0);
-            setTimeout(() => {
-              if (el.classList.contains('is-revealed')) {
-                el.classList.add('is-settled');
-              }
-            }, 950 + delayMs);
-          } else {
-            // Avoid repeatedly restarting animations unnecessarily
-            // Only reset when element has scrolled well away (buffer of 150px below, 350px above)
-            const rect = entry.boundingClientRect;
-            if (rect.top > windowH + 10) {
-              // Reset only when element drops below the viewport so scrolling down always replays fade-in-up
-              el.classList.remove('is-revealed', 'is-settled');
-              if (el.classList.contains('story-row-card')) {
-                el.classList.remove('row-entered');
-              }
-            }
+            revealElement(entry.target);
           }
         });
       }, {
         root: null,
-        rootMargin: '0px 0px -8% 0px', // Triggers smoothly as element enters viewport
-        threshold: 0.01
+        rootMargin: '0px 0px -4% 0px',
+        threshold: 0.15
       });
 
       // 1. Register all single selectors
@@ -3452,13 +3481,21 @@ void main(void) {
         registerItem(el, 0);
       });
 
-      // 4. Bottom of page safety check: reveal remaining items when scrolled to end
+      // 4. Fast-scroll & bottom-of-page safety check: reveal items as soon as they reach/pass 90% viewport
+      let scrollCheckRaf = null;
+      const runScrollRevealCheck = () => {
+        scrollCheckRaf = null;
+        const windowH = window.innerHeight || document.documentElement.clientHeight;
+        const atBottom = (windowH + window.scrollY) >= (document.documentElement.scrollHeight - 70);
+        document.querySelectorAll('.scroll-reveal-item:not(.is-revealed)').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (atBottom || (rect.top < windowH * 0.90 && rect.bottom > -200) || rect.bottom <= 0) {
+            revealElement(el);
+          }
+        });
+      };
       window.addEventListener('scroll', () => {
-        if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 70)) {
-          document.querySelectorAll('.scroll-reveal-item:not(.is-revealed)').forEach(el => {
-            el.classList.add('is-revealed', 'is-settled');
-          });
-        }
+        if (!scrollCheckRaf) scrollCheckRaf = requestAnimationFrame(runScrollRevealCheck);
       }, { passive: true });
     }
 

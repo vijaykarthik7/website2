@@ -7,6 +7,7 @@
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => [...root.querySelectorAll(s)];
   const pin = $('.rb-pin');
+  const stepsWrap = $('.rb-steps');
   const buttons = $$('.rb-step');
   const progressBar = $('.rb-progress i');
   const header = document.querySelector('#topNavbar, .top');
@@ -85,6 +86,11 @@
         b.classList.toggle('is-active', i === idx);
         b.setAttribute('aria-pressed', String(i === idx));
       });
+      const activeBtn = buttons[idx];
+      if (stepsWrap && activeBtn && stepsWrap.scrollWidth > stepsWrap.clientWidth) {
+        const targetLeft = activeBtn.offsetLeft - (stepsWrap.clientWidth - activeBtn.offsetWidth) / 2;
+        stepsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: mq.matches ? 'auto' : 'smooth' });
+      }
     }
     progressBar.style.width = (t / 5) * 100 + '%';
     transform(win, interp(t, [118, 62, 48, 40, 58, 112]), interp(t, [78, 62, 118, 147, 131, 76]), interp(t, [1.02, 1.22, 0.87, 0.73, 0.96, 1.04]));

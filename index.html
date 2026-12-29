@@ -42,19 +42,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=12.8">
+  <link rel="stylesheet" href="/styles.css?v=12.9">
 
   <link rel="stylesheet" href="/chatbot.css?v=2.0">
   <link rel="stylesheet" href="/company-sections.css?v=1.3">
-  <link rel="stylesheet" href="/customer-satisfaction.css?v=1.8">
-  <link rel="stylesheet" href="/home-reviews.css?v=4.4">
-  <link rel="stylesheet" href="/home-showcase.css?v=2.0">
-  <link rel="stylesheet" href="/home-editorial-hero.css?v=3.4">
-  <link rel="stylesheet" href="/home-focus-sections.css?v=1.7">
-  <link rel="stylesheet" href="/prototype-3-sections.css?v=1.1">
+  <link rel="stylesheet" href="/customer-satisfaction.css?v=1.3">
+  <link rel="stylesheet" href="/home-reviews.css?v=4.5">
+  <link rel="stylesheet" href="/prototype-3-sections.css?v=1.2">
+  <link rel="stylesheet" href="/home-flow-refinement.css?v=1.0">
 
   <!-- JSON-LD Organization Schema Markup -->
   <script type="application/ld+json">
@@ -313,102 +308,124 @@
     <section class="hero-section" id="home">
       <div class="hero-container">
 
-        <!-- Editorial Dark Hero (keeps #heroEditorialCenter for existing scroll fade) -->
-        <div class="hero-editorial-center eh-shell" id="heroEditorialCenter">
-          <div class="eh-main">
-            <!-- Left (~60%): Headline, supporting award line, buttons -->
-            <div class="eh-left">
-              <h1 class="eh-headline" id="heroHeadlineMain">
-                Innovative Solutions to Move Your <em class="eh-serif">Business Forward</em> <span
-                  class="eh-headline-at">At Riyadvi Software Technologies</span>
-              </h1>
-              <p class="eh-desc">
-                Riyadvi Software Technologies is the 2025 award-winning company in India for WordPress, ReactJS and SMM
-                services.
-              </p>
-              <div class="eh-actions">
-                <a href="/contact" class="eh-btn-primary" id="exploreServicesHeroBtn">Contact now</a>
-                <a href="/company#portfolio" class="eh-btn-link">See our work</a>
+        <!-- Layer 1: Modern Centered Editorial Hero (Matching Reference Design) -->
+        <div class="hero-editorial-center" id="heroEditorialCenter">
+          <h1 class="hero-editorial-title" id="heroHeadlineMain">
+            <span class="hero-title-line">Innovative solutions to move</span>
+            <span class="hero-title-line">your <span class="hero-serif-accent">business forward</span></span>
+          </h1>
+
+          <div class="hero-editorial-actions">
+            <!-- Pill CTA Button -->
+            <a href="/contact" class="hero-pill-cta" id="exploreServicesHeroBtn">
+              <span class="hero-pill-text">Contact Now</span>
+              <span class="hero-pill-arrow-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <!-- Hero Trust Metrics Bar (700+ Completed Projects, 300+ In Progress, 1200+ Satisfied Clients, 100% Satisfaction) -->
+          <div class="hero-metrics-bar" id="heroMetricsBar">
+            <!-- Metric 1: Completed Project -->
+            <div class="hero-metric-item">
+              <div class="hero-metric-icon icon-completed">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="2" y="3" width="6" height="6" rx="1"></rect>
+                  <rect x="16" y="3" width="6" height="6" rx="1"></rect>
+                  <rect x="9" y="15" width="6" height="6" rx="1"></rect>
+                  <path d="M5 9v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path>
+                  <path d="M12 14v1"></path>
+                </svg>
+              </div>
+              <div class="hero-metric-info">
+                <span class="hero-metric-label">Completed Project</span>
+                <span class="hero-metric-val" data-count="700" data-suffix="+">700+</span>
               </div>
             </div>
 
-            <!-- Right corner: Animated line-draw trace transforming into forward-facing spinning Riyadvi logo + awards -->
-            <div class="eh-right">
-              <figure class="eh-logo-figure">
-                <div class="eh-visual-slot" id="ehLogoWrap" title="Click to replay logo animation">
-                  <svg class="eh-logo-trace" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="ehLogoStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fff4c8" />
-                        <stop offset="45%" stop-color="#f5ba13" />
-                        <stop offset="80%" stop-color="#e5c887" />
-                        <stop offset="100%" stop-color="#a87c24" />
-                      </linearGradient>
-                    </defs>
-                    <path class="eh-trace-path eh-trace-p1" pathLength="1000"
-                      d="M 85 49 L 139 50 L 148 55 L 157 68 L 159 82 L 155 94 L 145 105 L 137 109 L 129 110 L 129 112 L 148 132 L 149 147 L 110 103 L 135 101 L 147 92 L 150 86 L 150 73 L 144 63 L 133 58 L 70 58 L 66 60 L 63 71 L 60 75 L 58 75 L 58 77 L 66 84 L 72 93 L 112 137 L 114 152 L 107 147 L 107 145 L 100 139 L 100 137 L 94 132 L 94 130 L 88 125 L 88 123 L 43 72 L 53 71 L 51 65 L 58 68 L 62 57 L 42 62 L 40 62 L 38 58 L 37 48 L 39 48 L 41 54 L 45 56 L 57 53 L 54 42 L 64 43 L 65 46 L 67 45 L 70 38 L 75 33 L 69 29 L 69 25 L 66 21 L 73 17 L 78 17 L 82 20 L 82 27 L 79 32 L 85 33 L 84 49 Z" />
-                    <path class="eh-trace-path eh-trace-p2" pathLength="1000"
-                      d="M 113 117 L 120 123 L 120 125 L 155 164 L 154 177 L 154 175 L 152 175 L 144 164 L 136 157 L 136 155 L 129 149 L 129 147 L 122 141 L 122 139 L 77 88 L 76 85 L 86 84 L 86 86 L 113 116 Z" />
-                    <path class="eh-trace-path eh-trace-p3" pathLength="1000"
-                      d="M 71 47 L 73 46 L 72 42 L 67 47 L 71 48 Z" />
-                  </svg>
-                  <img src="/assets/riyadvilogo.png" alt="Riyadvi Software Technologies Emblem" class="eh-hero-logo">
-                </div>
-                <figcaption class="eh-caption">Human and technology, working together.</figcaption>
-              </figure>
+            <!-- Metric 2: Project Progress -->
+            <div class="hero-metric-item">
+              <div class="hero-metric-icon icon-progress">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z">
+                  </path>
+                  <path
+                    d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
+                  </path>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                </svg>
+              </div>
+              <div class="hero-metric-info">
+                <span class="hero-metric-label">Project Progress</span>
+                <span class="hero-metric-val" data-count="300" data-suffix="+">300+</span>
+              </div>
+            </div>
 
-              <!-- TechBehemoths Awards placed right under the rotating logo -->
-              <div class="eh-awards-block">
-                <span class="eh-awards-text">TechBehemoths Awards 2025 &middot; Winner 2026</span>
-                <div class="eh-awards-showcase" id="heroAwardBadges">
-                  <a href="https://techbehemoths.com/awards-2025/certificates/6a58f7e3-4772-4971-823c-5b6350c91308"
-                    target="_blank" rel="noopener noreferrer" class="eh-award-card eh-award-card--2025"
-                    id="heroAwardBanner2025" aria-label="TechBehemoths 2025 Award-Winning Company — View Certificate">
-                    <img src="/assets/awards/award_tb_badge_2025.png" alt="TechBehemoths Awards 2025"
-                      class="eh-award-banner-img">
-                  </a>
-                  <a href="https://techbehemoths.com/awards-2026/certificates/01a27b17-d7b7-70b8-ad97-064c544aa34a"
-                    target="_blank" rel="noopener noreferrer" class="eh-award-card eh-award-card--2026"
-                    id="heroAwardBadge"
-                    aria-label="Riyadvi Software Technologies, TechBehemoths Awards 2026 winner for SMM — View Certificate">
-                    <img src="/assets/awards/Batch%202026.png" alt="TechBehemoths Winner 2026"
-                      class="eh-award-badge-img">
-                  </a>
-                </div>
+            <!-- Metric 3: Satisfied Clients -->
+            <div class="hero-metric-item">
+              <div class="hero-metric-icon icon-clients">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="hero-metric-info">
+                <span class="hero-metric-label">Satisfied Clients</span>
+                <span class="hero-metric-val" data-count="1200" data-suffix="+">1200+</span>
+              </div>
+            </div>
+
+            <!-- Metric 4: Client Satisfaction -->
+            <div class="hero-metric-item">
+              <div class="hero-metric-icon icon-satisfaction">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <div class="hero-metric-info">
+                <span class="hero-metric-label">Client Satisfaction</span>
+                <span class="hero-metric-val" data-count="100" data-suffix="%">100%</span>
               </div>
             </div>
           </div>
 
-          <!-- Bottom band: 4 stats + single-line award credit with small unboxed logos & scroll hint -->
-          <div class="eh-lower">
-            <div class="eh-stats" id="heroMetricsBar" aria-label="Company highlights">
-              <div class="eh-stat">
-                <span class="eh-stat-val" data-eh-count="700" data-eh-suffix="+">700+</span>
-                <span class="eh-stat-label">Completed projects</span>
-              </div>
-              <div class="eh-stat">
-                <span class="eh-stat-val" data-eh-count="300" data-eh-suffix="+">300+</span>
-                <span class="eh-stat-label">Project progress</span>
-              </div>
-              <div class="eh-stat">
-                <span class="eh-stat-val" data-eh-count="1200" data-eh-suffix="+">1200+</span>
-                <span class="eh-stat-label">Satisfied clients</span>
-              </div>
-              <div class="eh-stat">
-                <span class="eh-stat-val" data-eh-count="100" data-eh-suffix="%">100%</span>
-                <span class="eh-stat-label">Client satisfaction</span>
-              </div>
-            </div>
-
-            <div class="eh-bottom">
-              <a href="#customerSatisfaction" class="eh-scroll-hint" id="scrollDownHint"
-                aria-label="Scroll to connect to the next section">
-                Scroll to connect <span aria-hidden="true">&darr;</span>
-              </a>
-            </div>
+          <!-- Recognized Global Awards Badges (2025 Tri-Vertical Banner & 2026 Winner) -->
+          <div class="hero-awards-showcase" id="heroAwardBadges">
+            <a href="https://techbehemoths.com/awards-2025/certificates/6a58f7e3-4772-4971-823c-5b6350c91308"
+              target="_blank" rel="noopener noreferrer"
+              class="hero-award-badge hero-award-badge--2025" id="heroAwardBanner2025"
+              aria-label="TechBehemoths 2025 Award-Winning Company — View Certificate">
+              <img src="/assets/awards/award_tb_banner_2025.png"
+                alt="Riyadvi Software Technologies — 2025 Award-Winning Company in India for WordPress, ReactJS & SMM"
+                class="hero-award-banner-img">
+            </a>
+            <a href="https://techbehemoths.com/awards-2026/certificates/01a27b17-d7b7-70b8-ad97-064c544aa34a"
+              target="_blank" rel="noopener noreferrer"
+              class="hero-award-badge hero-award-badge--2026" id="heroAwardBadge"
+              aria-label="Riyadvi Software Technologies, TechBehemoths Awards 2026 winner for SMM — View Certificate">
+              <img src="/assets/awards/Batch%202026.png" alt="TechBehemoths Winner 2026" class="hero-award-badge-img">
+            </a>
           </div>
         </div>
 
+        <!-- Subtle Interactive Scroll Cue -->
+        <a href="#homeOverview" class="scroll-down-hint" id="scrollDownHint"
+          aria-label="Scroll to Synthesis &amp; Capabilities">
+          <span class="scroll-hint-text">Scroll to Connect</span>
+          <span class="scroll-hint-icon"></span>
+        </a>
       </div>
     </section>
 
@@ -439,6 +456,10 @@
 
     <!-- Client Reviews Orbital Showcase (#homeReviews) -->
     <section class="hr-section" id="homeReviews" aria-label="Client Reviews">
+      <div class="hr-section-head">
+        <span class="hr-eyebrow">02 / CLIENT TESTIMONIALS</span>
+        <h2 class="hr-heading" id="hrHeading">What our clients say <span class="hero-serif-accent">after launch.</span></h2>
+      </div>
       <div class="hr-container" id="hrHoverZone">
         <!-- Left Column: Orbital 5.0 Ring & 5 Interactive Client Avatars -->
         <div class="hr-orbit-col">
@@ -485,7 +506,7 @@
 
         <!-- Right Column: Editorial Review Quote -->
         <div class="hr-review-col" aria-live="polite">
-          <h2 class="hr-kicker" id="hrHeading">What our clients say after launch</h2>
+          <p class="hr-kicker">VERIFIED CLIENT FEEDBACK</p>
 
           <div class="hr-quote-stage" id="hrQuoteStage">
             <blockquote class="hr-quote" id="hrQuoteText"></blockquote>
@@ -506,79 +527,54 @@
           </div>
         </div>
       </div>
+
     </section>
 
-    <!-- Company Speciality Section (#homeServices) — Transparent Interactive Focus Rings -->
-    <section class="home-services-section" id="homeServices" aria-labelledby="hsHeading">
-      <div class="hs-container">
-        <div class="hs-head">
-          <span class="hs-eyebrow">EXPERTISE &amp; FOCUS</span>
-          <h2 class="hs-title" id="hsHeading">Company <span class="hero-serif-accent">Speciality</span></h2>
-          <p class="hs-subtitle">Where Riyadvi Software Technologies&rsquo; expertise concentrates &mdash; services,
-            technologies, and which clients they fit best.</p>
+    <div class="rp3-scope">
+      <section id="impact" class="section impact-section">
+        <div class="heading"><div><div class="eyebrow">03 / PROOF OF IMPACT</div><h2>Every problem.<br><em>A practical solution.</em></h2></div><p>Explore common business problems and how our five services could solve them. Select a service to see the problem and solution continuously transform before your eyes.</p></div>
+        <div class="service-tabs" role="tablist" aria-label="Service examples"><button role="tab" aria-selected="true" class="active" data-service="web">Web development</button><button role="tab" aria-selected="false" data-service="app">App development</button><button role="tab" aria-selected="false" data-service="design">UI/UX design</button><button role="tab" aria-selected="false" data-service="marketing">Digital marketing</button><button role="tab" aria-selected="false" data-service="modeling">3D modeling</button></div>
+        <div class="impact-grid"><article class="impact-copy"><div class="eyebrow" id="impact-number">SERVICE / 01</div><h3 id="impact-name">Web development</h3><div class="problem-card"><div class="tag"><span></span> COMMON PROBLEM</div><p id="impact-problem">Customers struggle to use an outdated website on their phones, and important enquiries are missed.</p></div><div class="solution-card"><div class="tag"><span>✓</span> HOW WE SOLVE IT</div><p id="impact-solution">We design a fast, mobile-friendly website with a clear service layout and an easy enquiry flow.</p></div></article>
+        <div class="impact-art" id="impact-art" role="tabpanel" aria-label="Animated service example"><div class="visual-top"><span id="impact-demo-name">RESPONSIVE WEBSITE DEMO</span><span id="impact-phase" aria-live="off">BEFORE</span></div><div class="impact-scene" id="impact-scene"></div><div class="visual-bottom"><span>ILLUSTRATIVE USE CASE — NOT A CLIENT RESULT</span><span class="motion-line"><i></i></span></div></div></div>
+      </section>
+    </div>
+
+    <!-- Below-the-Fold Compact Marketing Solution Spotlight -->
+    <section class="section-home-overview" id="homeOverview" aria-label="Marketing &amp; Growth Solution">
+      <div class="home-mkt-head">
+        <h2 class="home-mkt-title">The perfect solution for <span class="hero-serif-accent">your Marketing</span></h2>
+        <p class="home-mkt-lead">Discover how we help businesses grow with our innovative and tailored digital
+          marketing strategies.</p>
+      </div>
+      <div class="home-mkt-grid">
+        <!-- Left Puzzle Visual -->
+        <div class="home-mkt-visual">
+          <img src="/assets/marketing-puzzle.png" alt="Our Marketing Strategy connecting with Your Business Goals"
+            class="home-mkt-svg" loading="lazy">
         </div>
 
-        <div class="fr-layout" id="frWidget">
-          <!-- Left (~50%): Interactive Service Button List -->
-          <div class="fr-list-col">
-            <div class="fr-list" id="frList" role="group" aria-label="Company services focus breakdown"></div>
-            <div class="fr-foot-link-wrap">
-              <a href="/services" class="hs-all-link">Explore all 10 services <span aria-hidden="true">&rarr;</span></a>
+        <!-- Right Copy & Key Offerings -->
+        <div class="home-mkt-content">
+          <div class="home-mkt-stat">
+            <span class="home-mkt-stat-num">1200+</span>
+            <span class="home-mkt-stat-label">Satisfied Clients</span>
+          </div>
+
+          <div class="home-mkt-features">
+            <div class="home-mkt-feature">
+              <h3>Running the Ads</h3>
+              <p>We create impactful ad campaigns designed to maximize your reach and ROI.</p>
+            </div>
+            <div class="home-mkt-feature">
+              <h3>Managing Social Media &amp; Posters</h3>
+              <p>Our team ensures your brand is visible and engaging across all platforms.</p>
             </div>
           </div>
 
-          <!-- Right (~50%): Concentric Focus Rings Chart + Description + Tour Toggle -->
-          <div class="fr-chart-col">
-            <div class="fr-chart-stage">
-              <svg class="fr-svg" id="frSvg" viewBox="0 0 360 360" role="img"
-                aria-label="Concentric focus rings chart showing Riyadvi Software Technologies service breakdown: Digital Marketing 15%, SMM 15%, B2B Lead Generation 10%, 3D Design 10%, Web Development 10%, and Other services 40%."></svg>
-              <div class="fr-center-overlay" aria-live="polite">
-                <span class="fr-center-pct" id="frCenterPct">15%</span>
-                <span class="fr-center-name" id="frCenterName">Digital Marketing</span>
-              </div>
-            </div>
-
-            <p class="fr-active-desc" id="frActiveDesc" aria-live="polite"></p>
-
-            <button type="button" class="fr-tour-btn" id="frTourBtn" aria-pressed="false">
-              <span class="fr-tour-dot" aria-hidden="true"></span>
-              <span id="frTourLabel">PAUSE TOUR</span>
-            </button>
+          <div class="home-mkt-actions">
+            <a href="/services/digital-marketing" class="home-pillar-link">Explore Digital Marketing &rarr;</a>
+            <a href="/contact" class="home-mkt-btn">Start a Project &rarr;</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 1: Client Focus — Transparent "Coin Stacks" Component -->
-    <section class="cf-section" id="clientFocus" aria-labelledby="cfHeading">
-      <div class="fx-inner">
-        <div class="fx-head-row">
-          <h2 class="fx-heading" id="cfHeading">Client <em class="fx-serif">focus</em></h2>
-          <p class="fx-caption">Every coin is 10% of our client work, stacked by project budget.</p>
-        </div>
-
-        <div class="cf-grid" id="cfGrid" role="group" aria-label="Client focus breakdown by project budget"></div>
-
-        <div class="fx-axis-bar" aria-hidden="true">
-          <span>&larr; Smaller projects</span>
-          <span>Larger projects &rarr;</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Industry Focus — Transparent "Skyline" Component -->
-    <section class="if-section" id="industryFocus" aria-labelledby="ifHeading">
-      <div class="fx-inner">
-        <div class="fx-head-row">
-          <h2 class="fx-heading" id="ifHeading">Industry <em class="fx-serif">focus</em></h2>
-          <p class="fx-caption">Every floor is 5% of our work. The taller the building, the more we build there.</p>
-        </div>
-
-        <div class="if-grid" id="ifGrid" role="group" aria-label="Industry focus breakdown"></div>
-
-        <div class="fx-axis-bar" aria-hidden="true">
-          <span>&larr; Where we build the most</span>
-          <span>Where we build a little less &rarr;</span>
         </div>
       </div>
     </section>
@@ -587,7 +583,7 @@
       <section id="build" class="section rb" aria-label="Behind the Build">
         <div class="rb-pin">
           <div class="rb-copy">
-            <div class="eyebrow">02 / BEHIND THE BUILD</div>
+            <div class="eyebrow">04 / BEHIND THE BUILD</div>
             <h2>From a vision to a <br><em>live digital product.</em></h2>
             <p class="rb-description" aria-live="polite">Understand the customer first. We define the goals, users, pages and features before any code is written.</p>
             <div class="rb-steps" role="group" aria-label="Project stages">
@@ -782,39 +778,16 @@
         </div>
       </section>
 
-      <section id="impact" class="section impact-section">
-        <div class="heading"><div><div class="eyebrow">05 / PROOF OF IMPACT</div><h2>Every problem.<br><em>A practical solution.</em></h2></div><p>Explore common business problems and how our five services could solve them. Select a service to see the problem and solution continuously transform before your eyes.</p></div>
-        <div class="service-tabs" role="tablist" aria-label="Service examples"><button role="tab" aria-selected="true" class="active" data-service="web">Web development</button><button role="tab" aria-selected="false" data-service="app">App development</button><button role="tab" aria-selected="false" data-service="design">UI/UX design</button><button role="tab" aria-selected="false" data-service="marketing">Digital marketing</button><button role="tab" aria-selected="false" data-service="modeling">3D modeling</button></div>
-        <div class="impact-grid"><article class="impact-copy"><div class="eyebrow" id="impact-number">SERVICE / 01</div><h3 id="impact-name">Web development</h3><div class="problem-card"><div class="tag"><span></span> COMMON PROBLEM</div><p id="impact-problem">Customers struggle to use an outdated website on their phones, and important enquiries are missed.</p></div><div class="solution-card"><div class="tag"><span>✓</span> HOW WE SOLVE IT</div><p id="impact-solution">We design a fast, mobile-friendly website with a clear service layout and an easy enquiry flow.</p></div></article>
-        <div class="impact-art" id="impact-art" role="tabpanel" aria-label="Animated service example"><div class="visual-top"><span id="impact-demo-name">RESPONSIVE WEBSITE DEMO</span><span id="impact-phase" aria-live="off">BEFORE</span></div><div class="impact-scene" id="impact-scene"></div><div class="visual-bottom"><span>ILLUSTRATIVE USE CASE — NOT A CLIENT RESULT</span><span class="motion-line"><i></i></span></div></div></div>
-      </section>
-
       <section id="finder" class="section finder-section">
-        <div class="heading"><div><div class="eyebrow">03 / BUSINESS SOLUTION FINDER</div><h2>Let’s find the right <em>solution for you.</em></h2></div><p>You don’t need to know the names of software or services. Tell us what is difficult for your business, and we’ll recommend a practical starting point.</p></div>
+        <div class="heading"><div><div class="eyebrow">05 / BUSINESS SOLUTION FINDER</div><h2>Let’s find the right <em>solution for you.</em></h2></div><p>You don’t need to know the names of software or services. Tell us what is difficult for your business, and we’ll recommend a practical starting point.</p></div>
         <div class="finder"><form id="solution-form">
         <div class="finder-step"><span class="question-kicker">STEP 01</span><label for="need">What’s the biggest problem your business is facing?</label><select id="need" required><option value="">Select the problem closest to yours</option><option value="web">People cannot find information about my business online</option><option value="app">Customers call or message repeatedly to place orders or book</option><option value="system">My team tracks work, stock or enquiries manually</option><option value="design">Customers find my existing website or app confusing</option><option value="marketing">Not enough people know about my business</option><option value="modeling">It is hard to show what my product or space will look like</option><option value="unsure">I’m not sure what is holding my business back</option></select></div>
         <div class="finder-step"><span class="question-kicker">STEP 02</span><label for="existing">What do you have right now?</label><select id="existing" required><option value="">Choose your current situation</option><option value="new">Nothing online yet</option><option value="basic">A social media page or basic online listing</option><option value="existing">A website or app that could work better</option><option value="manual">Phone calls, notes or spreadsheets</option><option value="idea">An idea, sketch or product concept</option></select></div>
         <div class="finder-step"><span class="question-kicker">STEP 03</span><label for="priority">What would you most like to achieve?</label><select id="priority" required><option value="">Choose your main goal</option><option value="visibility">Help more people discover my business</option><option value="easy">Make things easier for my customers</option><option value="operations">Save time and reduce manual work</option><option value="sales">Get more enquiries, orders or sales</option><option value="looks">Make my business look more professional</option><option value="visuals">Show a product or space before it is made</option></select></div>
         <button class="button" type="submit">Find the right solution</button><button class="clear-button" type="reset">Start again</button></form>
-        <div class="solution-result" id="solution-result" aria-live="polite"><div class="eyebrow">YOUR RECOMMENDED SOLUTION</div><div id="solution-initial" class="result-initial"><div class="result-icon" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="26"/><path d="M50 0v24m0 52v24M0 50h24m52 0h24"/><circle cx="50" cy="50" r="7"/></svg></div><h3>Your business. The right technology.</h3><p>Tell us about the problem, your current situation and your goal. We’ll suggest what to build or improve, and explain why.</p></div><div id="solution-output" hidden><span class="recommended-label">BEST STARTING POINT</span><h3 id="solution-title"></h3><p id="solution-copy"></p><div class="result-list" id="solution-list"></div><div id="solution-addon" class="addon" hidden></div><button id="copy-summary" class="button" type="button">Copy my requirements</button><p id="copy-message" class="copy-message"></p></div></div></div>
+        <div class="solution-result" id="solution-result" aria-live="polite"><div class="eyebrow">YOUR RECOMMENDED SOLUTION</div><div id="solution-initial" class="result-initial"><div class="result-icon" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="26"/><path d="M50 0v24m0 52v24M0 50h24m52 0h24"/><circle cx="50" cy="50" r="7"/></svg></div><h3 id="solution-initial-heading">Your business. The right technology.</h3><p>Tell us about the problem, your current situation and your goal. We’ll suggest what to build or improve, and explain why.</p></div><div id="solution-output" hidden><span class="recommended-label">BEST STARTING POINT</span><h3 id="solution-title"></h3><p id="solution-copy"></p><div class="result-list" id="solution-list"></div><div id="solution-addon" class="addon" hidden></div><div class="finder-actions"><button id="copy-summary" class="button" type="button">Copy my requirements</button><a href="/contact" class="finder-contact-link">Discuss with our team <span aria-hidden="true">&rarr;</span></a></div><p id="copy-message" class="copy-message"></p></div></div></div>
       </section>
     </div>
-
-    <!-- Closing CTA Band (#homeCta) -->
-    <section class="home-cta-section" id="homeCta" aria-labelledby="hctaHeading">
-      <div class="hcta-inner">
-        <span class="hs-eyebrow">START A CONVERSATION</span>
-        <h2 class="hcta-title" id="hctaHeading">Ready to build <span class="hero-serif-accent">what&rsquo;s next?</span>
-        </h2>
-        <p class="hcta-desc">Tell us about your goals and our team will map out scope, timeline, and budget with clear
-          milestones from day one.</p>
-        <div class="hcta-actions">
-          <a href="/contact" class="hcta-btn-primary">Start a Project <span aria-hidden="true">&rarr;</span></a>
-          <a href="/estimator" class="hcta-btn-ghost">Estimate Your Project</a>
-        </div>
-        <a href="/company#portfolio" class="hcta-portfolio-link">Explore our portfolio &rarr;</a>
-      </div>
-    </section>
   </main>
 
   <footer class="footer" id="footer">
@@ -848,9 +821,9 @@
       <div class="footer-bottom">
         <p class="footer-copyright">&copy; 2026 Riyadvi Software Technologies Pvt. Ltd. All rights reserved.</p>
         <div class="footer-bottom-links">
-          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/about">Privacy Policy</a>
           <span class="footer-sep">&bull;</span>
-          <a href="/terms-and-conditions">Terms</a>
+          <a href="/about">Terms</a>
           <span class="footer-sep">&bull;</span>
           <a href="https://techbehemoths.com/awards-2025/certificates/6a58f7e3-4772-4971-823c-5b6350c91308"
             target="_blank" rel="noopener noreferrer">Award Certificate</a>
@@ -858,8 +831,7 @@
           <a href="https://techbehemoths.com/company/riyadvi-software-technologies-private-limited" target="_blank"
             rel="noopener" data-techbehemoths-verification>TechBehemoths Verified</a>
           <span class="footer-sep">&bull;</span>
-          <a href="https://www.designrush.com/agency/profile/riyadvi-software-technologies-private-limited"
-            target="_blank" rel="noopener noreferrer">DesignRush Partner</a>
+          <a href="https://www.designrush.com/agency/profile/riyadvi-software-technologies-private-limited" target="_blank" rel="noopener noreferrer">DesignRush Partner</a>
         </div>
       </div>
     </div>
@@ -870,15 +842,11 @@
   <script src="/assets/ScrollTrigger.min.js"></script>
   <!-- Lenis Smooth Inertial Scroll -->
   <script src="/assets/lenis.min.js"></script>
-  <script src="/script.js?v=12.0"></script>
+  <script src="/script.js?v=12.2"></script>
   <script src="/customer-satisfaction.js?v=1.3"></script>
   <script src="/home-reviews.js?v=4.3"></script>
-  <script src="/home-speciality.js?v=2.1"></script>
-  <script src="/home-editorial-hero.js?v=1.2"></script>
-  <script src="/home-client-focus.js?v=1.1"></script>
-  <script src="/home-industry-focus.js?v=1.1"></script>
-  <script src="/prototype-build.js?v=1.0" defer></script>
-  <script src="/prototype-app.js?v=1.0" defer></script>
+  <script src="/prototype-build.js?v=1.1" defer></script>
+  <script src="/prototype-app.js?v=1.1" defer></script>
 
   <script src="/chatbot.js?v=2.7"></script>
 </body>

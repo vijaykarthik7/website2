@@ -1,0 +1,467 @@
+/* ==========================================================================
+   RIYADVI HOME PAGE — FLOW & DESIGN SYSTEM REFINEMENT (HOME ONLY)
+   Scoped to body[data-page="home"] so no other pages are affected.
+   Leaves #home (Hero) untouched and extends its black-and-gold design system
+   seamlessly through every subsequent section.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SEAMLESS SECTION BACKGROUNDS & VERTICAL RHYTHM
+   -------------------------------------------------------------------------- */
+body[data-page="home"] #customerSatisfaction.cs-section,
+body[data-page="home"] #homeReviews.hr-section,
+body[data-page="home"] #homeOverview.section-home-overview,
+body[data-page="home"] #build.rb,
+body[data-page="home"] #impact.impact-section,
+body[data-page="home"] #finder.finder-section {
+  position: relative;
+  z-index: 4;
+  border-top: 0;
+  border-bottom: 0;
+  font-family: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Subtle architectural gold hairline divider between sections */
+body[data-page="home"] #customerSatisfaction.cs-section::before,
+body[data-page="home"] #homeReviews.hr-section::before,
+body[data-page="home"] #impact.impact-section::before,
+body[data-page="home"] #homeOverview.section-home-overview::before,
+body[data-page="home"] #build.rb::before,
+body[data-page="home"] #finder.finder-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88%, 1200px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(210, 180, 115, 0.28) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Transparent section wrappers so the global animated background + single black fade overlay stay visible */
+body[data-page="home"] #customerSatisfaction.cs-section {
+  background: transparent !important;
+  padding: clamp(72px, 8vw, 108px) clamp(24px, 5vw, 72px);
+}
+
+body[data-page="home"] #homeReviews.hr-section {
+  background: transparent !important;
+  padding: clamp(72px, 8vw, 112px) clamp(24px, 5vw, 72px);
+}
+
+body[data-page="home"] #impact.impact-section {
+  background: transparent !important;
+  padding: clamp(72px, 8vw, 112px) clamp(24px, 5vw, 72px);
+}
+
+body[data-page="home"] #homeOverview.section-home-overview {
+  background: transparent !important;
+  padding: clamp(72px, 8vw, 112px) clamp(24px, 5vw, 72px);
+}
+
+body[data-page="home"] #build.rb {
+  background: transparent !important;
+  padding-inline: clamp(24px, 5vw, 72px);
+}
+
+body[data-page="home"] #finder.finder-section {
+  background: transparent !important;
+  padding: clamp(72px, 8vw, 112px) clamp(24px, 5vw, 72px);
+}
+
+/* Consistent max-width container alignment across the entire Home page */
+body[data-page="home"] #impact.impact-section > .heading,
+body[data-page="home"] #impact.impact-section > .service-tabs,
+body[data-page="home"] #impact.impact-section > .impact-grid,
+body[data-page="home"] #finder.finder-section > .heading,
+body[data-page="home"] #finder.finder-section > .finder,
+body[data-page="home"] #build.rb > .rb-pin,
+body[data-page="home"] #homeOverview .home-mkt-head,
+body[data-page="home"] #homeOverview .home-mkt-grid,
+body[data-page="home"] #homeReviews .hr-section-head,
+body[data-page="home"] #homeReviews .hr-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body[data-page="home"] #homeOverview .home-mkt-head {
+  text-align: center;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
+}
+
+body[data-page="home"] #homeOverview .home-mkt-lead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 640px;
+}
+
+body[data-page="home"] #homeReviews .hr-section-head {
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+body[data-page="home"] #homeReviews .hr-eyebrow {
+  display: block;
+  color: #d2b473;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body[data-page="home"] #homeReviews .hr-heading {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: #f5f2e9;
+}
+
+/* --------------------------------------------------------------------------
+   2. UNIFIED HERO TYPOGRAPHY & GOLD ITALIC SERIF ACCENTS
+   -------------------------------------------------------------------------- */
+body[data-page="home"] .rp3-scope {
+  --gold: #d2b473;
+  --gold-bright: #efdaa4;
+  --cream: #f5f2e9;
+  --muted: #b5b2a6;
+  --border: rgba(210, 180, 115, 0.18);
+  --sans: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+  color: var(--cream);
+  font-family: var(--sans);
+}
+
+body[data-page="home"] .rp3-scope .eyebrow {
+  color: #d2b473;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+body[data-page="home"] .rp3-scope h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #f5f2e9;
+}
+
+body[data-page="home"] .rp3-scope h2 em {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 22%, #f5ba13 55%, #e08704 85%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #f5ba13;
+  filter: drop-shadow(0 2px 16px rgba(245, 186, 19, 0.3));
+  padding-right: 4px;
+}
+
+body[data-page="home"] #build h2 {
+  font-size: clamp(36px, 4.1vw, 58px);
+}
+
+body[data-page="home"] #impact h2,
+body[data-page="home"] #finder h2 {
+  font-size: clamp(36px, 4.2vw, 60px);
+}
+
+/* --------------------------------------------------------------------------
+   3. REFINE PROOF OF IMPACT (#impact) SURROUNDING INTERFACE
+   (Preserves original project preview colors inside .impact-scene)
+   -------------------------------------------------------------------------- */
+body[data-page="home"] #impact .heading {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  justify-items: start;
+}
+
+body[data-page="home"] #impact .heading > p {
+  justify-self: start;
+  max-width: 680px;
+}
+
+body[data-page="home"] #impact .service-tabs {
+  background: rgba(15, 15, 20, 0.85);
+  border: 1px solid rgba(210, 180, 115, 0.22);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+body[data-page="home"] #impact .service-tabs button {
+  border-right: 1px solid rgba(210, 180, 115, 0.14);
+  color: #a9a69a;
+  font-weight: 600;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+body[data-page="home"] #impact .service-tabs button:hover {
+  background: rgba(210, 180, 115, 0.08);
+  color: #f5f2e9;
+}
+
+body[data-page="home"] #impact .service-tabs button.active {
+  background: rgba(210, 180, 115, 0.14);
+  color: #efdaa4;
+  border-bottom-color: #e3b04b;
+}
+
+body[data-page="home"] #impact .problem-card,
+body[data-page="home"] #impact .solution-card {
+  border-top-color: rgba(210, 180, 115, 0.18);
+}
+
+body[data-page="home"] #impact .impact-art {
+  border: 1px solid rgba(210, 180, 115, 0.26);
+  border-radius: 12px;
+  background: #121316;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+body[data-page="home"] #impact .visual-top,
+body[data-page="home"] #impact .visual-bottom {
+  border-color: rgba(210, 180, 115, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   4. REFINE BEHIND THE BUILD (#build) SURROUNDING INTERFACE
+   (Preserves FORMA SVG artwork and continuous scroll-scrubbed animation)
+   -------------------------------------------------------------------------- */
+body[data-page="home"] #build .rb-step {
+  border-bottom-color: rgba(210, 180, 115, 0.16);
+}
+
+body[data-page="home"] #build .rb-step.is-active {
+  border-color: #e3b04b;
+  color: #efdaa4;
+}
+
+body[data-page="home"] #build .rb-progress {
+  background: rgba(210, 180, 115, 0.16);
+}
+
+body[data-page="home"] #build .rb-visual {
+  border: 1px solid rgba(210, 180, 115, 0.26);
+  border-radius: 12px;
+  background: #121316;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.52);
+}
+
+body[data-page="home"] #build .rb-art-bar {
+  border-color: rgba(210, 180, 115, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   5. REFINE BUSINESS SOLUTION FINDER (#finder) TO MATCH BLACK-AND-GOLD THEME
+   -------------------------------------------------------------------------- */
+body[data-page="home"] #finder .heading {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  justify-items: start;
+}
+
+body[data-page="home"] #finder .heading > p {
+  justify-self: start;
+  max-width: 680px;
+}
+
+body[data-page="home"] #finder .finder {
+  border: 1px solid rgba(210, 180, 115, 0.24);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
+}
+
+body[data-page="home"] #finder .finder form {
+  background: rgba(12, 12, 16, 0.90);
+  border-right: 1px solid rgba(210, 180, 115, 0.16);
+}
+
+body[data-page="home"] #finder .finder-step .question-kicker {
+  color: #d2b473;
+}
+
+body[data-page="home"] #finder .finder label {
+  color: #f5f2e9;
+  font-weight: 600;
+}
+
+body[data-page="home"] #finder .finder select {
+  background-color: #16171d;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='m2 2 5.5 5.5L13 2' fill='none' stroke='%23d2b473' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  border: 1px solid rgba(210, 180, 115, 0.28);
+  border-radius: 8px;
+  color: #f5f2e9;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body[data-page="home"] #finder .finder select:hover,
+body[data-page="home"] #finder .finder select:focus-visible {
+  border-color: #e3b04b;
+  background-color: #1a1b22;
+}
+
+body[data-page="home"] #finder .finder form .button,
+body[data-page="home"] #finder #copy-summary {
+  background: linear-gradient(135deg, #f3e0ae 0%, #d2b473 100%);
+  color: #12110d;
+  border: 1px solid #efdaa4;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 14px 28px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+body[data-page="home"] #finder .finder form .button:hover,
+body[data-page="home"] #finder #copy-summary:hover {
+  background: linear-gradient(135deg, #fff1c7 0%, #e3c27d 100%);
+  transform: translateY(-1px);
+}
+
+body[data-page="home"] #finder .clear-button {
+  color: #b5b2a6;
+  border-bottom-color: rgba(210, 180, 115, 0.35);
+}
+
+body[data-page="home"] #finder .clear-button:hover {
+  color: #efdaa4;
+}
+
+body[data-page="home"] #finder .solution-result {
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 15%, rgba(210, 180, 115, 0.09), transparent 65%),
+    rgba(10, 11, 14, 0.92);
+  color: #f5f2e9;
+}
+
+body[data-page="home"] #finder #solution-initial h3 {
+  min-height: 2.3em;
+}
+
+body[data-page="home"] #finder .rp3-type-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: rp3-blink 0.85s steps(2, start) infinite;
+}
+
+@keyframes rp3-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+body[data-page="home"] #finder .result-icon {
+  border-color: rgba(210, 180, 115, 0.32);
+}
+
+body[data-page="home"] #finder .result-icon svg {
+  stroke: #d2b473;
+}
+
+body[data-page="home"] #finder .recommended-label {
+  border-color: rgba(210, 180, 115, 0.4);
+  color: #efdaa4;
+  border-radius: 4px;
+}
+
+body[data-page="home"] #finder .result-list div:before {
+  color: #d2b473;
+}
+
+body[data-page="home"] #finder .addon {
+  border-top-color: rgba(210, 180, 115, 0.2);
+  color: #efdaa4;
+}
+
+body[data-page="home"] #finder .finder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+body[data-page="home"] #finder .finder-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 1px solid rgba(210, 180, 115, 0.38);
+  border-radius: 999px;
+  color: #efdaa4;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-page="home"] #finder .finder-contact-link:hover {
+  background: rgba(210, 180, 115, 0.12);
+  border-color: #efdaa4;
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE REFINEMENTS (TABLET & MOBILE)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  body[data-page="home"] #build .rb-description {
+    color: #ebe6d8;
+  }
+
+  body[data-page="home"] #build .rb-step {
+    color: #d6d1c2;
+  }
+
+  body[data-page="home"] #build .rb-scroll-hint,
+  body[data-page="home"] #build .rb-art-foot {
+    color: #ccc6b6;
+  }
+
+  body[data-page="home"] #finder .solution-result {
+    order: -1;
+    border-bottom: 1px solid rgba(210, 180, 115, 0.16);
+  }
+
+  body[data-page="home"] #finder .finder form {
+    order: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="home"] #customerSatisfaction.cs-section,
+  body[data-page="home"] #homeReviews.hr-section,
+  body[data-page="home"] #impact.impact-section,
+  body[data-page="home"] #homeOverview.section-home-overview,
+  body[data-page="home"] #finder.finder-section {
+    padding: 52px 18px;
+  }
+
+  body[data-page="home"] #finder .finder-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body[data-page="home"] #finder .finder-contact-link {
+    justify-content: center;
+  }
+}

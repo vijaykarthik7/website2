@@ -397,7 +397,98 @@
   form.addEventListener('reset', onReset);
   copyBtn.addEventListener('click', onCopy);
 
+  // Typewriter + backspace animation with blinking cursor for #solution-initial-heading
+  const typeHeading = getEl('solution-initial-heading');
+  let typeTimer = null;
+  let typeObserver = null;
+  let typeInView = false;
+  const fullText = 'Your business. The right technology.';
+  const totalLen = fullText.length;
+  let typePos = totalLen;
+  let typeDir = -1;
+
+  function renderTypedText(len) {
+    if (!typeHeading) return;
+    typeHeading.textContent = fullText.slice(0, len);
+    const cursor = document.createElement('span');
+    cursor.className = 'rp3-type-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    typeHeading.appendChild(cursor);
+  }
+
+  function stepTypewriter() {
+    typeTimer = null;
+    const initialEl = getEl('solution-initial');
+    if (!typeHeading || motionPref.matches || !typeInView || document.hidden || (initialEl && initialEl.hidden)) return;
+
+    typePos += typeDir;
+    if (typePos >= totalLen) {
+      typePos = totalLen;
+      renderTypedText(typePos);
+      typeDir = -1;
+      typeTimer = setTimeout(stepTypewriter, 1600);
+      return;
+    }
+    if (typePos <= 0) {
+      typePos = 0;
+      renderTypedText(typePos);
+      typeDir = 1;
+      typeTimer = setTimeout(stepTypewriter, 420);
+      return;
+    }
+    renderTypedText(typePos);
+    typeTimer = setTimeout(stepTypewriter, typeDir > 0 ? 68 : 40);
+  }
+
+  function syncTypewriter() {
+    if (!typeHeading) return;
+    if (motionPref.matches) {
+      if (typeTimer) {
+        clearTimeout(typeTimer);
+        typeTimer = null;
+      }
+      typeHeading.textContent = fullText;
+      return;
+    }
+    const initialEl = getEl('solution-initial');
+    if (typeInView && !document.hidden && (!initialEl || !initialEl.hidden)) {
+      if (!typeTimer) {
+        typeTimer = setTimeout(stepTypewriter, 400);
+      }
+    } else if (typeTimer) {
+      clearTimeout(typeTimer);
+      typeTimer = null;
+    }
+  }
+
+  if (typeHeading && !motionPref.matches) {
+    renderTypedText(totalLen);
+    if ('IntersectionObserver' in window) {
+      typeObserver = new IntersectionObserver(
+        ([entry]) => {
+          typeInView = entry.isIntersecting;
+          syncTypewriter();
+        },
+        { threshold: 0.1 }
+      );
+      typeObserver.observe(typeHeading);
+    } else {
+      typeInView = true;
+      syncTypewriter();
+    }
+    document.addEventListener('visibilitychange', syncTypewriter);
+  }
+
   function cleanup() {
+    if (typeTimer) {
+      clearTimeout(typeTimer);
+      typeTimer = null;
+    }
+    if (typeObserver) {
+      typeObserver.disconnect();
+      typeObserver = null;
+    }
+    document.removeEventListener('visibilitychange', syncTypewriter);
     freezeImpact();
     if (observer) {
       observer.disconnect();

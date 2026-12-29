@@ -386,7 +386,7 @@ section[id],
   align-items: center;
   padding: 80px 0 120px 0;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(5, 5, 8, 0.36) 0%, rgba(5, 5, 8, 0.24) 50%, rgba(5, 5, 8, 0.40) 100%);
+  background: transparent;
 }
 
 .d2-manifesto-grid {
@@ -699,7 +699,7 @@ body.d2-body .d2-manifesto-body,
   justify-content: center;
   min-height: calc(100vh - 124px);
   box-sizing: border-box;
-  background: linear-gradient(180deg, rgba(5, 5, 8, 0.36) 0%, rgba(5, 5, 8, 0.24) 50%, rgba(5, 5, 8, 0.40) 100%);
+  background: transparent;
 }
 
 .d2-svc-hero-grid {
@@ -1821,28 +1821,9 @@ html.d2-scroll-ready .d2-tech-item.is-revealed:hover { transform: translateX(4px
 }
 
 /* Seamless Top & Bottom Black Fade Screens */
-.d2-services-universe::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 180px;
-  background: linear-gradient(to bottom, rgba(5, 5, 8, 0.96) 0%, rgba(5, 5, 8, 0.60) 50%, transparent 100%);
-  pointer-events: none;
-  z-index: 5;
-}
-
+.d2-services-universe::before,
 .d2-services-universe::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 180px;
-  background: linear-gradient(to bottom, transparent 0%, rgba(5, 5, 8, 0.65) 50%, rgba(2, 2, 4, 0.96) 100%);
-  pointer-events: none;
-  z-index: 5;
+  display: none;
 }
 
 .d2-services-universe .d2-container {
@@ -1852,7 +1833,7 @@ html.d2-scroll-ready .d2-tech-item.is-revealed:hover { transform: translateX(4px
 
 .d2-services-universe .d2-manifesto-hero {
   position: relative;
-  background: radial-gradient(ellipse 70% 60% at 30% 45%, rgba(5, 5, 8, 0.50) 0%, transparent 100%) !important;
+  background: transparent !important;
   padding: 40px 0 90px;
   min-height: auto;
 }

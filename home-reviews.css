@@ -10,7 +10,7 @@
   position: relative;
   z-index: 4;
   width: 100%;
-  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
+  background: transparent;
   border-top: 1px solid rgba(227, 176, 75, 0.14);
   padding: clamp(64px, 7.5vw, 108px) clamp(20px, 5vw, 64px);
   color: #f1e9d6;
@@ -215,9 +215,13 @@
   margin: 0 0 28px;
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 500;
-  font-size: clamp(22px, 2.08vw, 30px);
+  font-size: clamp(20px, 1.85vw, 27px);
   line-height: 1.45;
   color: #f1e9d6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 #homeReviews .hr-author-block {
@@ -436,12 +440,7 @@
 }
 
 #homeReviews .hr-directory-wrap {
-  position: relative;
-  z-index: 2;
-  max-width: 1180px;
-  margin: 44px auto 0;
-  padding-top: 24px;
-  border-top: 1px solid rgba(46, 38, 22, 0.85);
+  display: none;
 }
 
 #homeReviews .hr-directory-head {

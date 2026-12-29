@@ -775,7 +775,7 @@
 }
 
 .rp3-scope .impact-section {
-  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
+  background: transparent;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1789,7 +1789,7 @@
 
 /* Solution Finder */
 .rp3-scope .finder-section {
-  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
+  background: transparent;
   color: var(--cream);
   border-bottom: 1px solid var(--border);
 }
@@ -2246,7 +2246,7 @@
   min-height: 510vh;
   min-height: 510svh;
   display: block;
-  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
+  background: transparent;
   border-bottom: 1px solid #37392d;
   isolation: isolate;
 }
