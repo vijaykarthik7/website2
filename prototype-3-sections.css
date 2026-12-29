@@ -775,7 +775,7 @@
 }
 
 .rp3-scope .impact-section {
-  background: #171713;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1789,20 +1789,21 @@
 
 /* Solution Finder */
 .rp3-scope .finder-section {
-  background: var(--paper);
-  color: #23251d;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
+  color: var(--cream);
+  border-bottom: 1px solid var(--border);
 }
 
 .rp3-scope .finder-section .heading .eyebrow {
-  color: #84632d;
+  color: var(--gold);
 }
 
 .rp3-scope .finder-section h2 em {
-  color: #8f6c32;
+  color: var(--gold);
 }
 
 .rp3-scope .finder-section .heading > p {
-  color: #5f6153;
+  color: var(--muted);
 }
 
 .rp3-scope .finder {
@@ -2245,9 +2246,7 @@
   min-height: 510vh;
   min-height: 510svh;
   display: block;
-  background:
-    radial-gradient(ellipse at 95% 18%, #65512d13, transparent 38%),
-    linear-gradient(120deg, #12130f, #10110e);
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
   border-bottom: 1px solid #37392d;
   isolation: isolate;
 }
