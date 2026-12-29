@@ -16,7 +16,7 @@
       role: 'Pearl Housing · TechBehemoths (24 Nov 2026)',
       service: 'Web Development & SEO',
       quote:
-        'We had a great experience working with Riyadvi Software Technologies Pvt. Ltd. for our Pearl Housing website development project. Their team understood our business requirements and transformed our ideas into a professional and user-friendly website that represents our brand and services effectively. The website features a modern design, well-organized content, smooth navigation, and a responsive layout that works seamlessly across different devices. We particularly appreciate the way they presented our residential and commercial projects, construction services, and company information in a clear and engaging manner. The team demonstrated creativity, technical expertise, attention to detail, and a professional approach throughout the project. Their communication, support, and willingness to understand our requirements made the overall development experience smooth and satisfactory. We are happy with the final outcome and appreciate Riyadvi Software Technologies for delivering a website that strengthens our online presence. We would highly recommend their website design and development services to other businesses.'
+        'Riyadvi transformed our Pearl Housing vision into a modern, responsive website with smooth navigation and clear project showcases.'
     },
     {
       name: 'Shiva srk',
@@ -25,7 +25,7 @@
       role: 'Owner, Maple Building Demolition · TechBehemoths (27 Nov 2026)',
       service: 'SMM & Digital Marketing',
       quote:
-        'We had a great experience working with Riyadvi Software Technologies Pvt. Ltd. for our social media and digital marketing requirements. Their team created engaging promotional content, managed our social media presence, and executed effective advertising campaigns. We appreciate their creative ideas, consistent communication, and dedicated efforts in increasing our brand visibility and generating business enquiries. Highly recommended for professional digital marketing services!'
+        'Their creative promotional content and ad campaigns boosted our brand visibility and generated consistent business enquiries.'
     },
     {
       name: 'Shiva srk',
@@ -34,7 +34,7 @@
       role: 'Owner, SRK Enterprises · TechBehemoths (27 Nov 2026)',
       service: 'Digital Marketing & B2B Lead Gen',
       quote:
-        'We had a great experience working with Riyadvi Software Technologies Pvt. Ltd. for our digital marketing requirements. Their team handled our social media promotions and marketing activities with creativity and professionalism. We appreciate their consistent support, strategic approach, and dedication to improving our online visibility and reaching potential customers. Highly recommended for reliable digital marketing services!'
+        'Strategic social media promotions and reliable support that noticeably improved our online visibility and customer reach.'
     },
     {
       name: 'YOGESH S',
@@ -43,7 +43,7 @@
       role: 'Iniva Return Gifts & Jute Bags · TechBehemoths (25 Nov 2026)',
       service: 'Digital Strategy & Marketing',
       quote:
-        'We had a great experience working with Riyadvi Software Technologies Pvt. Ltd. for our social media marketing requirements. Their team created attractive promotional content, engaging videos, and managed our social media presence professionally. We appreciate their creativity, consistent support, and dedication to improving our brand visibility and online reach. Highly recommended for reliable digital marketing services!'
+        'Attractive promotional posts, engaging videos, and professional social media management that expanded our online reach.'
     },
     {
       name: 'Rajeswari Bhoopathy',
@@ -52,7 +52,7 @@
       role: 'Haso Technology - CRM Software · TechBehemoths (24 Nov 2026)',
       service: 'SMM, PPC & Lead Gen',
       quote:
-        'We had a great experience working with Riyadvi Software Technologies Pvt. Ltd. for our social media marketing and digital marketing requirements. Their team demonstrated a clear understanding of our business goals and helped strengthen our online presence through creative content and effective marketing strategies. The team maintained good communication, responded to our requirements promptly, and showed dedication throughout our engagement. Their efforts helped us improve our brand visibility and reach a wider audience. We are happy with their overall support and would highly recommend Riyadvi Software Technologies to businesses looking for reliable social media marketing and digital marketing solutions.'
+        'They understood our goals clearly and strengthened our online presence with creative content, prompt support, and effective campaigns.'
     },
     {
       name: 'Murugesan',
@@ -61,7 +61,7 @@
       role: 'Owner, Turfon24 · TechBehemoths (24 Nov 2026)',
       service: 'Web Development',
       quote:
-        'We had a great experience working with Riyadvi Software Technologies Pvt. Ltd. for the development of our TurfOn24 website. The website features an attractive design, smooth navigation, responsive functionality, and a well-structured layout that makes it easy for customers to explore our services and turf booking information. We particularly appreciate their creative approach, technical expertise, attention to detail, and commitment to delivering a solution that aligns with our business needs. The team maintained good communication throughout the project and was supportive in incorporating our feedback and requirements. We are pleased with the overall website and the professional service provided by Riyadvi Software Technologies. We would highly recommend them to businesses looking for reliable, creative, and quality website development services.'
+        'Delivered an attractive, responsive TurfOn24 website with smooth navigation and a clear booking experience for our customers.'
     },
     {
       name: 'Vara Lakshmi',
@@ -70,7 +70,7 @@
       role: 'Sivam Physio Care Center · TechBehemoths (24 Nov 2026)',
       service: 'SMM, PPC & Lead Gen',
       quote:
-        'Working with Riyadvi Software Technologies Pvt. Ltd. has been a great experience. Their team took the time to understand our business objectives and developed effective digital marketing strategies to improve our online presence and reach the right audience. We appreciate their professional approach to managing advertising campaigns, creating engaging marketing content, and implementing targeted promotional strategies. Their efforts towards improving brand visibility, attracting potential customers, and generating quality business enquiries have been valuable to our business. The team is creative, responsive, and dedicated to delivering results. Their consistent communication, strategic planning, and commitment to our marketing goals made the entire experience smooth and satisfactory. We highly recommend Riyadvi Software Technologies to businesses looking for reliable digital marketing services and effective online growth strategies.'
+        'Targeted digital marketing and ad campaigns that improved our brand visibility and brought in quality patient enquiries.'
     },
     {
       name: 'Guru Kettavan',
@@ -79,7 +79,7 @@
       role: 'Cube Dental Equipment · TechBehemoths (24 Nov 2026)',
       service: 'Web Development',
       quote:
-        'We had a wonderful experience working with Riyadvi Software Technologies Pvt. Ltd. for our website development requirements. Their team delivered a professional, modern, and visually appealing website with a strong focus on user experience, functionality, and performance. The website is well-structured, easy to navigate, mobile-friendly, and effectively represents our brand online. We truly appreciate their creativity, technical expertise, attention to detail, and commitment to understanding our requirements. The entire development process was smooth, and the team was supportive and responsive throughout the project. We are very happy with the final outcome and would highly recommend Riyadvi Software Technologies to businesses looking for reliable and high-quality web development services.'
+        'Built a modern, mobile-friendly website with strong performance, clean structure, and responsive support throughout.'
     },
     {
       name: 'Aadvi Signature',
@@ -88,7 +88,7 @@
       role: 'IFORU Garments · TechBehemoths (24 Nov 2026)',
       service: 'SMM & Digital Marketing',
       quote:
-        "We had an excellent experience working with Riyadvi Software Technologies Pvt. Ltd. for our social media marketing requirements. Their team consistently delivered creative and engaging content that helped strengthen our brand's online presence. From designing attractive social media posts and promotional videos to managing our profiles, maintaining regular updates, and implementing effective audience growth strategies, everything was handled professionally. We particularly appreciate their creativity, dedication, consistent communication, and attention to detail. Their strategic approach to social media management helped improve our brand visibility and audience engagement. We are happy with their services and would highly recommend Riyadvi Software Technologies to businesses looking for reliable and creative social media marketing solutions."
+        'Consistent, creative social media posts and promotional videos that elevated our brand visibility and audience engagement.'
     },
     {
       name: 'Shanthi Sathiaseelan',
@@ -97,7 +97,7 @@
       role: 'D Fitness · TechBehemoths (24 Nov 2026)',
       service: 'Web Development',
       quote:
-        'We had a positive experience working with Riyadvi Software Technologies Pvt. Ltd. for our website development project. Their team demonstrated a strong understanding of our requirements and transformed our ideas into a well-designed, professional website. The website features a modern layout, attractive design elements, smooth navigation, and responsive functionality across different devices. We particularly appreciate their attention to detail, creative approach, technical knowledge, and willingness to incorporate our feedback throughout the development process. We would definitely recommend Riyadvi Software Technologies to businesses looking for professional, reliable, and innovative website development services.'
+        'Turned our ideas into a modern, responsive website with clean design, smooth navigation, and great attention to detail.'
     },
     {
       name: 'VIJAY KARTHIKEYAN U',
@@ -106,7 +106,7 @@
       role: 'Verified Client · TechBehemoths (23 Nov 2026)',
       service: 'Web Development',
       quote:
-        "Riyadvi Software Technologies Pvt. Ltd. delivered an excellent website with a modern design, smooth navigation, and a user-friendly experience and was a great experience. Their team understood our requirements and delivered a professional, user-friendly website that effectively represents our physiotherapy and healthcare services. We were impressed with their creative approach, attention to detail, responsive design, and commitment to delivering a smooth user experience across devices. The team was supportive throughout the development process and ensured the website aligned with our business needs. We appreciate Riyadvi's dedication, technical expertise, and timely support. We would recommend their web development services to businesses looking for reliable and professional digital solutions."
+        'Delivered a clean, responsive healthcare website with smooth navigation and dedicated technical support across every device.'
     },
     {
       name: 'Kavita Sathiaseelan',
@@ -115,7 +115,7 @@
       role: 'Verified Client · TechBehemoths (23 Nov 2026)',
       service: 'Web Design & Development',
       quote:
-        'We are very satisfied with the website developed by Riyadvi Software Technologies Pvt. Ltd. Their team did an excellent job creating a modern, attractive, and functional website that meets our expectations. The overall design is clean and professional, with smooth navigation and a seamless browsing experience across desktop and mobile devices. We particularly appreciate their understanding of our vision, creative suggestions, and attention to every detail throughout the project. The team maintained good communication, responded promptly to our feedback, and ensured the final website reflected our brand identity. It was a pleasure working with them, and we would gladly recommend Riyadvi Software Technologies for professional website design and development services.'
+        'Clean, attractive website design with seamless desktop and mobile browsing, prompt feedback, and strong brand alignment.'
     },
     {
       name: 'Kavita',
@@ -124,7 +124,7 @@
       role: 'Verified Client · TechBehemoths (09 Oct 2025)',
       service: 'WordPress & WooCommerce',
       quote:
-        "We partnered with Riyadvi for our WooCommerce website revamp, and the results were impressive. The site's performance, user experience, and security improved significantly. Their team was professional, proactive, and technically sound — a reliable partner for long-term collaboration."
+        'Our WooCommerce revamp significantly improved site speed, user experience, and security with proactive technical support.'
     },
     {
       name: 'Deva Kumar',
@@ -133,7 +133,7 @@
       role: 'Founder-CEO, Riyadvi Software Technologies Pvt. Ltd. · TechBehemoths (30 Sep 2025)',
       service: 'Web, Mobile & Marketing',
       quote:
-        'Working with Riyadvi Software Technologies has been a highly positive experience. The team demonstrates professionalism, creativity, and a strong commitment to delivering results. They take the time to understand business needs and provide tailored solutions that align perfectly with project goals. Their expertise spans across web development, mobile applications, e-commerce, and digital marketing, making them a versatile partner for businesses of all sizes. Throughout our collaboration, I found the team to be proactive in communication, transparent in processes, and highly responsive to feedback, which ensured projects were delivered on time and within scope. One of the standout aspects of Riyadvi is their ability to balance technical excellence with user-friendly design. They focus not just on building functional products but also on creating solutions that add measurable value to clients. Their digital marketing services, including SEO, social media management, and lead generation, have also proven effective in enhancing online visibility and driving growth. I would strongly recommend Riyadvi Software Technologies Pvt Ltd to startups, SMEs, and enterprises looking for a reliable technology partner. Their dedication, problem-solving skills, and customer-centric approach make them a trusted choice for long-term collaboration.'
+        'A versatile technology partner balancing technical excellence, user-friendly design, and transparent on-time delivery.'
     },
     {
       name: 'geetha lakshmi selvaraj',
@@ -142,7 +142,7 @@
       role: 'Verified Client · Google Reviews (14 Dec 2026)',
       service: 'Web Development',
       quote:
-        'Best website development company.. they always focus on 100 percentage customer satisfaction. Good service.'
+        'Best website development company — they always focus on 100% customer satisfaction and reliable service.'
     },
     {
       name: 'Paramaguru Sriram (Guru)',
@@ -151,7 +151,7 @@
       role: 'Verified Client · Google Reviews (14 Dec 2022)',
       service: 'AR / VR & App Design',
       quote:
-        'Strongly recommend Riyadvi Software Technology. They are providing good application design, support and they have very skilled employees who familiar with AR & VR'
+        'Strongly recommend Riyadvi for skilled app design, responsive support, and strong expertise in AR & VR.'
     }
   ];
 

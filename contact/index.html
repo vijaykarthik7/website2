@@ -938,6 +938,27 @@
   <script src="/script.js?v=11.2"></script>
   <script src="/contact-section.js?v=3.1"></script>
   <script src="/chatbot.js?v=2.7"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const service = params.get('service');
+      const problem = params.get('problem');
+      const stage = params.get('stage');
+      const goal = params.get('goal');
+      if (!service && !problem) return;
+      const salesRadio = document.getElementById('categorySales');
+      if (salesRadio) salesRadio.checked = true;
+      const msgEl = document.getElementById('enquiryMessage');
+      if (msgEl && !msgEl.value.trim()) {
+        const lines = [];
+        if (service) lines.push('Recommended Service: ' + service);
+        if (problem) lines.push('Business Problem: ' + problem);
+        if (stage) lines.push('Current Stage: ' + stage);
+        if (goal) lines.push('Primary Goal: ' + goal);
+        msgEl.value = lines.join('\n');
+      }
+    })();
+  </script>
 </body>
 
 </html>

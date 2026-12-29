@@ -10,9 +10,7 @@
   position: relative;
   z-index: 4;
   width: 100%;
-  background:
-    radial-gradient(ellipse 72% 62% at 50% 48%, rgba(5, 5, 8, 0.78) 0%, rgba(5, 5, 8, 0.64) 60%, rgba(5, 5, 8, 0.52) 100%),
-    linear-gradient(180deg, rgba(5, 5, 8, 0.86) 0%, rgba(5, 5, 8, 0.72) 52%, rgba(5, 5, 8, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.62) 50%, rgba(5, 5, 8, 0.76) 100%);
   border-top: 1px solid rgba(227, 176, 75, 0.14);
   padding: clamp(64px, 7.5vw, 108px) clamp(20px, 5vw, 64px);
   color: #f1e9d6;
