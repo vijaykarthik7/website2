@@ -497,17 +497,34 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && (heroSection || aboutSection)) {
       gsap.registerPlugin(ScrollTrigger);
       const vhStartEl = heroSection || (isAboutOnly ? (document.getElementById('whoWeAre') || aboutSection) : aboutSection);
-      const vhEndEl = aboutSection || (homeOverviewSection ? (document.getElementById('finder') || document.getElementById('footer') || homeOverviewSection) : heroSection);
+      const vhEndEl = aboutSection || (homeOverviewSection ? (document.getElementById('footer') || document.getElementById('finder') || homeOverviewSection) : heroSection);
+      const shieldShowcaseEl = document.getElementById('shieldShowcase');
 
       ScrollTrigger.create({
         trigger: vhStartEl,
         start: "top top",
         endTrigger: vhEndEl,
-        end: "bottom 95%",
+        end: homeOverviewSection && !aboutSection ? "bottom bottom" : "bottom 95%",
         scrub: 0.18,
+        refreshPriority: -1,
         onUpdate: (self) => {
-          updateScrollProgress(self.progress);
+          if (homeOverviewSection && shieldShowcaseEl && !aboutSection) {
+            const curY = window.scrollY || window.pageYOffset || 0;
+            const shStart = shieldShowcaseEl.getBoundingClientRect().top + curY;
+            const shSpan = Math.max(0, shieldShowcaseEl.offsetHeight - window.innerHeight);
+            const totalEnd = (vhEndEl.getBoundingClientRect().top + curY + vhEndEl.offsetHeight) - window.innerHeight;
+            const playable = Math.max(1, totalEnd - shSpan);
+            const effY = curY <= shStart
+              ? curY
+              : (curY < shStart + shSpan ? shStart : curY - shSpan);
+            updateScrollProgress(Math.max(0, Math.min(1, effY / playable)));
+          } else {
+            updateScrollProgress(self.progress);
+          }
         }
+      });
+      window.addEventListener('load', () => {
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
       });
 
       const vhFadeEl = document.getElementById('footer') || vhEndEl;
@@ -3248,12 +3265,6 @@ void main(void) {
         container: '#impact',
         items: '.eyebrow, h2, .heading > p, .service-tabs, .impact-copy, .impact-art',
         staggerMs: 140
-      },
-      // Home Below-Fold Marketing Solution Spotlight (Fade-Up Stagger via ScrollRevealEngine)
-      {
-        container: '#homeOverview',
-        items: '.home-mkt-visual, .home-mkt-title, .home-mkt-lead, .home-mkt-stat, .home-mkt-feature, .home-mkt-actions',
-        staggerMs: 130
       },
       // Home Behind the Build (inner non-sticky elements only — never transform #build or .rb-pin)
       {

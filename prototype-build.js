@@ -36,7 +36,7 @@
   const lines = $$('.rb-code-line');
   const packets = $$('.rb-packet');
   const fillNodes = $$('.rb-fill');
-  const colors = { paper: [238, 232, 219], dark: [28, 35, 30], sage: [111, 134, 116] };
+  const colors = { paper: [28, 26, 23], dark: [16, 16, 16], sage: [210, 180, 115] };
   const clamp = (x, l = 0, h = 1) => Math.max(l, Math.min(h, x));
   const smooth = (x) => {
     x = clamp(x);

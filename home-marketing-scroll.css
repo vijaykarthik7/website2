@@ -1,0 +1,176 @@
+/* ==========================================================================
+   HOME MARKETING OVERVIEW (#homeOverview)
+   Scroll-driven puzzle-joining animation & synchronized content reveal
+   Preserves transparent section background over global animated stage.
+   ========================================================================== */
+
+body[data-page="home"] #homeOverview.section-home-overview,
+#homeOverview.section-home-overview {
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+#homeOverview .home-mkt-pin {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(56px, 7.5vh, 82px) clamp(24px, 5.5vw, 72px) clamp(40px, 5vh, 64px);
+  box-sizing: border-box;
+}
+
+/* Puzzle Split Stage */
+#homeOverview .mkt-puzzle-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1755 / 896;
+  margin: 0 auto;
+}
+
+#homeOverview .mkt-puzzle-half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+#homeOverview .mkt-puzzle-half img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Exact interlocking clip paths traced along the gold puzzle seam in assets/marketing-puzzle.png */
+#homeOverview .mkt-puzzle-left {
+  z-index: 2;
+  clip-path: polygon(
+    0% 0%,
+    50.1% 0%,
+    50.1% 44%,
+    53.85% 47%,
+    54.75% 49%,
+    55.8% 51%,
+    56.25% 55%,
+    56.25% 57%,
+    55.8% 59%,
+    55.05% 61%,
+    53.85% 63%,
+    52.2% 65%,
+    50.85% 67%,
+    50.25% 69%,
+    50.1% 85%,
+    50.1% 100%,
+    0% 100%
+  );
+}
+
+#homeOverview .mkt-puzzle-right {
+  z-index: 1;
+  clip-path: polygon(
+    50.1% 0%,
+    100% 0%,
+    100% 100%,
+    50.1% 100%,
+    50.1% 85%,
+    50.25% 69%,
+    50.85% 67%,
+    52.2% 65%,
+    53.85% 63%,
+    55.05% 61%,
+    55.8% 59%,
+    56.25% 57%,
+    56.25% 55%,
+    55.8% 51%,
+    54.75% 49%,
+    53.85% 47%,
+    50.1% 44%
+  );
+}
+
+/* Subtle golden energy pulse along the joining seam */
+#homeOverview .mkt-join-pulse {
+  position: absolute;
+  left: 50.4%;
+  top: 22%;
+  width: 4px;
+  height: 54%;
+  transform: translateX(-50%) scaleY(0.35);
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255, 228, 158, 0.95) 0%, rgba(210, 180, 115, 0.45) 55%, transparent 100%);
+  box-shadow: 0 0 18px rgba(245, 186, 19, 0.55);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Small burst of golden particles on connection */
+#homeOverview .mkt-join-sparks {
+  position: absolute;
+  left: 50.4%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#homeOverview .mkt-join-sparks i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffe49e;
+  box-shadow: 0 0 6px rgba(245, 186, 19, 0.65);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Subtle gold italic text-reveal on "your Marketing" */
+#homeOverview .home-mkt-title .hero-serif-accent {
+  display: inline-block;
+  will-change: clip-path, opacity;
+}
+
+/* Reduced motion: show connected puzzle and all content immediately */
+@media (prefers-reduced-motion: reduce) {
+  #homeOverview .home-mkt-pin {
+    min-height: 0;
+    padding-block: 56px;
+  }
+
+  #homeOverview .mkt-puzzle-left,
+  #homeOverview .mkt-puzzle-right {
+    transform: none !important;
+  }
+
+  #homeOverview .mkt-join-pulse,
+  #homeOverview .mkt-join-sparks {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  #homeOverview .home-mkt-pin {
+    min-height: 100svh;
+    padding: 76px 20px 44px;
+  }
+
+  #homeOverview .home-mkt-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #homeOverview .mkt-puzzle-stage {
+    max-width: 340px;
+  }
+}

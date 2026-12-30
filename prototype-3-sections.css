@@ -1,14 +1,14 @@
 /* Scoped Prototype Styles for #build, #impact, and #finder */
 .rp3-scope {
-  --black: #10110e;
-  --panel: #171915;
+  --black: #101010;
+  --panel: #1C1A17;
   --gold: #d2b473;
-  --gold-bright: #efdaa4;
-  --gold-dark: #94743b;
-  --cream: #f2f0e8;
-  --muted: #b5b5a7;
-  --border: #35372c;
-  --paper: #e5e0d4;
+  --gold-bright: #F0DBA7;
+  --gold-dark: #8C6D32;
+  --cream: #F2EEE6;
+  --muted: #BCB6A8;
+  --border: #514631;
+  --paper: #1C1A17;
   --sans: Arial, Helvetica, sans-serif;
   --serif: Georgia, 'Times New Roman', serif;
   position: relative;
@@ -131,7 +131,7 @@
 .rp3-scope .build-section {
   height: 330vh;
   position: relative;
-  background: #11120f;
+  background: #101010;
   border-bottom: 1px solid var(--border);
 }
 
@@ -193,7 +193,7 @@
 
 .rp3-scope .progress-track {
   height: 3px;
-  background: #34392e;
+  background: #514631;
   margin: 18px 0 13px;
 }
 
@@ -211,8 +211,8 @@
 
 .rp3-scope .build-visual,
 .rp3-scope .impact-art {
-  border: 1px solid #52503b;
-  background: #161913;
+  border: 1px solid #514631;
+  background: #1C1A17;
   min-width: 0;
 }
 
@@ -227,14 +227,14 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #c5a86d;
-  border-bottom: 1px solid #38382c;
+  border-bottom: 1px solid #514631;
   line-height: 1.25;
 }
 
 .rp3-scope .visual-bottom {
-  border-top: 1px solid #38382c;
+  border-top: 1px solid #514631;
   border-bottom: 0;
-  color: #a6a291;
+  color: #BCB6A8;
   font-weight: 400;
 }
 
@@ -242,11 +242,11 @@
   aspect-ratio: 1.45;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 50%, #2a2d21, #141711 69%);
+  background: radial-gradient(ellipse at 50% 50%, #1C1A17, #101010 69%);
   background-image:
     linear-gradient(#b8ae7c0b 1px, transparent 1px),
     linear-gradient(90deg, #b8ae7c0b 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 50%, #303326, #141711 69%);
+    radial-gradient(ellipse at 50% 50%, #1C1A17, #101010 69%);
   background-size: 24px 24px, 24px 24px, 100% 100%;
   container-type: inline-size;
 }
@@ -273,7 +273,7 @@
   top: 10%;
   width: 86%;
   transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.23, 1), top 0.7s, left 0.7s, width 0.7s;
-  background: #dbd1b9;
+  background: #1C1A17;
 }
 
 .rp3-scope .browser-bar {
@@ -283,8 +283,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 2%;
-  background: #2b2e24;
-  color: #b4b39c;
+  background: #1C1A17;
+  color: #BCB6A8;
   font-size: 1.45cqw;
   letter-spacing: 0.05em;
 }
@@ -295,7 +295,7 @@
 }
 
 .rp3-scope .window-dots i {
-  background: #8b8a72;
+  background: #514631;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -306,12 +306,12 @@
 }
 
 .rp3-scope .address {
-  color: #b7b5a6;
+  color: #BCB6A8;
 }
 
 .rp3-scope .demo-site {
-  color: #1d1c15;
-  background: #e7dfcb;
+  color: #F2EEE6;
+  background: #1C1A17;
   transition: opacity 0.6s;
 }
 
@@ -320,7 +320,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 2% 4%;
-  border-bottom: 1px solid #c7bba0;
+  border-bottom: 1px solid #514631;
   font-size: 1.65cqw;
 }
 
@@ -331,14 +331,14 @@
 
 .rp3-scope .demo-nav strong span,
 .rp3-scope .demo-text h3 span {
-  color: #9c7938;
+  color: #D2B473;
 }
 
 .rp3-scope .demo-hero {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   min-height: 23cqw;
-  background: linear-gradient(130deg, #e5dac0, #ccbd9c);
+  background: linear-gradient(130deg, #1C1A17, #101010);
 }
 
 .rp3-scope .demo-text {
@@ -360,13 +360,13 @@
 
 .rp3-scope .demo-text p {
   font-size: 1.7cqw;
-  color: #625946;
+  color: #BCB6A8;
 }
 
 .rp3-scope .demo-cta {
   display: inline-block;
   margin-top: 1.6cqw;
-  background: #25271b;
+  background: #D2B473;
   color: #e1d8c0;
   padding: 0.7cqw 1.1cqw;
   font-size: 1.5cqw;
@@ -672,10 +672,10 @@
   display: flex;
   align-items: center;
   gap: 2%;
-  background: #283626;
-  border: 1px solid #779665;
+  background: #1C1A17;
+  border: 1px solid #D2B473;
   padding: 1.5% 2%;
-  color: #d7e7c2;
+  color: #F2EEE6;
   border-radius: 5px;
   opacity: 0;
   transform: translateY(20%);
@@ -685,13 +685,13 @@
 
 .rp3-scope .launch-banner > span {
   font-size: 3.3cqw;
-  color: #b9d4a2;
+  color: #F0DBA7;
 }
 
 .rp3-scope .launch-banner small {
   display: block;
   font-size: 1.5cqw;
-  color: #b6c3a9;
+  color: #BCB6A8;
 }
 
 .rp3-scope .launch-banner i {
@@ -707,10 +707,10 @@
   top: 19%;
   width: 19%;
   padding: 2%;
-  border: 2px solid #aa955e;
-  background: #e3dbca;
+  border: 2px solid #D2B473;
+  background: #1C1A17;
   border-radius: 10px;
-  color: #22261c;
+  color: #F2EEE6;
   box-shadow: 0 12px 25px #0008;
   opacity: 0;
   transform: translateY(15%);
@@ -746,8 +746,8 @@
 
 .rp3-scope .phone-preview span {
   display: block;
-  background: #252a1e;
-  color: #ded8c8;
+  background: #D2B473;
+  color: #101010;
   text-align: center;
   margin-top: 8%;
   padding: 4%;
@@ -782,8 +782,8 @@
 .rp3-scope .service-tabs {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border: 1px solid #484638;
-  background: #11130f;
+  border: 1px solid #514631;
+  background: #101010;
   gap: 0;
   margin-bottom: 20px;
 }
@@ -791,10 +791,10 @@
 .rp3-scope .service-tabs button {
   padding: 18px 12px;
   border: 0;
-  border-right: 1px solid #484638;
+  border-right: 1px solid #514631;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: #b8b8a8;
+  color: #BCB6A8;
   font-size: 14px;
   font-weight: 600;
 }
@@ -810,7 +810,7 @@
 }
 
 .rp3-scope .service-tabs button:hover {
-  background: #292a21;
+  background: #242019;
 }
 
 .rp3-scope .impact-grid {
@@ -838,7 +838,7 @@
 .rp3-scope .problem-card,
 .rp3-scope .solution-card {
   padding: 19px 0;
-  border-top: 1px solid #4d4c3f;
+  border-top: 1px solid #514631;
 }
 
 .rp3-scope .tag {
@@ -848,7 +848,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #c3a16c;
+  color: #D2B473;
   margin-bottom: 7px;
 }
 
@@ -860,12 +860,12 @@
 }
 
 .rp3-scope .solution-card .tag span {
-  color: #a0c495;
+  color: #D2B473;
   font-size: 18px;
 }
 
 .rp3-scope .impact-copy p {
-  color: #c9c8ba;
+  color: #BCB6A8;
   font-size: 17px;
   line-height: 1.55;
 }
@@ -896,19 +896,19 @@
   overflow: hidden;
   aspect-ratio: 1.54;
   min-height: 220px;
-  background: radial-gradient(ellipse at center, #333528 0, #141711 75%);
+  background: radial-gradient(ellipse at center, #1C1A17 0, #101010 75%);
   background-image:
     linear-gradient(#b8ae7c08 1px, transparent 1px),
     linear-gradient(90deg, #b8ae7c08 1px, transparent 1px),
-    radial-gradient(ellipse at center, #333528 0, #141711 75%);
+    radial-gradient(ellipse at center, #1C1A17 0, #101010 75%);
   background-size: 22px 22px, 22px 22px, 100% 100%;
-  color: #d8d8c8;
+  color: #F2EEE6;
 }
 
 .rp3-scope .motion-line {
   width: 65px;
   height: 2px;
-  background: #52503c;
+  background: #514631;
   overflow: hidden;
 }
 
@@ -916,7 +916,7 @@
   display: block;
   height: 100%;
   width: 100%;
-  background: #d3b471;
+  background: #D2B473;
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -958,12 +958,12 @@
 
 .rp3-scope .scene-card .bar {
   height: 4cqw;
-  background: #34372b;
+  background: #1C1A17;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 2cqw;
-  color: #c1bea4;
+  color: #BCB6A8;
   font-size: 1.6cqw;
 }
 
@@ -972,19 +972,19 @@
   top: 20%;
   width: 70%;
   height: 64%;
-  background: #cac9c2;
-  color: #3b4039;
+  background: #1C1A17;
+  color: #BCB6A8;
   transition: transform 0.8s, opacity 0.5s;
 }
 
 .rp3-scope .old-site .old-heading {
   font: 700 4cqw var(--serif);
   padding: 3cqw 3cqw 1cqw;
-  background: #d3cdbb;
+  background: #101010;
 }
 
 .rp3-scope .old-menu {
-  color: #565b52;
+  color: #BCB6A8;
   padding: 1cqw 3cqw;
   font-size: 1.3cqw;
   word-spacing: 1.5cqw;
@@ -1008,7 +1008,7 @@
 
 .rp3-scope .old-image {
   height: 14cqw;
-  background: repeating-linear-gradient(35deg, #a5a496, #a5a496 8px, #bab9ac 9px, #bab9ac 12px);
+  background: repeating-linear-gradient(35deg, #262118, #262118 8px, #332C20 9px, #332C20 12px);
 }
 
 .rp3-scope .old-phone {
@@ -1017,10 +1017,10 @@
   top: 31%;
   height: 56%;
   width: 20%;
-  background: #d2cec0;
-  border: 3px solid #84795d;
+  background: #1C1A17;
+  border: 3px solid #514631;
   border-radius: 14px;
-  color: #54564b;
+  color: #BCB6A8;
   padding: 1.2cqw;
   overflow: hidden;
   box-shadow: 0 10px 22px #0009;
@@ -1054,8 +1054,8 @@
   top: 16%;
   width: 75%;
   height: 67%;
-  background: #e7dfcb;
-  color: #25291e;
+  background: #1C1A17;
+  color: #F2EEE6;
   transform: translateY(6%) scale(0.96);
   opacity: 0;
   transition: transform 0.9s, opacity 0.65s;
@@ -1065,7 +1065,7 @@
   display: flex;
   justify-content: space-between;
   padding: 1.7cqw 2.5cqw;
-  border-bottom: 1px solid #b6ae94;
+  border-bottom: 1px solid #514631;
   font-size: 1.55cqw;
 }
 
@@ -1076,7 +1076,7 @@
 .rp3-scope .new-hero {
   height: 62%;
   padding: 3cqw 3cqw;
-  background: linear-gradient(110deg, #bcc9b0 0, #d6d4b5 57%, #80794e 58%, #aaa079 100%);
+  background: linear-gradient(110deg, #1C1A17 0, #2A2317 57%, #514631 58%, #3A3122 100%);
   position: relative;
   overflow: hidden;
 }
@@ -1094,8 +1094,8 @@
 .rp3-scope .new-hero strong {
   display: inline-block;
   padding: 1cqw 1.8cqw;
-  background: #294731;
-  color: #f0e9d4;
+  background: #D2B473;
+  color: #101010;
   margin-top: 1.3cqw;
   font-size: 1.55cqw;
 }
@@ -1105,7 +1105,7 @@
   width: 22%;
   aspect-ratio: 1;
   right: 10%;
-  background: #e5d3a0;
+  background: #D2B473;
   border-radius: 50%;
   top: 16%;
   box-shadow: 0 0 0 14px #a2936272;
@@ -1125,12 +1125,12 @@
   top: 31%;
   height: 57%;
   width: 20%;
-  background: #e7dfcb;
-  border: 3px solid #a18b54;
+  background: #1C1A17;
+  border: 3px solid #D2B473;
   border-radius: 13px;
   box-shadow: 0 10px 22px #0009;
   padding: 2%;
-  color: #25291e;
+  color: #F2EEE6;
   opacity: 0;
   transform: translateY(13%);
   transition: transform 0.9s 0.15s, opacity 0.6s 0.15s;
@@ -1145,7 +1145,7 @@
 
 .rp3-scope .new-phone > div {
   height: 35%;
-  background: linear-gradient(110deg, #adbfa3, #d6d4b5);
+  background: linear-gradient(110deg, #1C1A17, #2A2317);
   margin: 12% 0;
 }
 
@@ -1159,8 +1159,8 @@
 .rp3-scope .new-phone span {
   display: block;
   text-align: center;
-  background: #294731;
-  color: #eae4d4;
+  background: #D2B473;
+  color: #101010;
   padding: 0.6cqw;
   font-size: 1.4cqw;
   margin-top: 8%;
@@ -1170,9 +1170,9 @@
   position: absolute;
   bottom: 4%;
   left: 6%;
-  background: #2d4028;
-  border: 1px solid #87a174;
-  color: #dbeacb;
+  background: #1C1A17;
+  border: 1px solid #D2B473;
+  color: #F2EEE6;
   padding: 1.2cqw 1.8cqw;
   font-size: 1.7cqw;
   opacity: 0;
@@ -1211,11 +1211,11 @@
   position: absolute;
   width: 60%;
   padding: 2cqw;
-  background: #d6cbb1;
-  color: #554b37;
+  background: #1C1A17;
+  color: #BCB6A8;
   box-shadow: 0 10px 16px #0005;
   font-size: 1.8cqw;
-  border: 1px solid #88806a;
+  border: 1px solid #514631;
   transform: rotate(-4deg);
 }
 
@@ -1223,14 +1223,14 @@
   top: 25%;
   left: 24%;
   transform: rotate(6deg);
-  background: #c4ba9d;
+  background: #262118;
 }
 
 .rp3-scope .paper-note:nth-child(3) {
   top: 54%;
   left: 3%;
   transform: rotate(-7deg);
-  background: #e3d2a5;
+  background: #F0DBA7;
 }
 
 .rp3-scope .paper-note b {
@@ -1241,7 +1241,7 @@
 .rp3-scope .paper-note i {
   display: block;
   height: 3px;
-  background: #ad9a70;
+  background: #D2B473;
   width: 89%;
   margin: 1.2cqw 0;
 }
@@ -1252,10 +1252,10 @@
   top: 11%;
   height: 76%;
   width: 31%;
-  border: 3px solid #93865f;
+  border: 3px solid #D2B473;
   border-radius: 17px;
-  background: #141e17;
-  color: #c4ccba;
+  background: #101010;
+  color: #F2EEE6;
   padding: 2.4cqw 2cqw;
   box-shadow: 0 15px 30px #0009;
   transition: transform 0.9s, background 0.8s;
@@ -1263,7 +1263,7 @@
 
 .rp3-scope .app-notch {
   height: 4px;
-  background: #647660;
+  background: #514631;
   width: 35%;
   border-radius: 5px;
   margin: 0 auto 1.4cqw;
@@ -1272,12 +1272,12 @@
 .rp3-scope .app-device h4 {
   font-size: 2.5cqw;
   margin: 0 0 1.4cqw;
-  color: #e0d9b8;
+  color: #F0DBA7;
 }
 
 .rp3-scope .app-device .app-row {
-  background: #27392d;
-  border: 1px solid #53634d;
+  background: #1C1A17;
+  border: 1px solid #514631;
   padding: 1.2cqw;
   margin: 0.8cqw 0;
   border-radius: 3px;
@@ -1287,15 +1287,15 @@
 }
 
 .rp3-scope .app-device .app-row span {
-  color: #d0bd79;
+  color: #F0DBA7;
 }
 
 .rp3-scope .app-device .app-action {
   display: block;
   text-align: center;
   padding: 1.2cqw;
-  background: #b7ad6a;
-  color: #253221;
+  background: #D2B473;
+  color: #101010;
   font-weight: 700;
   font-size: 1.7cqw;
   opacity: 0.7;
@@ -1317,15 +1317,15 @@
   left: 10%;
   top: 31%;
   width: 37%;
-  background: #222e22;
-  border: 1px solid #8e9e72;
+  background: #1C1A17;
+  border: 1px solid #D2B473;
   border-radius: 5px;
   padding: 2.2cqw;
   opacity: 0;
   transform: translateX(-22%);
   transition: 0.8s 0.1s;
   font-size: 1.9cqw;
-  color: #deebcd;
+  color: #F2EEE6;
 }
 
 .rp3-scope .app-card h4 {
@@ -1337,11 +1337,11 @@
   display: block;
   margin: 1.5cqw 0;
   padding: 1.2cqw;
-  background: #364a30;
+  background: #D2B473;
 }
 
 .rp3-scope .app-card b {
-  color: #bbd3a5;
+  color: #101010;
 }
 
 .rp3-scope .fixed .app-notes {
@@ -1351,7 +1351,7 @@
 
 .rp3-scope .fixed .app-device {
   transform: translateX(4%);
-  background: #202f23;
+  background: #1C1A17;
 }
 
 .rp3-scope .fixed .app-old {
@@ -1378,17 +1378,17 @@
   top: 15%;
   width: 72%;
   height: 70%;
-  background: #d6d4c8;
-  border: 1px solid #9a8f70;
+  background: #1C1A17;
+  border: 1px solid #514631;
   border-radius: 7px;
-  color: #403f35;
+  color: #F2EEE6;
   box-shadow: 0 15px 35px #0008;
   overflow: hidden;
 }
 
 .rp3-scope .ux-panel .bar {
-  background: #383a30;
-  color: #c8c5b5;
+  background: #242019;
+  color: #BCB6A8;
   display: flex;
   justify-content: space-between;
   padding: 1.1cqw 2cqw;
@@ -1405,7 +1405,7 @@
 }
 
 .rp3-scope .ux-contained > div {
-  border: 1px solid #9b998a;
+  border: 1px solid #514631;
   padding: 1.8cqw;
   position: relative;
   overflow: hidden;
@@ -1424,8 +1424,8 @@
 .rp3-scope .ux-contained input {
   width: 100%;
   height: 2.8cqw;
-  background: #e7e5da;
-  border: 1px solid #a6a798;
+  background: #101010;
+  border: 1px solid #514631;
   margin: 0.5cqw 0;
 }
 
@@ -1436,7 +1436,7 @@
 }
 
 .rp3-scope .ux-actions span {
-  background: #aeaa87;
+  background: #514631;
   padding: 0.6cqw;
   font-size: 1.3cqw;
 }
@@ -1444,7 +1444,7 @@
 .rp3-scope .ux-lines i {
   display: block;
   height: 3px;
-  background: #bdbab0;
+  background: #3B3325;
   margin: 0.9cqw 0;
 }
 
@@ -1467,7 +1467,7 @@
   left: 7%;
   right: 7%;
   bottom: 7%;
-  background: #eee9d9;
+  background: #1C1A17;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 3cqw;
@@ -1490,13 +1490,13 @@
   display: block;
   font-size: 1.55cqw;
   padding: 1cqw;
-  border-bottom: 1px solid #a7a08c;
+  border-bottom: 1px solid #514631;
 }
 
 .rp3-scope .ux-new .action {
   display: block;
-  background: #3c5041;
-  color: #ece8dd;
+  background: #D2B473;
+  color: #101010;
   padding: 1.3cqw;
   text-align: center;
   margin-top: 2cqw;
@@ -1506,16 +1506,16 @@
 .rp3-scope .ux-check {
   display: grid;
   place-items: center;
-  border: 1px solid #c0bca6;
+  border: 1px solid #514631;
   text-align: center;
   font-size: 1.7cqw;
-  color: #53644e;
+  color: #BCB6A8;
 }
 
 .rp3-scope .ux-check b {
   font-size: 7cqw;
   line-height: 1;
-  color: #739069;
+  color: #D2B473;
   display: block;
 }
 
@@ -1540,8 +1540,8 @@
 }
 
 .rp3-scope .ad-card {
-  border: 1px solid #78715b;
-  background: #252c23;
+  border: 1px solid #514631;
+  background: #1C1A17;
   border-radius: 6px;
   padding: 2.2cqw;
   display: flex;
@@ -1557,17 +1557,17 @@
 
 .rp3-scope .ad-card p {
   font-size: 1.7cqw;
-  color: #b6bba7;
+  color: #BCB6A8;
 }
 
 .rp3-scope .ad-image {
   height: 15cqw;
-  background: linear-gradient(155deg, #70664c, #454b36);
+  background: linear-gradient(155deg, #2A2317, #141210);
   display: grid;
   place-items: center;
   margin: 2cqw 0;
   font: 400 3.5cqw var(--serif);
-  color: #e4d7aa;
+  color: #F0DBA7;
 }
 
 .rp3-scope .ad-audience {
@@ -1577,7 +1577,7 @@
 }
 
 .rp3-scope .ad-audience span {
-  border: 1px solid #6d7160;
+  border: 1px solid #514631;
   padding: 0.4cqw 0.7cqw;
   font-size: 1.4cqw;
 }
@@ -1585,9 +1585,9 @@
 .rp3-scope .ad-result {
   display: flex;
   flex-direction: column;
-  border: 1px solid #737458;
+  border: 1px solid #514631;
   padding: 2cqw;
-  background: #191e17;
+  background: #101010;
   border-radius: 6px;
   position: relative;
 }
@@ -1609,27 +1609,27 @@
 .rp3-scope .target-grid i {
   width: 3cqw;
   height: 3cqw;
-  background: #7b806d;
+  background: #2B251B;
   border-radius: 50%;
   transition: 0.6s;
 }
 
 .rp3-scope .target-grid i:nth-child(3n) {
-  background: #a49c6a;
+  background: #D2B473;
 }
 
 .rp3-scope .target-grid i:nth-child(2n) {
-  background: #616759;
+  background: #2B251B;
 }
 
 .rp3-scope .target-grid i:nth-child(4n) {
-  background: #aaa88d;
+  background: #D2B473;
 }
 
 .rp3-scope .target-copy {
   font-size: 1.65cqw;
   margin-top: 2cqw;
-  color: #a7aa99;
+  color: #BCB6A8;
   position: relative;
 }
 
@@ -1638,13 +1638,13 @@
 }
 
 .rp3-scope .fixed .ad-card {
-  background: #30382a;
-  border-color: #a59b69;
+  background: #1C1A17;
+  border-color: #D2B473;
 }
 
 .rp3-scope .fixed .ad-image {
-  background: radial-gradient(ellipse at 50% 80%, #aaa06b, #6a7550 60%, #43533c);
-  color: #f4ebcf;
+  background: radial-gradient(ellipse at 50% 80%, #514631, #262118 60%, #101010);
+  color: #F2EEE6;
 }
 
 .rp3-scope .fixed .target-grid i {
@@ -1655,7 +1655,7 @@
 .rp3-scope .fixed .target-grid i:nth-child(3n) {
   opacity: 1;
   transform: scale(1.2);
-  background: #d4bc78;
+  background: #D2B473;
   box-shadow: 0 0 0 3px #b6a05e3d;
 }
 
@@ -1665,13 +1665,13 @@
 
 .rp3-scope .fixed .target-copy .target-good {
   display: block;
-  color: #d2dfb9;
+  color: #F0DBA7;
 }
 
 .rp3-scope .fixed .ad-audience span {
-  color: #d6d9bd;
-  background: #44543a;
-  border-color: #81936e;
+  color: #F2EEE6;
+  background: #262118;
+  border-color: #D2B473;
 }
 
 /* 3D Modeling demo */
@@ -1685,18 +1685,18 @@
 }
 
 .rp3-scope .model-notes {
-  border: 1px solid #5b604d;
-  background: #1f251d;
+  border: 1px solid #514631;
+  background: #1C1A17;
   padding: 2cqw;
   font-size: 1.6cqw;
-  color: #aaa99a;
+  color: #BCB6A8;
   transition: 0.6s;
 }
 
 .rp3-scope .model-notes b {
   font-size: 2cqw;
   display: block;
-  color: #ded0a7;
+  color: #F0DBA7;
   margin-bottom: 1cqw;
 }
 
@@ -1704,7 +1704,7 @@
   display: block;
   margin: 1cqw 0;
   padding: 0.6cqw;
-  border: 1px solid #4d5848;
+  border: 1px solid #514631;
 }
 
 .rp3-scope .model-notes .m-good {
@@ -1716,8 +1716,8 @@
   position: relative;
   perspective: 600px;
   overflow: hidden;
-  background: radial-gradient(ellipse at center, #454735, #1c2219 75%);
-  border: 1px solid #68674c;
+  background: radial-gradient(ellipse at center, #262118, #101010 75%);
+  border: 1px solid #514631;
   display: grid;
   place-items: center;
 }
@@ -1758,14 +1758,14 @@
   position: absolute;
   left: 4%;
   top: 5%;
-  color: #d2c398;
+  color: #F0DBA7;
   font-size: 1.6cqw;
   letter-spacing: 0.1em;
 }
 
 .rp3-scope .fixed .model-notes {
-  border-color: #95a477;
-  background: #26352a;
+  border-color: #D2B473;
+  background: #1C1A17;
 }
 
 .rp3-scope .fixed .model-notes .m-bad {
@@ -1774,7 +1774,7 @@
 
 .rp3-scope .fixed .model-notes .m-good {
   display: block;
-  color: #c2d5ae;
+  color: #F0DBA7;
 }
 
 .rp3-scope .fixed .wire-object {
@@ -2247,7 +2247,7 @@
   min-height: 510svh;
   display: block;
   background: transparent;
-  border-bottom: 1px solid #37392d;
+  border-bottom: 1px solid #514631;
   isolation: isolate;
 }
 #build .rb-pin {
@@ -2262,32 +2262,32 @@
 #build .rb-copy .eyebrow { margin-bottom: clamp(10px,2vh,22px); }
 #build h2 { font-size: clamp(42px,4.45vw,75px); line-height: .99; }
 #build .rb-description {
-  color: #b9b9ab; font-size: clamp(16px,1.4vw,20px);
+  color: #BCB6A8; font-size: clamp(16px,1.4vw,20px);
   line-height: 1.52; margin: clamp(12px,2.5vh,26px) 0 0; min-height: 75px;
 }
 #build .rb-steps { display:grid; gap:0; margin-top: 10px; }
 #build .rb-step {
-  appearance: none; border: 0; border-bottom: 1px solid #3b3e33; background: transparent;
+  appearance: none; border: 0; border-bottom: 1px solid #514631; background: transparent;
   display:flex; align-items:center; gap:14px; padding: clamp(8px,1.5vh,14px) 0;
-  color:#a8a99c; text-align:left; font-size:clamp(15px,1.25vw,18px); line-height:1.24;
+  color:#BCB6A8; text-align:left; font-size:clamp(15px,1.25vw,18px); line-height:1.24;
   font-weight:400; transition: color .18s,border-color .18s;
 }
-#build .rb-step span { font-size: 14px; color: #898e7f; font-variant-numeric: tabular-nums; }
-#build .rb-step:hover { color:#f2ecd9; }
-#build .rb-step.is-active { border-color: #ba9d61; color: #e9d3a0; font-weight:700; }
-#build .rb-step.is-active span { color: #e9d3a0; }
-#build .rb-progress { height:3px;background:#3a3d31; margin:17px 0 12px; }
+#build .rb-step span { font-size: 14px; color: #BCB6A8; font-variant-numeric: tabular-nums; }
+#build .rb-step:hover { color:#F2EEE6; }
+#build .rb-step.is-active { border-color: #D2B473; color: #F0DBA7; font-weight:700; }
+#build .rb-step.is-active span { color: #F0DBA7; }
+#build .rb-progress { height:3px;background:#514631; margin:17px 0 12px; }
 #build .rb-progress i { display:block; width:0%;height:100%;background:linear-gradient(90deg,#b39754,#e5c880); }
-#build .rb-scroll-hint { color:#999c90;font-size:14px;line-height:1.45; }
+#build .rb-scroll-hint { color:#BCB6A8;font-size:14px;line-height:1.45; }
 #build .rb-visual {
-  border:1px solid #56503d; background:#171a15; min-width:0; align-self:center;
+  border:1px solid #514631; background:#1C1A17; min-width:0; align-self:center;
   box-shadow:0 24px 56px #05070555; overflow:hidden;
 }
 #build .rb-art-bar {display:flex;justify-content:space-between;gap:12px;align-items:center; padding:14px 18px;
-  color:#ceb274; border-bottom:1px solid #383c2f; font-size:clamp(10.5px,1vw,13px);
+  color:#D2B473; border-bottom:1px solid #514631; font-size:clamp(10.5px,1vw,13px);
   font-weight:700; letter-spacing:.095em; line-height:1.35; }
 #build .rb-stage-tag { text-align:right; }
-#build .rb-art-foot { border-top:1px solid #383c2f;border-bottom:0;color:#a9ab9b;font-size:clamp(10px,.95vw,12.5px); font-weight:400; }
+#build .rb-art-foot { border-top:1px solid #514631;border-bottom:0;color:#BCB6A8;font-size:clamp(10px,.95vw,12.5px); font-weight:400; }
 #build .rb-art-foot span:last-child {text-align:right;}
 #build .rb-svg { width:100%;max-height:calc(100svh - var(--rb-header) - 110px);display:block; aspect-ratio:980/660; overflow:hidden; font-family:Arial,Helvetica,sans-serif; }
 #build .rb-svg text { user-select:none; }
@@ -2306,9 +2306,9 @@
   #build h2 br{display:none;}
   #build .rb-description{margin-top:10px;min-height:48px; font-size:15.5px;}
   #build .rb-steps{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin; scroll-behavior:smooth; margin-top:8px;}
-  #build .rb-step{white-space:nowrap;flex:none;gap:6px;padding:9px 11px;border:1px solid #3b3e33;font-size:13px;}
+  #build .rb-step{white-space:nowrap;flex:none;gap:6px;padding:9px 11px;border:1px solid #514631;font-size:13px;}
   #build .rb-step span{font-size:11px;}
-  #build .rb-step.is-active{border-color:#ba9d61;background:#252519;}
+  #build .rb-step.is-active{border-color:#D2B473;background:#1C1A17;}
   #build .rb-progress{margin:10px 0 6px;}
   #build .rb-scroll-hint{font-size:12px;}
   #build .rb-art-bar{font-size:10px;letter-spacing:.06em;padding:10px 12px;}

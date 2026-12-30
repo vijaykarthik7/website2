@@ -23,6 +23,7 @@ body[data-page="home"] #finder.finder-section {
 
 /* Subtle architectural gold hairline divider between sections */
 body[data-page="home"] #customerSatisfaction.cs-section::before,
+body[data-page="home"] #shieldShowcase.sh-section::before,
 body[data-page="home"] #homeReviews.hr-section::before,
 body[data-page="home"] #impact.impact-section::before,
 body[data-page="home"] #homeOverview.section-home-overview::before,
@@ -126,16 +127,41 @@ body[data-page="home"] #homeReviews .hr-heading {
 /* --------------------------------------------------------------------------
    2. UNIFIED HERO TYPOGRAPHY & GOLD ITALIC SERIF ACCENTS
    -------------------------------------------------------------------------- */
+/* Brighter white text across Home sections for crisp contrast */
 body[data-page="home"] .rp3-scope {
   --gold: #d2b473;
   --gold-bright: #efdaa4;
-  --cream: #f5f2e9;
-  --muted: #b5b2a6;
+  --cream: #ffffff;
+  --muted: #ece9e0;
   --border: rgba(210, 180, 115, 0.18);
   --sans: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --serif: 'Playfair Display', Georgia, serif;
-  color: var(--cream);
+  color: #ffffff;
   font-family: var(--sans);
+}
+
+body[data-page="home"] .rp3-scope .heading > p,
+body[data-page="home"] #build .rb-description,
+body[data-page="home"] #impact .impact-copy p,
+body[data-page="home"] #finder .solution-result p,
+body[data-page="home"] #customerSatisfaction .cs-intro,
+body[data-page="home"] #homeOverview .home-mkt-lead,
+body[data-page="home"] #homeOverview .home-mkt-feature p {
+  color: #ece9e0;
+}
+
+body[data-page="home"] #shieldShowcase .sh-topic-desc {
+  color: #e0e0e0;
+}
+
+body[data-page="home"] #impact h3,
+body[data-page="home"] #finder h3,
+body[data-page="home"] #shieldShowcase .sh-topic-title,
+body[data-page="home"] #homeReviews .hr-quote,
+body[data-page="home"] #homeReviews .hr-author-name,
+body[data-page="home"] #homeOverview .home-mkt-title,
+body[data-page="home"] #homeOverview .home-mkt-feature h3 {
+  color: #ffffff;
 }
 
 body[data-page="home"] .rp3-scope .eyebrow {
@@ -152,7 +178,7 @@ body[data-page="home"] .rp3-scope h2 {
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.035em;
-  color: #f5f2e9;
+  color: #ffffff;
 }
 
 body[data-page="home"] .rp3-scope h2 em {
@@ -221,20 +247,67 @@ body[data-page="home"] #impact .service-tabs button.active {
 
 body[data-page="home"] #impact .problem-card,
 body[data-page="home"] #impact .solution-card {
-  border-top-color: rgba(210, 180, 115, 0.18);
+  border-top-color: #514631;
 }
 
 body[data-page="home"] #impact .impact-art {
-  border: 1px solid rgba(210, 180, 115, 0.26);
+  border: 1px solid #514631;
   border-radius: 12px;
-  background: #121316;
+  background: #1C1A17;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
 }
 
+body[data-page="home"] #impact .impact-scene {
+  background-color: #101010;
+  background-image:
+    linear-gradient(rgba(210, 180, 115, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(210, 180, 115, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse at center, #1C1A17 0%, #101010 75%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+}
+
+body[data-page="home"] #impact .success-chip {
+  background: #1C1A17;
+  border-color: #D2B473;
+  color: #F0DBA7;
+}
+
+body[data-page="home"] #impact .object-view {
+  background: radial-gradient(ellipse at center, #1C1A17 0%, #101010 75%);
+  border-color: #514631;
+}
+
+body[data-page="home"] #impact .model-notes,
+body[data-page="home"] #impact .fixed .model-notes,
+body[data-page="home"] #impact .ad-result {
+  background: #1C1A17;
+  border-color: #514631;
+}
+
+body[data-page="home"] #impact .ad-card,
+body[data-page="home"] #impact .fixed .ad-card {
+  background: #1C1A17;
+  border-color: #D2B473;
+}
+
+body[data-page="home"] #impact .app-card {
+  background: #1C1A17;
+  border-color: #D2B473;
+  color: #F2EEE6;
+}
+
+body[data-page="home"] #impact .app-card span {
+  background: #101010;
+}
+
+body[data-page="home"] #impact .app-card b {
+  color: #F0DBA7;
+}
+
 body[data-page="home"] #impact .visual-top,
 body[data-page="home"] #impact .visual-bottom {
-  border-color: rgba(210, 180, 115, 0.16);
+  border-color: #514631;
 }
 
 /* --------------------------------------------------------------------------
@@ -242,27 +315,27 @@ body[data-page="home"] #impact .visual-bottom {
    (Preserves FORMA SVG artwork and continuous scroll-scrubbed animation)
    -------------------------------------------------------------------------- */
 body[data-page="home"] #build .rb-step {
-  border-bottom-color: rgba(210, 180, 115, 0.16);
+  border-bottom-color: #514631;
 }
 
 body[data-page="home"] #build .rb-step.is-active {
-  border-color: #e3b04b;
-  color: #efdaa4;
+  border-color: #D2B473;
+  color: #F0DBA7;
 }
 
 body[data-page="home"] #build .rb-progress {
-  background: rgba(210, 180, 115, 0.16);
+  background: #514631;
 }
 
 body[data-page="home"] #build .rb-visual {
-  border: 1px solid rgba(210, 180, 115, 0.26);
+  border: 1px solid #514631;
   border-radius: 12px;
-  background: #121316;
+  background: #1C1A17;
   box-shadow: 0 26px 64px rgba(0, 0, 0, 0.52);
 }
 
 body[data-page="home"] #build .rb-art-bar {
-  border-color: rgba(210, 180, 115, 0.16);
+  border-color: #514631;
 }
 
 /* --------------------------------------------------------------------------

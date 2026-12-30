@@ -1,0 +1,391 @@
+/* ==========================================================================
+   HOME SHIELD SHOWCASE (#shieldShowcase)
+   Seamless borderless full-width 3D circuit-board showcase with feathered
+   edges, enlarged 3D rotating shield, and horizontal progress dots.
+   ========================================================================== */
+
+#shieldShowcase.sh-section {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  background: transparent;
+  color: #f5f2e9;
+  font-family: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+#shieldShowcase .sh-pin {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(68px, 7vh, 84px) clamp(24px, 5.5vw, 72px) clamp(24px, 3vh, 36px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Secondary decorative circuit-board layer: centered, ~32% opacity, soft radial fade on all 4 edges */
+#shieldShowcase .sh-bg {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(1160px, 92vw);
+  height: min(640px, 76vh);
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-image: url('/assets/shield-circuit-bg.jpg');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.32;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 18%, rgba(0, 0, 0, 0.48) 54%, transparent 88%);
+  mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 18%, rgba(0, 0, 0, 0.48) 54%, transparent 88%);
+}
+
+/* Floating particles hidden so no extra light overlaps rotating shield */
+#shieldShowcase .sh-particles {
+  display: none;
+}
+
+#shieldShowcase .sh-particles i {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe49e 0%, rgba(210, 180, 115, 0) 72%);
+  opacity: 0.32;
+  animation: sh-float 12s ease-in-out infinite;
+}
+
+#shieldShowcase .sh-particles i:nth-child(1) { left: 12%; top: 24%; animation-delay: 0s; }
+#shieldShowcase .sh-particles i:nth-child(2) { left: 28%; top: 72%; animation-delay: -2.4s; width: 3px; height: 3px; }
+#shieldShowcase .sh-particles i:nth-child(3) { left: 46%; top: 18%; animation-delay: -5.1s; }
+#shieldShowcase .sh-particles i:nth-child(4) { left: 64%; top: 78%; animation-delay: -3.7s; }
+#shieldShowcase .sh-particles i:nth-child(5) { left: 82%; top: 30%; animation-delay: -7.2s; width: 3px; height: 3px; }
+#shieldShowcase .sh-particles i:nth-child(6) { left: 91%; top: 64%; animation-delay: -1.6s; }
+
+@keyframes sh-float {
+  0%, 100% { transform: translateY(0px); opacity: 0.22; }
+  50% { transform: translateY(-14px); opacity: 0.48; }
+}
+
+/* Section Header */
+#shieldShowcase .sh-head {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto clamp(14px, 2vh, 24px);
+  text-align: center;
+}
+
+#shieldShowcase .sh-eyebrow {
+  display: block;
+  color: #d2b473;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#shieldShowcase .sh-heading {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3.8vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: #f5f2e9;
+}
+
+/* Borderless Full-Width Two-Column Composition — shield and cards kept close together */
+#shieldShowcase .sh-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 2.6vw, 32px);
+  align-items: center;
+}
+
+/* Left Column: Enlarged Floating 3D Shield */
+#shieldShowcase .sh-shield-col {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  perspective: 1200px;
+  padding: 8px 0;
+}
+
+#shieldShowcase .sh-shield-stage {
+  position: relative;
+  width: clamp(260px, 28vw, 395px);
+  aspect-ratio: 1 / 1.08;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* Remove ambient light halo behind the shield while rotating */
+#shieldShowcase .sh-shield-glow {
+  display: none;
+}
+
+#shieldShowcase .sh-shield-rotator {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#shieldShowcase .sh-shield-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.72));
+  backface-visibility: visible;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Right Column: Clean Topic + Horizontal Progress Dots */
+#shieldShowcase .sh-content-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+#shieldShowcase .sh-topic-stage {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#shieldShowcase .sh-topic {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 16px;
+  background: rgba(18, 17, 15, 0.84);
+  border: 1px solid rgba(210, 180, 115, 0.24);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: border-color 0.28s ease, background-color 0.28s ease;
+}
+
+#shieldShowcase .sh-topic.is-active {
+  border-color: rgba(210, 180, 115, 0.72);
+  background: rgba(24, 21, 16, 0.94);
+  pointer-events: auto;
+}
+
+#shieldShowcase .sh-topic.is-active .sh-topic-title {
+  color: #f0dba7;
+}
+
+#shieldShowcase .sh-topic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #d2b473;
+  font-variant-numeric: tabular-nums;
+}
+
+#shieldShowcase .sh-topic-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #efdaa4;
+}
+
+#shieldShowcase .sh-topic-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#shieldShowcase .sh-topic-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  transition: color 0.28s ease;
+}
+
+#shieldShowcase .sh-topic-line {
+  width: 48px;
+  height: 1.5px;
+  margin: 4px 0 5px;
+  background: linear-gradient(90deg, #efdaa4 0%, #c89d42 70%, transparent 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+#shieldShowcase .sh-topic-desc {
+  margin: 0;
+  max-width: 520px;
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  line-height: 1.38;
+  color: #e0e0e0;
+}
+
+/* Five minimal horizontal progress dots below description */
+#shieldShowcase .sh-dots-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#shieldShowcase .sh-dots-row span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(210, 180, 115, 0.25);
+  transition: background-color 0.28s ease, transform 0.28s ease, width 0.28s ease;
+}
+
+#shieldShowcase .sh-dots-row span.is-active {
+  width: 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #efdaa4 0%, #c89d42 100%);
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  #shieldShowcase .sh-particles i {
+    animation: none;
+  }
+
+  #shieldShowcase .sh-pin {
+    min-height: 0;
+    padding-block: 72px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  #shieldShowcase .sh-dots-row {
+    display: none;
+  }
+
+  #shieldShowcase .sh-topic-stage {
+    min-height: 0;
+    display: grid;
+    gap: 32px;
+  }
+
+  #shieldShowcase .sh-topic {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  #shieldShowcase .sh-topic-line {
+    transform: scaleX(1) !important;
+  }
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 900px) {
+  #shieldShowcase .sh-pin {
+    padding: 58px 16px 20px;
+  }
+
+  #shieldShowcase .sh-head {
+    margin-bottom: 10px;
+  }
+
+  #shieldShowcase .sh-heading {
+    font-size: clamp(24px, 6.2vw, 34px);
+  }
+
+  #shieldShowcase .sh-container {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #shieldShowcase .sh-shield-col {
+    justify-content: center;
+    padding: 2px 0;
+  }
+
+  #shieldShowcase .sh-shield-stage {
+    width: clamp(84px, 23vw, 125px);
+  }
+
+  #shieldShowcase .sh-topic-stage {
+    min-height: 0;
+    gap: 6px;
+  }
+
+  #shieldShowcase .sh-topic {
+    padding: 8px 12px;
+  }
+
+  #shieldShowcase .sh-topic-kicker {
+    margin-bottom: 1px;
+    font-size: 10.5px;
+  }
+
+  #shieldShowcase .sh-topic-title {
+    font-size: clamp(15px, 4vw, 19px);
+  }
+
+  #shieldShowcase .sh-topic-line {
+    margin: 3px 0 4px;
+  }
+
+  #shieldShowcase .sh-topic-desc {
+    font-size: 11.5px;
+    line-height: 1.32;
+  }
+
+  #shieldShowcase .sh-dots-row {
+    margin-top: 8px;
+  }
+}

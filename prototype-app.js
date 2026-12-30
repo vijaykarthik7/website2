@@ -15,44 +15,44 @@
   const impactProgress = art.querySelector('.motion-line i');
   const impactPhase = getEl('impact-phase');
 
-  const modelSvg1 = '<svg viewBox="0 0 320 240" role="img" aria-label="Wireframe product chair"><g transform="translate(18 10)" stroke="#bdbb93" stroke-width="1.3" fill="none"><path d="M50 147L90 99 186 102 222 150 128 175Z M50 147V165L128 194V175 M128 194L222 165V150 M90 99L77 35 169 37 186 102 M77 35L91 26 184 27 198 98 186 102 M169 37L184 27 M50 165L43 211 52 216 68 171 M128 194L125 228 135 231 144 190 M222 165L234 211 226 214 210 169 M90 99L83 142 M186 102L177 153"/><path d="M62 137L142 167M76 121L164 160M96 103L190 151M106 100L120 41M130 102L144 40M153 103L166 39 M57 150L143 118 210 145" opacity=".55"/><path d="M15 219H255M29 215L29 222M248 215V222" stroke-dasharray="4 4" opacity=".55"/></g></svg>';
-  const modelSvg2 = '<svg viewBox="0 0 320 240" role="img" aria-label="Original rendered wooden lounge chair"><defs><linearGradient id="chairWood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b6940"/><stop offset=".46" stop-color="#bb8755"/><stop offset="1" stop-color="#5a371c"/></linearGradient><linearGradient id="chairFabric" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d8c9aa"/><stop offset=".51" stop-color="#b7ad8a"/><stop offset="1" stop-color="#867e61"/></linearGradient></defs><ellipse cx="160" cy="220" rx="119" ry="12" fill="#060904" opacity=".42"/><g transform="translate(18 10)" stroke-linejoin="round" stroke-linecap="round"><path d="M50 164L43 211 52 216 68 170Z M128 194L125 228 135 231 144 190Z M222 165L234 211 226 214 210 169Z" fill="url(#chairWood)" stroke="#62482a"/><path d="M77 35Q80 26 93 26L184 28 198 103 186 107 90 101Z" fill="url(#chairWood)" stroke="#6d4b2b"/><path d="M85 40Q87 35 96 35L167 38 181 96 96 94Z" fill="url(#chairFabric)" stroke="#8e8060"/><path d="M50 147L90 99 186 102 222 150 128 175Z" fill="url(#chairFabric)" stroke="#a59a74"/><path d="M50 147V165L128 194V175Z" fill="#75694c" stroke="#70583b"/><path d="M128 175L222 150V166L128 194Z" fill="#9c8d65" stroke="#765f3e"/><path d="M61 146L95 106 182 109 210 148 128 166Z" fill="none" stroke="#e1d5b7" opacity=".3"/><path d="M54 165L128 193 222 166" fill="none" stroke="url(#chairWood)" stroke-width="7"/><path d="M76 37L90 99M185 29L199 102" fill="none" stroke="url(#chairWood)" stroke-width="8"/></g></svg>';
+  const modelSvg1 = '<svg viewBox="0 0 320 240" role="img" aria-label="Wireframe product chair"><g transform="translate(18 10)" stroke="#D2B473" stroke-width="1.3" fill="none"><path d="M50 147L90 99 186 102 222 150 128 175Z M50 147V165L128 194V175 M128 194L222 165V150 M90 99L77 35 169 37 186 102 M77 35L91 26 184 27 198 98 186 102 M169 37L184 27 M50 165L43 211 52 216 68 171 M128 194L125 228 135 231 144 190 M222 165L234 211 226 214 210 169 M90 99L83 142 M186 102L177 153"/><path d="M62 137L142 167M76 121L164 160M96 103L190 151M106 100L120 41M130 102L144 40M153 103L166 39 M57 150L143 118 210 145" opacity=".55"/><path d="M15 219H255M29 215L29 222M248 215V222" stroke-dasharray="4 4" opacity=".55"/></g></svg>';
+  const modelSvg2 = '<svg viewBox="0 0 320 240" role="img" aria-label="Original rendered wooden lounge chair"><defs><linearGradient id="chairWood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9A783C"/><stop offset=".46" stop-color="#D2B473"/><stop offset="1" stop-color="#514631"/></linearGradient><linearGradient id="chairFabric" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#2E2920"/><stop offset=".51" stop-color="#1C1A17"/><stop offset="1" stop-color="#101010"/></linearGradient></defs><ellipse cx="160" cy="220" rx="119" ry="12" fill="#000000" opacity=".55"/><g transform="translate(18 10)" stroke-linejoin="round" stroke-linecap="round"><path d="M50 164L43 211 52 216 68 170Z M128 194L125 228 135 231 144 190Z M222 165L234 211 226 214 210 169Z" fill="url(#chairWood)" stroke="#514631"/><path d="M77 35Q80 26 93 26L184 28 198 103 186 107 90 101Z" fill="url(#chairWood)" stroke="#514631"/><path d="M85 40Q87 35 96 35L167 38 181 96 96 94Z" fill="url(#chairFabric)" stroke="#D2B473"/><path d="M50 147L90 99 186 102 222 150 128 175Z" fill="url(#chairFabric)" stroke="#D2B473"/><path d="M50 147V165L128 194V175Z" fill="#1C1A17" stroke="#514631"/><path d="M128 175L222 150V166L128 194Z" fill="#2A241A" stroke="#514631"/><path d="M61 146L95 106 182 109 210 148 128 166Z" fill="none" stroke="#F0DBA7" opacity=".35"/><path d="M54 165L128 193 222 166" fill="none" stroke="url(#chairWood)" stroke-width="7"/><path d="M76 37L90 99M185 29L199 102" fill="none" stroke="url(#chairWood)" stroke-width="8"/></g></svg>';
 
   const demos = {
-    web: {
-      name: 'Web development',
+    marketing: {
+      name: 'Digital Marketing',
       n: '01',
+      label: 'AUDIENCE & CAMPAIGN DEMO',
+      problem: 'A business posts online, but the right customers do not discover its products or services.',
+      solution: 'We create relevant content, improve online visibility and target campaigns toward people likely to be interested.',
+      scene: `<div class="scene-label">FROM BROAD REACH TO RELEVANT AUDIENCE</div><div class="marketing-stage"><div class="ad-card"><h4>Brand campaign</h4><p>Present the right message clearly.</p><div class="ad-image">Discover more.</div><div class="ad-audience"><span>Local buyers</span><span>Product interest</span><span>Relevant search</span></div></div><div class="ad-result"><h4>Potential audience</h4><div class="target-grid">${Array(16).fill('<i></i>').join('')}</div><div class="target-copy"><span class="target-bad">Showing the same message to everyone.</span><span class="target-good">Focus on people with relevant interests and intent.</span></div></div></div><div class="error-chip">! Generic content misses the right audience</div><div class="success-chip">✓ Relevant content for likely customers</div>`
+    },
+    web: {
+      name: 'Web Development',
+      n: '02',
       label: 'RESPONSIVE WEBSITE DEMO',
       problem: 'Customers struggle to use an outdated website on their phones, and important enquiries are missed.',
       solution: 'We build a fast, mobile-friendly website with clear services and a simple enquiry flow.',
       scene: `<div class="scene-label">CUSTOMER EXPERIENCE / WEB</div><div class="scene-card old-site"><div class="bar"><span>● ● ●</span><span>Older website</span></div><div class="old-heading">Business Company</div><div class="old-menu">HOME ABOUT PRODUCTS SERVICES CONTACT</div><div class="old-content"><div><b>Welcome to our website</b><p>We provide a broad range of solutions to clients across different areas. Read more here. Click the link for details.</p></div><div class="old-image"></div></div></div><div class="old-phone"><div>Business Company</div><p>HOME ABOUT PRODUCTS SERVICES CONTACT</p><div class="old-image"></div><p>Text too small to read</p></div><div class="error-chip">! Hard to read on mobile</div><div class="scene-card new-site"><div class="bar"><span>● ● ●</span><span>Responsive website</span></div><div class="new-nav"><b>NOVA STUDIO</b><span>Services &nbsp; About &nbsp; Contact</span></div><div class="new-hero"><h4>Clear design.<br>Better business.</h4><p>Discover exactly what you need.</p><strong>Get in touch</strong><div class="sun-disc"></div></div><div class="new-row"><span>Easy navigation</span><span>Mobile-ready</span><span>Clear enquiry</span></div></div><div class="new-phone"><b>NOVA</b><div></div><h4>Better<br>business.</h4><span>Get in touch</span></div><div class="success-chip">✓ Clear experience on every screen</div>`
     },
     app: {
-      name: 'App development',
-      n: '02',
+      name: 'App Development',
+      n: '03',
       label: 'CUSTOMER ORDER APP DEMO',
       problem: 'A small business receives orders through calls and messages. Staff lose track of requests, and customers have to ask for updates.',
       solution: 'We create a customer app where people can place an order, see its status and receive a confirmation in one place.',
       scene: `<div class="scene-label">FROM MESSAGES TO MOBILE APP</div><div class="app-notes"><div class="paper-note"><b>Phone call</b>Order for tomorrow<i></i>Need to confirm</div><div class="paper-note"><b>New message</b>Where is my order?<i></i>Waiting for reply</div><div class="paper-note"><b>Handwritten note</b>Customer details<i></i>Where is the receipt?</div></div><div class="app-device"><div class="app-notch"></div><div class="app-old"><h4>Messages</h4><div class="app-row">New order <span>?</span></div><div class="app-row">Order status <span>?</span></div><div class="app-row">Check details <span>?</span></div><div class="app-action">Call the store</div></div><div class="app-new"><h4>My orders</h4><div class="app-row">Placed <span>✓</span></div><div class="app-row">Preparing <span>✓</span></div><div class="app-row">Delivery <span>→</span></div><div class="app-action">View order details</div></div></div><div class="app-card"><h4>Order dashboard</h4><span>Order received <b>✓</b></span><span>Customer notified <b>✓</b></span><span>Track progress <b>✓</b></span></div><div class="error-chip">! Requests are scattered</div><div class="success-chip">✓ Customers and staff see the same order</div>`
     },
     design: {
-      name: 'UI/UX design',
-      n: '03',
+      name: 'UI/UX Design',
+      n: '04',
       label: 'SIMPLIFIED INTERFACE DEMO',
       problem: 'Visitors cannot find the right action or get frustrated by a complicated form, even when the software works.',
       solution: 'We redesign the customer journey: fewer unnecessary steps, clear buttons, readable content and a simple layout.',
       scene: `<div class="scene-label">FROM CONFUSING TO INTUITIVE</div><div class="ux-panel"><div class="bar"><span>● ● ●</span><span>Customer enquiry flow</span></div><div class="ux-contained"><div><h4>Enter details</h4><label>Account ID</label><input disabled><label>Customer code</label><input disabled><label>Other identifier</label><input disabled><div class="ux-actions"><span>Back</span><span>Next</span><span>Save</span></div></div><div class="ux-lines"><h4>Additional step</h4><i></i><i></i><i></i><i></i><h4>More options</h4><div class="ux-actions"><span>Details</span><span>Proceed</span><span>Verify</span></div></div></div><svg class="ux-path" viewBox="0 0 100 60" aria-hidden="true"><path d="M3 4L40 10 25 20 75 30 43 40 95 55"/></svg><div class="ux-new"><div><h4>Let's talk.</h4><p>Tell us how to reach you.</p><label>Your name</label><label>Email address</label><span class="action">Send enquiry</span></div><div class="ux-check"><div><b>✓</b>Simple, clear<br>customer journey</div></div></div></div><div class="error-chip">! Too many choices and steps</div><div class="success-chip">✓ One clear task, one obvious action</div>`
     },
-    marketing: {
-      name: 'Digital marketing',
-      n: '04',
-      label: 'AUDIENCE & CAMPAIGN DEMO',
-      problem: 'A business posts online, but the right customers do not discover its products or services.',
-      solution: 'We create relevant content, improve online visibility and target campaigns toward people likely to be interested.',
-      scene: `<div class="scene-label">FROM BROAD REACH TO RELEVANT AUDIENCE</div><div class="marketing-stage"><div class="ad-card"><h4>Brand campaign</h4><p>Present the right message clearly.</p><div class="ad-image">Discover more.</div><div class="ad-audience"><span>Local buyers</span><span>Product interest</span><span>Relevant search</span></div></div><div class="ad-result"><h4>Potential audience</h4><div class="target-grid">${Array(16).fill('<i></i>').join('')}</div><div class="target-copy"><span class="target-bad">Showing the same message to everyone.</span><span class="target-good">Focus on people with relevant interests and intent.</span></div></div></div><div class="error-chip">! Generic content misses the right audience</div><div class="success-chip">✓ Relevant content for likely customers</div>`
-    },
     modeling: {
-      name: '3D modeling',
+      name: '3D Modeling',
       n: '05',
       label: 'PRODUCT VISUALIZATION DEMO',
       problem: 'Customers struggle to understand the shape, material and details of a product from a sketch or a flat picture.',
@@ -191,7 +191,7 @@
     motionPref.addEventListener('change', resetImpact);
   }
 
-  selectService('web');
+  selectService('marketing');
 
   let observer = null;
   let fallbackCheck = null;
