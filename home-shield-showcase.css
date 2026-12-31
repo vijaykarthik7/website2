@@ -119,23 +119,71 @@
   align-items: center;
 }
 
-/* Left Column: Enlarged Floating 3D Shield */
+/* Left Column: Radial Shield Ecosystem */
 #shieldShowcase .sh-shield-col {
   position: relative;
   z-index: 3;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   padding: 8px 0;
 }
 
+#shieldShowcase .sh-radial-wrap {
+  position: relative;
+  width: min(460px, 100%);
+  aspect-ratio: 460 / 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#shieldShowcase .sh-radial-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#shieldShowcase .sh-rline {
+  fill: none;
+  stroke: #d2b473;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(210, 180, 115, 0.55));
+}
+
+#shieldShowcase .sh-radial-node {
+  position: absolute;
+  z-index: 3;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0dba7;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#shieldShowcase .sh-rn-0 { left: 2%; top: 31%; }
+#shieldShowcase .sh-rn-1 { left: 0%; top: 73%; }
+#shieldShowcase .sh-rn-2 { left: 50%; top: 8%; transform: translateX(-50%); }
+#shieldShowcase .sh-rn-3 { right: 2%; top: 31%; }
+#shieldShowcase .sh-rn-4 { right: 4%; top: 73%; }
+
 #shieldShowcase .sh-shield-stage {
   position: relative;
-  width: clamp(260px, 28vw, 395px);
+  width: min(210px, 46%);
   aspect-ratio: 1 / 1.08;
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: translateY(10%);
+  z-index: 2;
 }
 
 /* Remove ambient light halo behind the shield while rotating */
@@ -157,13 +205,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transform-origin: 50% 49.5%;
+  transform-origin: 50% 50%;
   will-change: transform;
   pointer-events: none;
-}
-
-#shieldShowcase .sh-shield-r-img {
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
 }
 
 #shieldShowcase .sh-shield-img {
@@ -175,6 +219,14 @@
   backface-visibility: visible;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+#shieldShowcase .sh-shield-img.sh-shield-r-img {
+  width: 44%;
+  height: 44%;
+  object-fit: contain;
+  transform: translateY(-4%);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
 }
 
 /* Right Column: Clean Topic + Horizontal Progress Dots */
@@ -193,7 +245,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
 }
 
 #shieldShowcase .sh-topic {
@@ -202,20 +254,18 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 10px 16px;
-  background: rgba(18, 17, 15, 0.84);
-  border: 1px solid rgba(210, 180, 115, 0.24);
-  border-radius: 10px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  padding: 9px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(210, 180, 115, 0.18);
+  border-radius: 0;
+  box-shadow: none;
   opacity: 0;
-  pointer-events: none;
-  transition: border-color 0.28s ease, background-color 0.28s ease;
+  pointer-events: auto;
 }
 
-#shieldShowcase .sh-topic.is-active {
-  border-color: rgba(210, 180, 115, 0.72);
-  background: rgba(24, 21, 16, 0.94);
-  pointer-events: auto;
+#shieldShowcase .sh-topic:last-child {
+  border-bottom: none;
 }
 
 #shieldShowcase .sh-topic.is-active .sh-topic-title {
@@ -382,8 +432,20 @@
     padding: 0;
   }
 
+  #shieldShowcase .sh-radial-wrap {
+    width: min(290px, 86vw);
+    aspect-ratio: 1.75 / 1;
+    margin: 0 auto;
+  }
+
+  #shieldShowcase .sh-radial-node {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
   #shieldShowcase .sh-shield-stage {
-    width: 96px;
+    width: min(76px, 26%);
+    transform: translateY(8%);
   }
 
   #shieldShowcase .sh-content-col {

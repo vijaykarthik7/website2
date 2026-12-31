@@ -108,11 +108,21 @@
   position: relative;
   width: 100%;
   max-width: 720px;
+  height: clamp(470px, 58vh, 560px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding-bottom: 28px;
+  justify-content: flex-start;
+  padding-bottom: 18px;
+}
+
+#growthFunnel .gf-spiral-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
 #growthFunnel .gf-tier {
@@ -121,33 +131,20 @@
   align-items: center;
   justify-content: center;
   min-height: clamp(82px, 10vh, 98px);
-  background: linear-gradient(180deg, rgba(32, 29, 23, 0.94) 0%, rgba(16, 16, 16, 0.98) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(240, 219, 167, 0.45),
-    inset 0 -1px 0 rgba(210, 180, 115, 0.25),
-    0 18px 38px rgba(0, 0, 0, 0.58);
+  background: transparent;
+  box-shadow: none;
   will-change: transform, opacity;
 }
 
-#growthFunnel .gf-tier-1 {
-  width: 100%;
-  clip-path: polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%);
-  border-radius: 6px 6px 0 0;
-}
-
-#growthFunnel .gf-tier-2 {
-  width: 84%;
-  clip-path: polygon(0% 0%, 100% 0%, 90.5% 100%, 9.5% 100%);
-}
-
-#growthFunnel .gf-tier-3 {
-  width: 68%;
-  clip-path: polygon(0% 0%, 100% 0%, 88.2% 100%, 11.8% 100%);
-}
-
-#growthFunnel .gf-tier-4 {
-  width: 52%;
-  clip-path: polygon(0% 0%, 100% 0%, 84% 100%, 16% 100%);
+#growthFunnel .gf-funnel.has-3d-labels .gf-tier {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  opacity: 0 !important;
+  pointer-events: none;
 }
 
 #growthFunnel .gf-tier-body {
@@ -201,13 +198,17 @@
 }
 
 #growthFunnel .gf-funnel-glow {
-  width: 44%;
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38%;
   height: 14px;
-  margin-top: -2px;
   border-radius: 999px;
   background: radial-gradient(ellipse at center, rgba(240, 219, 167, 0.88) 0%, rgba(210, 180, 115, 0.38) 45%, transparent 78%);
   box-shadow: 0 0 30px rgba(229, 200, 135, 0.6);
   pointer-events: none;
+  z-index: 0;
 }
 
 /* Free Consultation Form Card (slides in on the right in phase 2 on desktop) */
@@ -384,7 +385,9 @@
   }
 
   #growthFunnel .gf-funnel {
-    max-width: 350px;
+    width: 100%;
+    max-width: 360px;
+    height: 320px;
   }
 
   #growthFunnel .gf-tier {

@@ -13,6 +13,8 @@
   const rotator = document.getElementById('shShieldRotator');
   const dots = [...section.querySelectorAll('.sh-dots-row span')];
   const topics = [...section.querySelectorAll('.sh-topic')];
+  const rLines = [...section.querySelectorAll('.sh-rline')];
+  const rNodes = [...section.querySelectorAll('.sh-radial-node')];
   const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (!pinEl || !rotator || topics.length === 0) return;
@@ -46,17 +48,27 @@
     gsap.registerPlugin(ScrollTrigger);
 
     const isMobile = window.matchMedia('(max-width: 999px)').matches;
-    const enterFrom = isMobile ? { opacity: 0, y: -32, x: 0, scale: 0.92 } : { opacity: 0, x: -165, y: 0, scale: 0.88 };
+    const enterFrom = { opacity: 0, x: 42, y: 0 };
+
+    // Reserve space & hide radial lines and radial titles initially on both desktop and mobile
+    rLines.forEach((line) => {
+      const len = line.getTotalLength ? line.getTotalLength() : 160;
+      line.dataset.len = len;
+      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+    });
+    rNodes.forEach((node) => {
+      gsap.set(node, { opacity: 0, scale: 0.9 });
+    });
 
     if (!isMobile) {
-      // Desktop: ALL 5 topics start tucked behind/inside the shield
+      // Desktop: hide right rows initially for cumulative reveal
       topics.forEach((topic) => {
         const title = topic.querySelector('.sh-topic-title');
         const line = topic.querySelector('.sh-topic-line');
         const desc = topic.querySelector('.sh-topic-desc');
         const kicker = topic.querySelector('.sh-topic-kicker');
-        gsap.set(topic, { opacity: 0 });
-        gsap.set([kicker, title, desc], enterFrom);
+        gsap.set(topic, { opacity: 0, x: 42 });
+        gsap.set([kicker, title, desc], { opacity: 1, x: 0, y: 0, scale: 1 });
         gsap.set(line, { scaleX: 0, opacity: 0 });
       });
     } else {
@@ -65,7 +77,7 @@
         gsap.set(topic, { clearProps: 'opacity,transform' });
       });
     }
-    gsap.set(rotator, { rotateY: 0, transformPerspective: 900 });
+    gsap.set(rotator, { rotateY: 0, transformPerspective: 1200, transformOrigin: '50% 50%' });
     setActiveIndicator(-1);
 
     // Master scrubbed timeline across ~500vh total scroll (100vh pinned + 400vh scrub)
@@ -76,7 +88,7 @@
         end: () => '+=' + Math.round(window.innerHeight * 4),
         pin: pinEl,
         pinSpacing: true,
-        scrub: 0.45,
+        scrub: 0.65,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
@@ -93,63 +105,54 @@
 
     stInstance = timeline.scrollTrigger;
 
-    // 5 transitions across 5 topics; each scroll step rotates the shield 360deg and emerges the topic outward from behind the shield
+    // 5 cumulative steps: draw golden connection line -> reveal radial title -> slide right-side row in from right to left (never hiding previous rows)
     for (let i = 0; i < topics.length; i++) {
-      const prev = i > 0 ? topics[i - 1] : null;
       const nxt = topics[i];
-
-      const nxtKicker = nxt.querySelector('.sh-topic-kicker');
-      const nxtTitle = nxt.querySelector('.sh-topic-title');
       const nxtLine = nxt.querySelector('.sh-topic-line');
-      const nxtDesc = nxt.querySelector('.sh-topic-desc');
+      const rLine = rLines[i];
+      const rNode = rNodes[i];
 
       const stepLabel = 'step-' + i;
 
       timeline.addLabel(stepLabel);
 
-      // 1. Keep previously revealed topic visible on the right (desktop only; mobile uses CSS classes)
-      if (!isMobile && prev) {
-        timeline.to(prev, { opacity: 0.82, duration: 0.28, ease: 'power2.out' }, stepLabel);
-      }
-
-      // 2. Smooth 360-degree Y-axis shield rotation during the transition
+      // 1. Smooth continuous 360-degree Y-axis R emblem rotation during the transition
       timeline.to(
         rotator,
-        { rotateY: (i + 1) * 360, duration: 0.72, ease: 'power2.inOut' },
-        stepLabel + '+=0.04'
+        { rotateY: (i + 1) * 360, duration: 0.9, ease: 'power1.inOut' },
+        stepLabel
       );
 
+      // 2. Draw golden connection line from shield to radial title (desktop + mobile)
+      if (rLine) {
+        timeline.to(
+          rLine,
+          { strokeDashoffset: 0, duration: 0.34, ease: 'power2.out' },
+          stepLabel + '+=0.10'
+        );
+      }
+      // 3. Reveal radial title around the shield (desktop + mobile)
+      if (rNode) {
+        timeline.to(
+          rNode,
+          { opacity: 1, scale: 1, duration: 0.28, ease: 'power2.out' },
+          stepLabel + '+=0.26'
+        );
+      }
+
       if (!isMobile) {
-        // 3. Desktop: Emerge topic card with heading, golden underline, and staggered description outward from the rotating shield
+        // 4. Reveal right-side row cumulatively (right-to-left slide + fade-in), keeping all previous rows visible
         timeline.fromTo(
           nxt,
           enterFrom,
-          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.38, ease: 'power3.out' },
-          stepLabel + '+=0.24'
-        );
-        timeline.fromTo(
-          nxtKicker,
-          { opacity: 0, y: 6 },
-          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.28, ease: 'power2.out' },
-          stepLabel + '+=0.28'
-        );
-        timeline.fromTo(
-          nxtTitle,
-          { opacity: 0, y: 8 },
-          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
-          stepLabel + '+=0.32'
+          { opacity: 1, x: 0, y: 0, duration: 0.4, ease: 'power3.out' },
+          stepLabel + '+=0.34'
         );
         timeline.fromTo(
           nxtLine,
           { scaleX: 0, opacity: 0 },
           { scaleX: 1, opacity: 1, duration: 0.3, ease: 'power2.out' },
-          stepLabel + '+=0.36'
-        );
-        timeline.fromTo(
-          nxtDesc,
-          { opacity: 0, y: 8 },
-          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
-          stepLabel + '+=0.39'
+          stepLabel + '+=0.42'
         );
       }
 

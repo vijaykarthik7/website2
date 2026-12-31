@@ -1,0 +1,774 @@
+/* ============================================================
+   Riyadvi — Sideways Zig-Zag Trust Section (#trustWave)
+   Transparent over global #videoHeroStage + single black fade.
+   Includes: top slim ticker + 06 PILLARS OF TRUST / Open for
+   new projects bar, 6 alternating crest/trough nodes with
+   opposite-side detail cards & dashed gold stems, floating gold
+   particles, bottom 6 clickable pills + Start your project CTA
+   + progress bar.
+   ============================================================ */
+
+.tw-section {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  z-index: 4;
+  color: #F5F2E9;
+  font-family: inherit;
+}
+
+.tw-pin {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.tw-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 82px 0 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* Subtle Parallax Constellation Ridge */
+.tw-constellation {
+  position: absolute;
+  inset: 0;
+  width: 180%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+  will-change: transform;
+}
+
+.tw-constellation path {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.2);
+  stroke-width: 1;
+}
+
+.tw-constellation circle {
+  fill: rgba(232, 200, 117, 0.4);
+}
+
+/* Floating Gold Particles (top & bottom areas) */
+.tw-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.tw-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #F4D36B;
+  box-shadow: 0 0 8px rgba(244, 211, 107, 0.7);
+  opacity: 0.45;
+  animation: tw-particle-drift 6.5s ease-in-out infinite;
+}
+
+.tw-particle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+.tw-particle:nth-child(2) { top: 18%; left: 34%; animation-delay: 1.4s; width: 3px; height: 3px; }
+.tw-particle:nth-child(3) { top: 14%; left: 68%; animation-delay: 2.6s; }
+.tw-particle:nth-child(4) { top: 20%; left: 88%; animation-delay: 0.8s; width: 3px; height: 3px; }
+.tw-particle:nth-child(5) { bottom: 14%; left: 14%; animation-delay: 1.9s; width: 3px; height: 3px; }
+.tw-particle:nth-child(6) { bottom: 18%; left: 42%; animation-delay: 3.1s; }
+.tw-particle:nth-child(7) { bottom: 15%; left: 74%; animation-delay: 0.5s; width: 3px; height: 3px; }
+.tw-particle:nth-child(8) { bottom: 20%; left: 91%; animation-delay: 2.2s; }
+
+@keyframes tw-particle-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
+  50% { transform: translate3d(6px, -10px, 0); opacity: 0.7; }
+}
+
+/* ============================================================
+   TOP: Slim Ticker + Meta Bar + Centered Heading
+   ============================================================ */
+.tw-top-bar {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.tw-ticker {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  background: rgba(12, 11, 9, 0.55);
+  padding: 6px 0;
+  white-space: nowrap;
+}
+
+.tw-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  will-change: transform;
+  animation: tw-ticker-scroll 26s linear infinite;
+}
+
+.tw-ticker-item {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D4AF37;
+  opacity: 0.88;
+}
+
+.tw-ticker-star {
+  color: rgba(244, 211, 107, 0.55);
+  margin-left: 28px;
+}
+
+@keyframes tw-ticker-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.tw-meta-bar {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 8px 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tw-meta-left {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #BCB6A8;
+}
+
+.tw-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  background: rgba(16, 24, 18, 0.65);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #DCFCE7;
+}
+
+.tw-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+  animation: tw-pulse-green 2s ease-in-out infinite;
+}
+
+@keyframes tw-pulse-green {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+.tw-head {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 4px 24px 0;
+  flex: 0 0 auto;
+}
+
+.tw-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  border-radius: 999px;
+  background: rgba(18, 17, 13, 0.65);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+
+.tw-heading {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(26px, 2.8vw, 44px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #F5F2E9;
+}
+
+.tw-heading .hero-serif-accent {
+  font-style: italic;
+  font-weight: 400;
+  color: #E5C887;
+}
+
+/* ============================================================
+   MIDDLE: Horizontal Zig-Zag Track + Detail Cards
+   ============================================================ */
+.tw-viewport {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.tw-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 430px;
+  will-change: transform;
+}
+
+.tw-wave-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tw-wave-echo {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.16);
+  stroke-width: 1;
+}
+
+.tw-wave-base {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.28);
+  stroke-width: 1.5;
+}
+
+.tw-wave-glow {
+  fill: none;
+  stroke: url(#twGoldGrad);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(244, 211, 107, 0.65));
+}
+
+.tw-comet {
+  fill: #FFE7B0;
+  filter: drop-shadow(0 0 10px #F4D36B) drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+}
+
+.tw-node {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 460px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.36;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tw-node.is-active { opacity: 1; }
+.tw-node.is-past { opacity: 0.62; }
+
+/* Crest (odd): text ABOVE circle, detail card BELOW circle */
+.tw-node.is-crest .tw-circle { transform: translateY(-76px); }
+.tw-node.is-crest.is-active .tw-circle { transform: translateY(-76px) scale(1.1); }
+.tw-node.is-crest .tw-copy {
+  position: absolute;
+  bottom: calc(50% + 132px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tw-node.is-crest .tw-card-wrap {
+  position: absolute;
+  top: calc(50% - 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+}
+
+/* Trough (even): detail card ABOVE circle, text BELOW circle */
+.tw-node.is-trough .tw-circle { transform: translateY(76px); }
+.tw-node.is-trough.is-active .tw-circle { transform: translateY(76px) scale(1.1); }
+.tw-node.is-trough .tw-copy {
+  position: absolute;
+  top: calc(50% + 132px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tw-node.is-trough .tw-card-wrap {
+  position: absolute;
+  bottom: calc(50% - 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column-reverse;
+}
+
+.tw-circle {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #231F15 0%, #12110E 75%);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tw-node.is-active .tw-circle {
+  border-color: #F4D36B;
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.32), inset 0 0 16px rgba(212, 175, 55, 0.14);
+}
+
+.tw-svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: #D4AF37;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.tw-copy {
+  width: 380px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.tw-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.22;
+  font-weight: 600;
+  color: #F5F2E9;
+}
+
+.tw-desc {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: #BCB6A8;
+}
+
+/* Detail Card + Dashed Gold Stem */
+.tw-card-wrap {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tw-card-stem {
+  width: 0;
+  height: 20px;
+  border-left: 1px dashed rgba(212, 175, 55, 0.5);
+}
+
+.tw-card {
+  width: 290px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(16, 15, 12, 0.78);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+  animation: tw-card-float 4.8s ease-in-out infinite;
+}
+
+.tw-node[data-step="1"] .tw-card { animation-delay: 0.7s; }
+.tw-node[data-step="2"] .tw-card { animation-delay: 1.4s; }
+.tw-node[data-step="3"] .tw-card { animation-delay: 2.1s; }
+.tw-node[data-step="4"] .tw-card { animation-delay: 2.8s; }
+.tw-node[data-step="5"] .tw-card { animation-delay: 3.5s; }
+
+@keyframes tw-card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.tw-card-kicker {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+
+.tw-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tw-card-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #E7E2D6;
+}
+
+/* Card 01: Animated progress line per item */
+.tw-roadmap-item {
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 3px !important;
+}
+
+.tw-roadmap-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(212, 175, 55, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tw-roadmap-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #D4AF37, #FFE7B0);
+  transform-origin: left center;
+  animation: tw-roadmap-fill 3.2s ease-in-out infinite;
+}
+
+.tw-roadmap-item:nth-child(2) .tw-roadmap-bar i { animation-delay: 0.45s; }
+.tw-roadmap-item:nth-child(3) .tw-roadmap-bar i { animation-delay: 0.9s; }
+
+@keyframes tw-roadmap-fill {
+  0%, 10% { transform: scaleX(0.15); opacity: 0.5; }
+  55%, 85% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0.15); opacity: 0.5; }
+}
+
+.tw-card-ico {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  stroke: #D4AF37;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tw-card-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #D4AF37;
+  flex: 0 0 auto;
+}
+
+.tw-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tw-card-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(212, 175, 55, 0.08);
+  font-size: 13px;
+  color: #F5F2E9;
+}
+
+/* ============================================================
+   BOTTOM: Start Project CTA + 6 Pillar Pills + Progress Bar
+   ============================================================ */
+.tw-footer {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  width: min(680px, calc(100% - 48px));
+  margin: 0 auto;
+  text-align: center;
+}
+
+.tw-counter {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #BCB6A8;
+}
+
+.tw-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(212, 175, 55, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tw-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #D4AF37 0%, #FFE7B0 100%);
+  transform-origin: left center;
+  transform: scaleX(0.1667);
+  box-shadow: 0 0 10px rgba(244, 211, 107, 0.6);
+}
+
+/* Short laptop screens (e.g. 1366x768, 1536x730): tighten vertical spacing so nothing overlaps */
+@media (min-width: 1000px) and (max-height: 800px) {
+  .tw-inner { padding: 80px 0 16px; }
+  .tw-meta-bar { padding-top: 6px; }
+  .tw-heading { font-size: clamp(24px, 2.4vw, 34px); }
+  .tw-track { height: 330px; }
+  .tw-circle { width: 62px; height: 62px; }
+  .tw-svg { width: 30px; height: 30px; }
+  .tw-node.is-crest .tw-circle { transform: translateY(-52px); }
+  .tw-node.is-crest.is-active .tw-circle { transform: translateY(-52px) scale(1.08); }
+  .tw-node.is-crest .tw-copy { bottom: calc(50% + 90px); }
+  .tw-node.is-crest .tw-card-wrap { top: calc(50% - 18px); }
+  .tw-node.is-trough .tw-circle { transform: translateY(52px); }
+  .tw-node.is-trough.is-active .tw-circle { transform: translateY(52px) scale(1.08); }
+  .tw-node.is-trough .tw-copy { top: calc(50% + 90px); }
+  .tw-node.is-trough .tw-card-wrap { bottom: calc(50% - 18px); }
+  .tw-card-stem { height: 10px; }
+  .tw-card { padding: 9px 12px; }
+  .tw-title { font-size: 18px; margin-bottom: 4px; }
+  .tw-desc { font-size: 13px; }
+  .tw-footer { gap: 7px; }
+}
+
+/* ============================================================
+   Icon Looping Animations
+   ============================================================ */
+@keyframes tw-arrow-fly {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  45% { transform: translate(5px, -5px); opacity: 0.35; }
+  75% { transform: translate(0, 0); opacity: 1; }
+}
+.tw-svg-target .ts-arrow { animation: tw-arrow-fly 2.8s ease-in-out infinite; }
+
+@keyframes tw-team-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+.tw-svg-team .ts-person-left { animation: tw-team-bob 2.4s ease-in-out infinite; }
+.tw-svg-team .ts-person-right { animation: tw-team-bob 2.4s ease-in-out infinite 0.5s; }
+
+@keyframes tw-pencil-draw {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-4px, 3px) rotate(-4deg); }
+}
+.tw-svg-design .ts-pencil {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tw-pencil-draw 2.8s ease-in-out infinite;
+}
+
+@keyframes tw-tick-draw {
+  0%, 15% { stroke-dashoffset: 24; opacity: 0.3; }
+  45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 24; opacity: 0.3; }
+}
+.tw-svg-process .ts-tick {
+  stroke-dasharray: 24;
+  animation: tw-tick-draw 3.4s ease-in-out infinite;
+}
+.tw-svg-process .ts-tick-2 { animation-delay: 0.45s; }
+.tw-svg-process .ts-tick-3 { animation-delay: 0.9s; }
+
+@keyframes tw-shake {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+.tw-svg-partner .ts-handshake { animation: tw-shake 2.6s ease-in-out infinite; }
+
+@keyframes tw-dot-blink {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.tw-svg-support .ts-chat-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tw-dot-blink 1.6s ease-in-out infinite;
+}
+.tw-svg-support .ts-dot-2 { animation-delay: 0.3s; }
+.tw-svg-support .ts-dot-3 { animation-delay: 0.6s; }
+
+/* ============================================================
+   Mobile (< 1000px): Stack each card below its pillar text,
+   hide particles, horizontally scrollable pills
+   ============================================================ */
+@media (max-width: 999px) {
+  .tw-pin {
+    height: auto;
+    min-height: 0;
+  }
+
+  .tw-inner {
+    height: auto;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 80px 0 36px;
+  }
+
+  .tw-particles {
+    display: none;
+  }
+
+  .tw-head {
+    padding: 4px 16px 0;
+  }
+
+  .tw-eyebrow {
+    margin-bottom: 4px;
+    font-size: 9.5px;
+  }
+
+  .tw-heading {
+    font-size: clamp(20px, 5.4vw, 28px);
+  }
+
+  .tw-track {
+    height: 330px;
+  }
+
+  .tw-node {
+    width: 310px;
+    justify-content: flex-start;
+  }
+
+  /* On mobile, circle sits on the zig-zag line near top of track; text & card stack below it */
+  .tw-circle {
+    width: 58px;
+    height: 58px;
+    margin-top: 22px;
+  }
+
+  .tw-svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tw-node.is-crest .tw-circle { transform: translateY(-20px); }
+  .tw-node.is-crest.is-active .tw-circle { transform: translateY(-20px) scale(1.08); }
+  .tw-node.is-trough .tw-circle { transform: translateY(20px); }
+  .tw-node.is-trough.is-active .tw-circle { transform: translateY(20px) scale(1.08); }
+
+  .tw-node.is-crest .tw-copy,
+  .tw-node.is-trough .tw-copy {
+    position: static;
+    transform: none;
+    width: 270px;
+    margin-top: 18px;
+  }
+
+  .tw-node.is-crest .tw-card-wrap,
+  .tw-node.is-trough .tw-card-wrap {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    margin-top: 4px;
+  }
+
+  .tw-card-stem {
+    height: 10px;
+  }
+
+  .tw-card {
+    width: 250px;
+    padding: 9px 12px;
+  }
+
+  .tw-title {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .tw-desc {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .tw-footer {
+    width: calc(100% - 32px);
+    padding: 0;
+  }
+}
+
+@media (max-width: 999px) and (max-height: 700px) {
+  .tw-inner { padding: 72px 0 86px; }
+  .tw-track { height: 275px; }
+  .tw-circle { width: 50px; height: 50px; margin-top: 12px; }
+  .tw-node.is-crest .tw-copy,
+  .tw-node.is-trough .tw-copy { margin-top: 12px; }
+  .tw-card { padding: 7px 10px; }
+  .tw-card-list li { font-size: 11px; }
+}
+
+/* ============================================================
+   Reduced Motion: Disable animations, show clean vertical list
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .tw-pin { height: auto; overflow: visible; }
+  .tw-inner { height: auto; padding: 86px 24px 96px; }
+  .tw-wave-svg, .tw-constellation, .tw-particles, .tw-footer { display: none; }
+  .tw-ticker-track, .tw-status-dot, .tw-card, .tw-roadmap-bar i, .tw-svg * {
+    animation: none !important;
+  }
+  .tw-track {
+    height: auto;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    transform: none !important;
+    margin-top: 28px;
+  }
+  .tw-node {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    opacity: 1 !important;
+  }
+  .tw-node .tw-circle { transform: none !important; margin-bottom: 10px; }
+  .tw-node .tw-copy,
+  .tw-node .tw-card-wrap {
+    position: static !important;
+    transform: none !important;
+    margin-top: 10px;
+  }
+}

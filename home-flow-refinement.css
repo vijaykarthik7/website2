@@ -67,6 +67,11 @@ body[data-page="home"] #build.rb {
   padding-inline: clamp(24px, 5vw, 72px);
 }
 
+digital-marketing {
+  position: relative;
+  z-index: 4;
+}
+
 body[data-page="home"] #finder.finder-section {
   background: transparent !important;
   padding: clamp(72px, 8vw, 112px) clamp(24px, 5vw, 72px);
