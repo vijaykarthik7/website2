@@ -23,7 +23,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(68px, 7.5vh, 88px) clamp(24px, 5.5vw, 72px) clamp(28px, 4vh, 48px);
+  padding: clamp(64px, 7vh, 80px) clamp(24px, 5.5vw, 72px) clamp(16px, 2.5vh, 28px);
   box-sizing: border-box;
 }
 
@@ -54,15 +54,15 @@
 
 #growthFunnel .gf-head {
   text-align: center;
-  margin-bottom: clamp(24px, 3.2vh, 38px);
+  margin-bottom: clamp(22px, 3.2vh, 36px);
 }
 
 #growthFunnel .gf-heading {
   margin: 0 auto;
-  max-width: 920px;
+  max-width: 980px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
-  font-size: clamp(26px, 3vw, 42px);
+  font-size: clamp(24px, 2.55vw, 38px);
   line-height: 1.12;
   letter-spacing: -0.03em;
   color: #ffffff;
@@ -75,26 +75,33 @@
 }
 
 #growthFunnel .gf-subhead {
-  margin: 14px auto 0;
+  margin: 8px auto 0;
   max-width: 560px;
-  font-size: clamp(15px, 1.3vw, 18px);
-  line-height: 1.55;
+  font-size: clamp(14px, 1.15vw, 16.5px);
+  line-height: 1.45;
   color: #bcb6a8;
 }
 
-#growthFunnel .gf-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(44px, 5.5vw, 68px);
-  justify-items: center;
+#growthFunnel .gf-stage-row {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(410px, 56vh, 480px);
 }
 
-/* Centered, Large V-Shaped 4-Tier Funnel */
+/* Centered, Large V-Shaped 4-Tier Funnel (shifts left in phase 2) */
 #growthFunnel .gf-funnel-col {
+  position: relative;
+  z-index: 2;
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+  will-change: transform;
 }
 
 #growthFunnel .gf-funnel {
@@ -203,39 +210,42 @@
   pointer-events: none;
 }
 
-/* Free Consultation Form Card Below the Pinned Funnel */
+/* Free Consultation Form Card (slides in on the right in phase 2 on desktop) */
 #growthFunnel .gf-form-col {
-  width: 100%;
-  max-width: 680px;
-  margin: 0 auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(460px, 44%);
+  z-index: 3;
+  will-change: transform, opacity;
 }
 
 #growthFunnel .gf-form-card {
-  background: rgba(18, 17, 15, 0.88);
+  background: rgba(18, 17, 15, 0.92);
   border: 1px solid rgba(210, 180, 115, 0.28);
   border-radius: 14px;
-  padding: clamp(26px, 3.2vw, 38px);
+  padding: clamp(16px, 1.8vw, 24px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 #growthFunnel .gf-form-title {
-  margin: 0 0 6px;
-  font-size: clamp(22px, 2vw, 27px);
+  margin: 0 0 4px;
+  font-size: clamp(19px, 1.7vw, 23px);
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.02em;
 }
 
 #growthFunnel .gf-form-sub {
-  margin: 0 0 20px;
-  font-size: 14.5px;
-  line-height: 1.5;
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.4;
   color: #bcb6a8;
 }
 
 #growthFunnel .gf-form {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 #growthFunnel .gf-form input,
@@ -245,10 +255,10 @@
   background: #101010;
   border: 1px solid #514631;
   border-radius: 8px;
-  padding: 12px 14px;
+  padding: 9px 12px;
   color: #f2eee6;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 13.5px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -266,15 +276,15 @@
 
 #growthFunnel .gf-form textarea {
   resize: vertical;
-  min-height: 82px;
+  min-height: 48px;
 }
 
 #growthFunnel .gf-submit-btn {
-  margin-top: 4px;
+  margin-top: 2px;
   width: 100%;
   border: 0;
   border-radius: 8px;
-  padding: 13px 20px;
+  padding: 11px 18px;
   background: linear-gradient(135deg, #f0dba7 0%, #d2b473 100%);
   color: #101010;
   font-family: inherit;
@@ -305,9 +315,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 14px;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid rgba(210, 180, 115, 0.16);
 }
 
@@ -347,11 +357,25 @@
 /* Mobile & Tablet Responsive */
 @media (max-width: 900px) {
   #growthFunnel .gf-pin {
-    padding: 64px 18px 24px;
+    padding: 64px 18px 40px;
+    min-height: 0;
   }
 
-  #growthFunnel .gf-form-wrap {
-    padding: 16px 18px 56px;
+  #growthFunnel .gf-stage-row {
+    flex-direction: column;
+    min-height: 0;
+    gap: 32px;
+  }
+
+  #growthFunnel .gf-form-col {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none !important;
+    width: 100%;
+    max-width: 520px;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
 
   #growthFunnel .gf-grid {

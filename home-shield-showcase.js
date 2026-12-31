@@ -19,13 +19,16 @@
 
   let stInstance = null;
   let timeline = null;
-  let lastActive = -1;
+  let lastActive = null;
 
   function setActiveIndicator(idx) {
     if (idx === lastActive) return;
     lastActive = idx;
     dots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
-    topics.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+    topics.forEach((t, i) => {
+      t.classList.toggle('is-active', i === idx);
+      t.classList.toggle('is-past', idx >= 0 && i < idx);
+    });
   }
 
   function initScrollShowcase() {
@@ -42,20 +45,27 @@
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const isMobile = window.matchMedia('(max-width: 900px)').matches;
+    const isMobile = window.matchMedia('(max-width: 999px)').matches;
     const enterFrom = isMobile ? { opacity: 0, y: -32, x: 0, scale: 0.92 } : { opacity: 0, x: -165, y: 0, scale: 0.88 };
 
-    // Prepare initial state: ALL 5 topics start tucked behind/inside the shield
-    topics.forEach((topic) => {
-      const title = topic.querySelector('.sh-topic-title');
-      const line = topic.querySelector('.sh-topic-line');
-      const desc = topic.querySelector('.sh-topic-desc');
-      const kicker = topic.querySelector('.sh-topic-kicker');
-      gsap.set(topic, { opacity: 0 });
-      gsap.set([kicker, title, desc], enterFrom);
-      gsap.set(line, { scaleX: 0, opacity: 0 });
-    });
-    gsap.set(rotator, { rotateY: 0 });
+    if (!isMobile) {
+      // Desktop: ALL 5 topics start tucked behind/inside the shield
+      topics.forEach((topic) => {
+        const title = topic.querySelector('.sh-topic-title');
+        const line = topic.querySelector('.sh-topic-line');
+        const desc = topic.querySelector('.sh-topic-desc');
+        const kicker = topic.querySelector('.sh-topic-kicker');
+        gsap.set(topic, { opacity: 0 });
+        gsap.set([kicker, title, desc], enterFrom);
+        gsap.set(line, { scaleX: 0, opacity: 0 });
+      });
+    } else {
+      // Mobile: all 5 rows visible from the start as closed rows
+      topics.forEach((topic) => {
+        gsap.set(topic, { clearProps: 'opacity,transform' });
+      });
+    }
+    gsap.set(rotator, { rotateY: 0, transformPerspective: 900 });
     setActiveIndicator(-1);
 
     // Master scrubbed timeline across ~500vh total scroll (100vh pinned + 400vh scrub)
@@ -97,8 +107,8 @@
 
       timeline.addLabel(stepLabel);
 
-      // 1. Keep previously revealed topic visible on the right (slightly soften to highlight the new topic)
-      if (prev) {
+      // 1. Keep previously revealed topic visible on the right (desktop only; mobile uses CSS classes)
+      if (!isMobile && prev) {
         timeline.to(prev, { opacity: 0.82, duration: 0.28, ease: 'power2.out' }, stepLabel);
       }
 
@@ -109,37 +119,39 @@
         stepLabel + '+=0.04'
       );
 
-      // 3. Emerge topic card with heading, golden underline, and staggered description outward from the rotating shield
-      timeline.fromTo(
-        nxt,
-        enterFrom,
-        { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.38, ease: 'power3.out' },
-        stepLabel + '+=0.24'
-      );
-      timeline.fromTo(
-        nxtKicker,
-        { opacity: 0, y: 6 },
-        { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.28, ease: 'power2.out' },
-        stepLabel + '+=0.28'
-      );
-      timeline.fromTo(
-        nxtTitle,
-        { opacity: 0, y: 8 },
-        { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
-        stepLabel + '+=0.32'
-      );
-      timeline.fromTo(
-        nxtLine,
-        { scaleX: 0, opacity: 0 },
-        { scaleX: 1, opacity: 1, duration: 0.3, ease: 'power2.out' },
-        stepLabel + '+=0.36'
-      );
-      timeline.fromTo(
-        nxtDesc,
-        { opacity: 0, y: 8 },
-        { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
-        stepLabel + '+=0.39'
-      );
+      if (!isMobile) {
+        // 3. Desktop: Emerge topic card with heading, golden underline, and staggered description outward from the rotating shield
+        timeline.fromTo(
+          nxt,
+          enterFrom,
+          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.38, ease: 'power3.out' },
+          stepLabel + '+=0.24'
+        );
+        timeline.fromTo(
+          nxtKicker,
+          { opacity: 0, y: 6 },
+          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.28, ease: 'power2.out' },
+          stepLabel + '+=0.28'
+        );
+        timeline.fromTo(
+          nxtTitle,
+          { opacity: 0, y: 8 },
+          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
+          stepLabel + '+=0.32'
+        );
+        timeline.fromTo(
+          nxtLine,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.3, ease: 'power2.out' },
+          stepLabel + '+=0.36'
+        );
+        timeline.fromTo(
+          nxtDesc,
+          { opacity: 0, y: 8 },
+          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
+          stepLabel + '+=0.39'
+        );
+      }
 
       // Brief hold after topic settles
       timeline.to({}, { duration: 0.18 });

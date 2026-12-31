@@ -28,6 +28,8 @@
     gsap.registerPlugin(ScrollTrigger);
 
     const pinEl = document.getElementById('gfPin') || section;
+    const funnelCol = document.getElementById('gfFunnelCol');
+    const formCol = document.getElementById('gfFormCol');
     const isMobile = window.matchMedia('(max-width: 900px)').matches;
     const xDist = isMobile ? 48 : 130;
 
@@ -40,12 +42,16 @@
       });
     });
     if (glow) gsap.set(glow, { opacity: 0, scaleX: 0.6 });
+    if (!isMobile) {
+      if (funnelCol) gsap.set(funnelCol, { x: 0, scale: 1 });
+      if (formCol) gsap.set(formCol, { opacity: 0, x: 96, yPercent: 0, pointerEvents: 'none' });
+    }
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: pinEl,
         start: 'top top',
-        end: () => '+=' + Math.round(window.innerHeight * 1.5),
+        end: () => '+=' + Math.round(window.innerHeight * (isMobile ? 1.4 : 2.3)),
         pin: pinEl,
         pinSpacing: true,
         scrub: 0.45,
@@ -54,6 +60,7 @@
       }
     });
 
+    // Phase 1: Funnel tiers enter one by one from left & right in the center
     tiers.forEach((tier, i) => {
       tl.to(
         tier,
@@ -81,8 +88,34 @@
       );
     }
 
-    // Brief hold with all 4 topics visible together before unpinning
-    tl.to({}, { duration: 0.35 });
+    // Phase 2 (Desktop): Funnel moves to the left, Consultation form slides in on the right
+    if (!isMobile && funnelCol && formCol) {
+      const phase2Start = tiers.length * 0.3 + 0.22;
+      tl.to(
+        funnelCol,
+        {
+          x: () => -Math.min(290, Math.round(window.innerWidth * 0.21)),
+          scale: 0.78,
+          duration: 0.6,
+          ease: 'power2.inOut'
+        },
+        phase2Start
+      );
+      tl.set(formCol, { pointerEvents: 'auto' }, phase2Start + 0.12);
+      tl.to(
+        formCol,
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.55,
+          ease: 'power3.out'
+        },
+        phase2Start + 0.12
+      );
+      tl.to({}, { duration: 0.35 });
+    } else {
+      tl.to({}, { duration: 0.35 });
+    }
   }
 
   const CONSULT_ENDPOINT = 'https://formsubmit.co/ajax/info@riyadvisoftwaretechnologies.com';

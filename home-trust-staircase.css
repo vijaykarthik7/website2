@@ -1,0 +1,589 @@
+/* ============================================================
+   Riyadvi — Growth Staircase Trust Section (#trustStaircase)
+   Transparent section over global #videoHeroStage with 70% black
+   overlay. Desktop >1000px pinned 3D staircase; Mobile <=1000px
+   stacked list with left-growing gold bars.
+   ============================================================ */
+
+.ts-section {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  z-index: 4;
+  color: #F2EEE6;
+  font-family: inherit;
+}
+
+.ts-pin {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.ts-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1560px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 102px 40px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  --max: clamp(220px, calc(100svh - 420px), 560px);
+}
+
+.ts-head {
+  flex: 0 0 auto;
+  max-width: 72%;
+  position: relative;
+  z-index: 2;
+}
+
+.ts-heading {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(32px, 3.4vw, 64px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #f5f2e9;
+}
+
+.ts-heading .hero-serif-accent {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: #e5c887;
+}
+
+.ts-cols {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px;
+  align-items: end;
+  margin-top: -110px;
+  padding-top: 0;
+}
+
+.ts-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  --grow: 0;
+}
+
+.ts-col[data-step="0"] {
+  --grow: 1;
+}
+
+/* Icon + Title + Description: 30px above each step */
+.ts-copy {
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(-30px);
+  will-change: opacity, transform;
+}
+
+.ts-col.is-visible .ts-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ts-icon {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 14px;
+}
+
+.ts-svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #D4AF37;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.ts-title {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 1.25vw, 24px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: #F2EEE6;
+}
+
+.ts-desc {
+  margin: 0;
+  font-size: clamp(14px, 0.95vw, 18px);
+  line-height: 1.6;
+  color: #BCB6A8;
+}
+
+/* 3D Step */
+.ts-step-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(var(--max) * var(--desk-pct, 0.22));
+}
+
+.ts-step-ghost {
+  position: absolute;
+  left: 0;
+  right: 11px;
+  top: 0;
+  bottom: 0;
+  border: 1px dashed rgba(212, 175, 55, 0.4);
+  background: rgba(212, 175, 55, 0.04);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ts-step-3d {
+  position: absolute;
+  left: 0;
+  right: 11px;
+  bottom: 0;
+  z-index: 1;
+  height: calc(100% * var(--grow, 0));
+  opacity: clamp(0, calc(var(--grow, 0) * 6), 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: height, transform;
+}
+
+.ts-col.is-visible:hover .ts-step-3d {
+  transform: translateY(-10px);
+}
+
+.ts-step-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 11px;
+  background: linear-gradient(90deg, #E8C875 0%, #D4AF37 100%);
+  transform: skewX(-45deg);
+  transform-origin: bottom left;
+}
+
+.ts-step-right {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  background: #6E5A1E;
+  transform: skewY(-45deg);
+  transform-origin: top left;
+}
+
+.ts-step-front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, #171717 0%, #4A3B12 100%);
+  border: 1px solid #514631;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.ts-bar-icon,
+.ts-bar-label {
+  display: none;
+}
+
+.ts-step-num {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #D4AF37;
+  transition: color 0.28s ease;
+}
+
+.ts-col.is-active .ts-step-front {
+  background: #D4AF37;
+  border-color: #E8C875;
+}
+
+.ts-col.is-active .ts-step-num {
+  color: #171717;
+}
+
+/* Mobile-only bar hidden on desktop */
+.ts-mobile-bar-track {
+  display: none;
+}
+
+/* Bottom Counter */
+.ts-footer {
+  flex: 0 0 auto;
+  padding-top: 16px;
+}
+
+.ts-counter {
+  display: inline-block;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #BCB6A8;
+}
+
+/* Desktop short-height fine-tuning handled via --max clamp() */
+
+/* ============================================================
+   Icon Looping Animations (Subtle Gold Line Motion)
+   ============================================================ */
+@keyframes ts-arrow-fly {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  45% { transform: translate(6px, -6px); opacity: 0.35; }
+  75% { transform: translate(0, 0); opacity: 1; }
+}
+.ts-svg-target .ts-arrow {
+  animation: ts-arrow-fly 2.8s ease-in-out infinite;
+}
+
+@keyframes ts-team-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes ts-code-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.ts-svg-team .ts-person-left { animation: ts-team-bob 2.4s ease-in-out infinite; }
+.ts-svg-team .ts-person-right { animation: ts-team-bob 2.4s ease-in-out infinite 0.5s; }
+.ts-svg-team .ts-code-tag { animation: ts-code-pulse 2.2s ease-in-out infinite; }
+
+@keyframes ts-pencil-draw {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-4px, 3px) rotate(-4deg); }
+}
+.ts-svg-design .ts-pencil {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ts-pencil-draw 2.8s ease-in-out infinite;
+}
+
+@keyframes ts-tick-draw {
+  0%, 15% { stroke-dashoffset: 24; opacity: 0.3; }
+  45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 24; opacity: 0.3; }
+}
+.ts-svg-process .ts-tick {
+  stroke-dasharray: 24;
+  animation: ts-tick-draw 3.4s ease-in-out infinite;
+}
+.ts-svg-process .ts-tick-2 { animation-delay: 0.45s; }
+.ts-svg-process .ts-tick-3 { animation-delay: 0.9s; }
+
+@keyframes ts-shake {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes ts-spark-blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.ts-svg-partner .ts-handshake { animation: ts-shake 2.6s ease-in-out infinite; }
+.ts-svg-partner .ts-spark-1 { animation: ts-spark-blink 2s ease-in-out infinite; }
+.ts-svg-partner .ts-spark-2 { animation: ts-spark-blink 2s ease-in-out infinite 0.3s; }
+.ts-svg-partner .ts-spark-3 { animation: ts-spark-blink 2s ease-in-out infinite 0.6s; }
+
+@keyframes ts-dot-blink {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.ts-svg-support .ts-chat-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ts-dot-blink 1.6s ease-in-out infinite;
+}
+.ts-svg-support .ts-dot-2 { animation-delay: 0.3s; }
+.ts-svg-support .ts-dot-3 { animation-delay: 0.6s; }
+
+/* ============================================================
+   Mobile Layout (<= 1000px): Vertical flex column (100svh):
+   heading -> item (min 230px, 120px icon, 24px title, 16px desc)
+   -> staircase (flex: 1, min-height: 150px, 28%..96% step heights)
+   -> counter (90px above bottom, clear of chat bubble).
+   ============================================================ */
+@media (max-width: 999px) {
+  .ts-pin {
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .ts-inner {
+    height: 100%;
+    padding: 76px 20px 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .ts-heading {
+    font-size: clamp(22px, 5.6vw, 30px);
+  }
+
+  .ts-cols {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 24px;
+    padding-top: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: minmax(220px, auto) minmax(150px, 1fr);
+    column-gap: 10px;
+    row-gap: 20px;
+    align-items: end;
+  }
+
+  .ts-col {
+    display: contents;
+  }
+
+  /* Row 1: Single centered item at a time */
+  .ts-copy {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: start;
+    justify-self: center;
+    width: 100%;
+    max-width: 350px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(22px);
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ts-col.is-past .ts-copy {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+
+  .ts-col.is-active .ts-copy {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .ts-icon {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 14px;
+  }
+
+  .ts-title {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .ts-desc {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* Row 2: 6-step staircase filling remaining space */
+  .ts-step-wrap {
+    grid-row: 2;
+    align-self: end;
+    width: 100%;
+    height: var(--step-pct, 38%);
+  }
+
+  .ts-step-ghost {
+    right: 6px;
+  }
+
+  .ts-step-top {
+    height: 6px;
+  }
+
+  .ts-step-right {
+    width: 6px;
+  }
+
+  .ts-step-3d {
+    right: 6px;
+  }
+
+  .ts-step-front {
+    padding: 8px 3px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ts-bar-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+  }
+
+  .ts-bar-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #D4AF37;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ts-bar-label {
+    display: block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #F2EEE6;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .ts-step-num {
+    font-size: 11px;
+  }
+
+  .ts-col.is-active .ts-bar-icon svg {
+    stroke: #171717;
+  }
+
+  .ts-col.is-active .ts-bar-icon [fill="#D4AF37"] {
+    fill: #171717;
+  }
+
+  .ts-col.is-active .ts-bar-label {
+    color: #171717;
+  }
+
+  .ts-mobile-bar-track {
+    display: none;
+  }
+
+  .ts-footer {
+    padding-top: 14px;
+    padding-right: 70px;
+  }
+
+  .ts-counter {
+    font-size: 12px;
+  }
+}
+
+/* Short mobile screens (e.g. 360x640): compact item & gaps so staircase keeps min-height 150px without overlap */
+@media (max-width: 999px) and (max-height: 700px) {
+  .ts-inner {
+    padding: 76px 18px 84px;
+  }
+
+  .ts-heading {
+    font-size: 21px;
+  }
+
+  .ts-cols {
+    margin-top: 12px;
+    grid-template-rows: minmax(170px, auto) minmax(150px, 1fr);
+    row-gap: 12px;
+  }
+
+  .ts-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 8px;
+  }
+
+  .ts-title {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .ts-desc {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ts-step-front {
+    padding: 4px 2px;
+  }
+
+  .ts-bar-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ts-bar-label {
+    font-size: 8px;
+  }
+
+  .ts-step-num {
+    font-size: 10px;
+  }
+}
+
+/* ============================================================
+   Reduced Motion: Show all 6 fully with no animation or pinning
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .ts-pin {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .ts-inner {
+    height: auto;
+    padding: 100px 24px 100px;
+  }
+
+  .ts-cols {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .ts-col {
+    --grow: 1 !important;
+  }
+
+  .ts-copy {
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+    max-width: none !important;
+    margin-bottom: 12px !important;
+    transition: none !important;
+  }
+
+  .ts-step-wrap,
+  .ts-footer {
+    display: none !important;
+  }
+
+  .ts-svg * {
+    animation: none !important;
+  }
+}
